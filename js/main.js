@@ -325,13 +325,15 @@ function initFeaturedGrid() {
   if (!grid) return;
 
   const products = window.PRODUCTS || [];
-  // Showcase diverse fashion, bags, accessories, sneakers & perfumes on the Featured section
-  let nonWatches = products.filter(p => p.isFeatured && p.category !== 'watches');
-  if (nonWatches.length < 8) {
+  // Showcase diverse luxury fashion, bags, accessories, sneakers & perfumes on the Featured section
+  const newFlagship = products.filter(p => p.id >= 800 && p.isFeatured && p.category !== 'watches');
+  const existingFeatured = products.filter(p => p.id < 800 && p.isFeatured && p.category !== 'watches');
+  let nonWatches = newFlagship.concat(existingFeatured);
+  if (nonWatches.length < 12) {
     const extra = products.filter(p => p.category !== 'watches' && !nonWatches.includes(p));
     nonWatches = nonWatches.concat(extra);
   }
-  grid.innerHTML = nonWatches.slice(0, 8).map(renderProductCard).join('');
+  grid.innerHTML = nonWatches.slice(0, 12).map(renderProductCard).join('');
 
   if (window.TaeAnim) {
     window.TaeAnim.initStaggerGrids();
