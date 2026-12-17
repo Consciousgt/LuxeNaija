@@ -1,13 +1,28 @@
-﻿// ============================================================
-//  LuxeNaija — Main Application Controller (main.js)
-//  Myntra-Standard Catalog, Watch Showcase, Filters & Checkout
+// ============================================================
+//  The Authentic Edit (TAE) — Main Application Controller
+//  Catalog Filtering, Fashion & Watches Showcase, Detail, Cart & Checkout
 // ============================================================
 
+// ── Migrate legacy localStorage keys seamlessly ──
+(function migrateLegacyStorage() {
+  const migrations = [
+    ['luxenaija_cart', 'tae_cart'],
+    ['luxenaija_orders', 'tae_orders'],
+    ['luxenaija_viewing', 'tae_viewing'],
+    ['luxenaija_wishlist', 'tae_wishlist']
+  ];
+  migrations.forEach(([oldKey, newKey]) => {
+    if (!localStorage.getItem(newKey) && localStorage.getItem(oldKey)) {
+      localStorage.setItem(newKey, localStorage.getItem(oldKey));
+    }
+  });
+})();
+
 // ── Cart State ──
-let cart = JSON.parse(localStorage.getItem('luxenaija_cart') || '[]');
+let cart = JSON.parse(localStorage.getItem('tae_cart') || '[]');
 
 function saveCart() {
-  localStorage.setItem('luxenaija_cart', JSON.stringify(cart));
+  localStorage.setItem('tae_cart', JSON.stringify(cart));
   updateCartCount();
 }
 
@@ -25,16 +40,16 @@ function showToast(msg, type) {
   type = type || 'success';
   const toast = document.getElementById('toast');
   const toastMsg = document.getElementById('toast-msg');
-  const toastIcon = document.getElementById('toast-icon');
+  const toastIcon = toast ? toast.querySelector('.toast-icon, #toast-icon') : null;
   if (!toast) return;
-  
-  const icons = { success: '✓', error: '✕', info: 'ℹ', cart: '🛍️' };
+
+  const icons = { success: '✓', error: '✕', info: 'ℹ', cart: '🛍' };
   const colors = { success: 'var(--green-dark)', error: '#dc2626', info: '#2563eb', cart: 'var(--green-dark)' };
-  
+
   if (toastIcon) toastIcon.textContent = icons[type] || '✓';
   if (toastMsg) toastMsg.textContent = msg;
   toast.style.background = colors[type] || 'var(--green-dark)';
-  
+
   toast.classList.remove('hide');
   toast.classList.add('show');
   clearTimeout(toastTimeout);
@@ -55,11 +70,18 @@ function savingsPercent(price, orig) {
   return Math.round(((orig - price) / orig) * 100);
 }
 
+function getDisplayTitle(p) {
+  const name = (p.name || '').trim();
+  const brand = (p.brand || '').trim();
+  if (!brand) return name;
+  return name.toLowerCase().startsWith(brand.toLowerCase()) ? name : `${brand} ${name}`;
+}
+
 // ── Fly-to-Cart Trajectory Animation ──
 function flyToCart(sourceEl) {
   const cartBtn = document.getElementById('cart-btn');
   if (!sourceEl || !cartBtn) return;
-  
+
   const srcRect = sourceEl.getBoundingClientRect();
   const cartRect = cartBtn.getBoundingClientRect();
 
@@ -79,11 +101,11 @@ function flyToCart(sourceEl) {
     fly.style.borderRadius = '50%';
   }
 
-  const flyX = (cartRect.left + cartRect.width/2) - (srcRect.left + srcRect.width/2);
-  const flyY = (cartRect.top + cartRect.height/2) - (srcRect.top + srcRect.height/2);
+  const flyX = (cartRect.left + cartRect.width / 2) - (srcRect.left + srcRect.width / 2);
+  const flyY = (cartRect.top + cartRect.height / 2) - (srcRect.top + srcRect.height / 2);
 
-  fly.style.left = (srcRect.left + srcRect.width/2 - 24) + 'px';
-  fly.style.top  = (srcRect.top  + srcRect.height/2 - 24) + 'px';
+  fly.style.left = (srcRect.left + srcRect.width / 2 - 24) + 'px';
+  fly.style.top = (srcRect.top + srcRect.height / 2 - 24) + 'px';
   fly.style.setProperty('--fly-x', flyX + 'px');
   fly.style.setProperty('--fly-y', flyY + 'px');
 
@@ -91,7 +113,7 @@ function flyToCart(sourceEl) {
 
   setTimeout(() => {
     cartBtn.style.animation = 'cartBounce 0.5s ease';
-    setTimeout(() => cartBtn.style.animation = '', 500);
+    setTimeout(() => { cartBtn.style.animation = ''; }, 500);
     fly.remove();
   }, 620);
 }
@@ -111,6 +133,7 @@ function addToCart(productId, size, qty, sourceEl) {
   } else {
     cart.push({
       key: key,
+      id: product.id,
       productId: product.id,
       name: product.name,
       brand: product.brand,
@@ -121,17 +144,17 @@ function addToCart(productId, size, qty, sourceEl) {
       qty: qty
     });
   }
-  
+
   saveCart();
   if (sourceEl) flyToCart(sourceEl);
-  showToast(`${product.brand} ${product.name} added to Bag! 🛍️`, 'cart');
+  showToast(`${getDisplayTitle(product)} added to Bag`, 'cart');
 }
 
 function removeFromCart(key) {
   cart = cart.filter(i => i.key !== key);
   saveCart();
   renderCartPage();
-  showToast('Item removed from cart', 'info');
+  showToast('Item removed from bag', 'info');
 }
 
 function updateQty(key, delta) {
@@ -153,7 +176,7 @@ function getCartSavings() {
   }, 0);
 }
 
-// ── Myntra-Standard Product Card HTML ──
+// ── Product Card Renderer ──
 function renderProductCard(product) {
   const savings = savingsPercent(product.price, product.originalPrice);
   const badgeHTML = product.badge === 'hot'
@@ -163,12 +186,16 @@ function renderProductCard(product) {
     : product.badge === 'bestseller'
     ? '<span class="badge-bestseller">★ BESTSELLER</span>'
     : product.badge === 'trending'
-    ? '<span class="badge-trending">⚡ TRENDING</span>'
+    ? '<span class="badge-trending">↗ TRENDING</span>'
     : '';
 
   const ratingVal = (product.rating || 4.8).toFixed(1);
-  const reviewCount = product.reviews ? (product.reviews >= 1000 ? (product.reviews/1000).toFixed(1) + 'k' : product.reviews) : '420';
-  const defaultSize = (product.sizes && product.sizes.length) ? product.sizes[0] : 'Standard';
+  const rawReviews = product.ratingCount || product.reviews || 320;
+  const reviewCount = rawReviews >= 1000 ? (rawReviews / 1000).toFixed(1) + 'k' : rawReviews;
+  const defaultSizeRaw = (product.sizes && product.sizes.length) ? product.sizes[0] : 'Standard';
+  const defaultSizeAttr = String(defaultSizeRaw).replace(/'/g, "\\'");
+
+  const displayTitle = getDisplayTitle(product);
 
   return `
     <article class="product-card"
@@ -177,12 +204,12 @@ function renderProductCard(product) {
       onclick="goToProduct(${product.id})"
       role="button"
       tabindex="0"
-      aria-label="${product.brand} ${product.name}, ${formatPrice(product.price)}">
+      aria-label="${displayTitle}, ${formatPrice(product.price)}">
       <div class="product-img-wrap">
-        <img src="${product.image}" alt="${product.brand} ${product.name}" loading="lazy" onerror="this.onerror=null; this.src='images/logo.jpg'">
+        <img src="${product.image}" alt="${displayTitle}" loading="lazy" onerror="this.onerror=null; this.src='images/tae-logo.jpg'">
         <div class="product-badges">${badgeHTML}</div>
-        
-        <!-- Myntra Rating Badge Pill -->
+
+        <!-- Rating Pill -->
         <div class="product-rating-pill" aria-label="Rating ${ratingVal} stars">
           <span style="font-weight:700">${ratingVal}</span>
           <span class="star">★</span>
@@ -193,19 +220,19 @@ function renderProductCard(product) {
         <!-- Wishlist Button -->
         <button class="product-action-btn wishlist-btn" data-pid="${product.id}"
           aria-label="Add to wishlist"
-          onclick="event.stopPropagation(); (window.LuxeAnim||{toggleWishlist:()=>{}}).toggleWishlist(${product.id})">
+          onclick="event.stopPropagation(); (window.TaeAnim||window.LuxeAnim||{toggleWishlist:()=>{}}).toggleWishlist(${product.id})">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </button>
 
-        <!-- Delivery Badge -->
-        <div class="product-delivery">
+        <!-- Delivery Pill -->
+        <div class="product-delivery" title="Estimated delivery">
           <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-          ≤${product.deliveryDays || 18} days
+          ≤${product.deliveryDays || 18}d
         </div>
 
-        <!-- Myntra Slide-up Add to Bag -->
+        <!-- Slide-up Add to Bag -->
         <div class="product-quick-add-bar" onclick="event.stopPropagation()">
-          <button class="product-quick-add-btn" onclick="addToCart(${product.id}, '${defaultSize}', 1, this)">
+          <button class="product-quick-add-btn" onclick="addToCart(${product.id}, '${defaultSizeAttr}', 1, this)">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             Add to Bag
           </button>
@@ -226,13 +253,12 @@ function renderProductCard(product) {
   `;
 }
 
-// ── Navigate to Product Detail ──
+// ── Navigation & Quick View ──
 function goToProduct(id) {
-  localStorage.setItem('luxenaija_viewing', id);
-  window.location.href = 'product-detail.html?id=' + id;
+  localStorage.setItem('tae_viewing', id);
+  window.location.href = `product-detail.html?id=${id}`;
 }
 
-// ── QuickView Modal ──
 function openQuickView(productId) {
   const product = (window.PRODUCTS || []).find(p => p.id === productId);
   if (!product) return;
@@ -252,14 +278,15 @@ function openQuickView(productId) {
   const savings = savingsPercent(product.price, product.originalPrice);
 
   if (imgEl) {
-    imgEl.innerHTML = `<img src="${product.image}" alt="${product.brand}" style="width:100%;height:100%;object-fit:cover;min-height:340px">`;
+    imgEl.innerHTML = `<img src="${product.image}" alt="${product.brand}" style="width:100%;height:100%;object-fit:cover;min-height:340px" onerror="this.src='images/tae-logo.jpg'">`;
   }
 
   if (infoEl) {
+    const sizes = (product.sizes && product.sizes.length) ? product.sizes : ['Standard'];
     infoEl.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
         <span style="font-size:0.75rem;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:var(--green)">${product.brand}</span>
-        <button onclick="closeQuickView()" style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text-muted);line-height:1">✕</button>
+        <button onclick="closeQuickView()" style="background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--text-muted);line-height:1" aria-label="Close quick view">✕</button>
       </div>
       <h3 style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:0.75rem;line-height:1.25">${product.name}</h3>
       <div style="display:flex;align-items:baseline;gap:0.75rem;margin-bottom:1rem">
@@ -267,19 +294,19 @@ function openQuickView(productId) {
         <span style="font-size:1rem;text-decoration:line-through;color:var(--text-muted)">${formatPrice(product.originalPrice)}</span>
         <span style="font-size:0.75rem;background:var(--green-xlight);color:var(--green-dark);padding:0.2rem 0.6rem;border-radius:99px;font-weight:700">Save ${savings}%</span>
       </div>
-      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.25rem">${product.description || 'Authentic designer timepiece delivered directly from brand boutiques to Nigeria.'}</p>
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.25rem">${product.description || 'Authentic designer piece sourced directly from official global boutiques.'}</p>
       <div style="margin-bottom:1.25rem">
         <div style="font-size:0.8rem;font-weight:700;margin-bottom:0.5rem">Options / Size:</div>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
-          ${(product.sizes || ['Standard']).map((s, idx) => `<span style="padding:0.35rem 0.85rem;border:1.5px solid ${idx===0?'var(--green)':'var(--border)'};background:${idx===0?'var(--green-xlight)':'#fff'};color:${idx===0?'var(--green-dark)':'var(--text)'};border-radius:99px;font-size:0.8rem;font-weight:600;cursor:pointer" onclick="this.parentNode.querySelectorAll('span').forEach(el=>{el.style.borderColor='var(--border)';el.style.background='#fff';el.style.color='var(--text)'}); this.style.borderColor='var(--green)'; this.style.background='var(--green-xlight)'; this.style.color='var(--green-dark)'; window._selectedQuickSize='${s}';">${s}</span>`).join('')}
+          ${sizes.map((s, idx) => `<span style="padding:0.35rem 0.85rem;border:1.5px solid ${idx === 0 ? 'var(--green)' : 'var(--border)'};background:${idx === 0 ? 'var(--green-xlight)' : '#fff'};color:${idx === 0 ? 'var(--green-dark)' : 'var(--text)'};border-radius:99px;font-size:0.8rem;font-weight:600;cursor:pointer" onclick="this.parentNode.querySelectorAll('span').forEach(el=>{el.style.borderColor='var(--border)';el.style.background='#fff';el.style.color='var(--text)'}); this.style.borderColor='var(--green)'; this.style.background='var(--green-xlight)'; this.style.color='var(--green-dark)'; window._selectedQuickSize=this.textContent;">${s}</span>`).join('')}
         </div>
       </div>
       <div style="display:flex;gap:0.75rem">
-        <button class="btn btn-primary ripple-container" style="flex:1;justify-content:center" onclick="addToCart(${product.id}, window._selectedQuickSize || '${(product.sizes||['Standard'])[0]}', 1, this); closeQuickView()">Add to Bag 🛍️</button>
-        <button class="btn btn-outline" onclick="closeQuickView(); goToProduct(${product.id})">Full Details →</button>
+        <button class="btn btn-primary ripple-container" style="flex:1;justify-content:center" onclick="addToCart(${product.id}, window._selectedQuickSize || 'Standard', 1, this); closeQuickView()">Add to Bag</button>
+        <button class="btn btn-outline" onclick="closeQuickView(); goToProduct(${product.id})">Full Details</button>
       </div>
     `;
-    window._selectedQuickSize = (product.sizes && product.sizes.length) ? product.sizes[0] : 'Standard';
+    window._selectedQuickSize = sizes[0];
   }
 
   overlay.classList.add('open');
@@ -292,25 +319,25 @@ function closeQuickView() {
   document.body.style.overflow = '';
 }
 
-// ── Home Page: Curated Watch Showcase & Featured Products ──
+// ── Home Page: Curated Fashion & Watch Showcase ──
 function initFeaturedGrid() {
   const grid = document.getElementById('featured-grid');
   if (!grid) return;
 
   const products = window.PRODUCTS || [];
-  // Balanced multi-functional showcase: bags, sneakers, perfumes, clothing, accessories, and premier watches
-  let featured = products.filter(p => p.isFeatured);
-  if (!featured.length) {
-    featured = products.slice(0, 8);
+  // Showcase diverse fashion, bags, accessories, sneakers & perfumes on the Featured section
+  let nonWatches = products.filter(p => p.isFeatured && p.category !== 'watches');
+  if (nonWatches.length < 8) {
+    const extra = products.filter(p => p.category !== 'watches' && !nonWatches.includes(p));
+    nonWatches = nonWatches.concat(extra);
   }
-  // Sort to ensure diverse cross-category representation
-  grid.innerHTML = featured.slice(0, 8).map(renderProductCard).join('');
+  grid.innerHTML = nonWatches.slice(0, 8).map(renderProductCard).join('');
 
-  if (window.LuxeAnim) {
-    window.LuxeAnim.initStaggerGrids();
-    window.LuxeAnim.initCardTilt();
-    window.LuxeAnim.initWishlistButtons();
-    window.LuxeAnim.initRipple();
+  if (window.TaeAnim) {
+    window.TaeAnim.initStaggerGrids();
+    window.TaeAnim.initCardTilt();
+    window.TaeAnim.initWishlistButtons();
+    window.TaeAnim.initRipple();
   }
 }
 
@@ -320,15 +347,13 @@ function initHomeWatchShowcase() {
 
   const products = window.PRODUCTS || [];
   const watches = products.filter(p => p.category === 'watches');
-  const itemsToRender = watches.slice(0, 8);
+  grid.innerHTML = watches.slice(0, 8).map(renderProductCard).join('');
 
-  grid.innerHTML = itemsToRender.map(renderProductCard).join('');
-
-  if (window.LuxeAnim) {
-    window.LuxeAnim.initStaggerGrids();
-    window.LuxeAnim.initCardTilt();
-    window.LuxeAnim.initWishlistButtons();
-    window.LuxeAnim.initRipple();
+  if (window.TaeAnim) {
+    window.TaeAnim.initStaggerGrids();
+    window.TaeAnim.initCardTilt();
+    window.TaeAnim.initWishlistButtons();
+    window.TaeAnim.initRipple();
   }
 }
 
@@ -350,15 +375,15 @@ function filterHomeWatches(brand, pillEl) {
 
   grid.innerHTML = watches.slice(0, 8).map(renderProductCard).join('');
 
-  if (window.LuxeAnim) {
-    window.LuxeAnim.initStaggerGrids();
-    window.LuxeAnim.initCardTilt();
-    window.LuxeAnim.initWishlistButtons();
-    window.LuxeAnim.initRipple();
+  if (window.TaeAnim) {
+    window.TaeAnim.initStaggerGrids();
+    window.TaeAnim.initCardTilt();
+    window.TaeAnim.initWishlistButtons();
+    window.TaeAnim.initRipple();
   }
 }
 
-// ── Products Page: Comprehensive Filtering & Sorting (Myntra Standard) ──
+// ── Products Page: Comprehensive Filtering & Sorting ──
 let allProducts = [];
 let activeFilters = {
   brands: [],
@@ -373,6 +398,49 @@ let activeFilters = {
 };
 let activeSortBy = 'featured';
 
+const CATEGORY_LABELS = {
+  all: { crumb: 'Shop All Luxury', title: 'Fashion, Watches & <em>Authentic Luxury</em>' },
+  clothing: { crumb: 'Clothing & Apparel', title: 'Designer <em>Clothing & Apparel</em>' },
+  watches: { crumb: 'Luxury Watches', title: 'Iconic <em>Luxury Timepieces</em>' },
+  bags: { crumb: 'Bags & Purses', title: 'Designer <em>Bags & Leather Goods</em>' },
+  sneakers: { crumb: 'Footwear & Sneakers', title: 'Exclusive <em>Sneakers & Footwear</em>' },
+  accessories: { crumb: 'Accessories & Eyewear', title: 'Fine <em>Accessories & Eyewear</em>' },
+  perfumes: { crumb: 'Niche Fragrances', title: 'Luxury <em>Fragrances & Perfumes</em>' }
+};
+
+function syncCategoryUI() {
+  const activeCat = activeFilters.categories.length === 1 ? activeFilters.categories[0] : 'all';
+  document.querySelectorAll('#category-pills-bar .brand-pill').forEach(pill => {
+    const pCat = (pill.dataset.catFilter || 'all').toLowerCase();
+    pill.classList.toggle('active', pCat === activeCat);
+  });
+
+  const info = CATEGORY_LABELS[activeCat] || CATEGORY_LABELS.all;
+  const bc = document.getElementById('catalog-breadcrumb-current');
+  if (bc) bc.textContent = info.crumb;
+  const titleEl = document.getElementById('catalog-hero-title');
+  if (titleEl) titleEl.innerHTML = info.title;
+}
+
+function updateMobileFilterBadge() {
+  const badge = document.getElementById('mobile-filter-badge');
+  if (!badge) return;
+  const checked = document.querySelectorAll(
+    '.filter-brand:checked, .filter-cat:checked, .filter-strap:checked, .filter-movement:checked, .filter-gender:checked'
+  ).length;
+  const priceRadio = document.querySelector('.price-bracket-radio:checked');
+  const discountRadio = document.querySelector('.filter-discount:checked');
+  let extra = 0;
+  if (priceRadio && priceRadio.value !== 'all') extra++;
+  if (discountRadio && discountRadio.value !== '0') extra++;
+  const total = checked + extra;
+  if (total > 0) {
+    badge.textContent = total;
+    badge.style.display = 'inline-flex';
+  } else {
+    badge.style.display = 'none';
+  }
+}
 
 function filterByCategory(cat, pillEl) {
   if (pillEl) {
@@ -381,28 +449,16 @@ function filterByCategory(cat, pillEl) {
   }
 
   document.querySelectorAll('.filter-cat').forEach(cb => {
-    if (cat === 'all') {
-      cb.checked = false;
-    } else {
-      cb.checked = (cb.value.toLowerCase() === cat.toLowerCase());
-    }
+    cb.checked = cat !== 'all' && cb.value.toLowerCase() === cat.toLowerCase();
   });
 
-  if (cat === 'all') {
-    activeFilters.categories = [];
-  } else {
-    activeFilters.categories = [cat.toLowerCase()];
-  }
+  activeFilters.categories = cat === 'all' ? [] : [cat.toLowerCase()];
 
-  const bc = document.getElementById('catalog-breadcrumb-current');
-  if (bc) {
-    bc.textContent = cat === 'all' ? 'All Products' : (cat === 'watches' ? "Men's Watches" : cat.toUpperCase());
-  }
-
+  syncCategoryUI();
   renderFilteredCatalog();
   updateFilterChips();
+  updateMobileFilterBadge();
 }
-window.filterByCategory = filterByCategory;
 
 function initProductsPage() {
   const grid = document.getElementById('products-grid');
@@ -414,18 +470,19 @@ function initProductsPage() {
   updateCategoryCounts();
   initFilterListeners();
   handleURLParameters();
+  syncCategoryUI();
   renderFilteredCatalog();
+  updateFilterChips();
+  updateMobileFilterBadge();
 }
 
 function buildDynamicBrandFilter() {
   const listEl = document.getElementById('brand-filter-list');
   if (!listEl) return;
 
-  // Extract unique brands with counts
   const brandCounts = {};
   allProducts.forEach(p => {
-    const b = p.brand;
-    brandCounts[b] = (brandCounts[b] || 0) + 1;
+    brandCounts[p.brand] = (brandCounts[p.brand] || 0) + 1;
   });
 
   const sortedBrands = Object.keys(brandCounts).sort();
@@ -443,14 +500,17 @@ function updateCategoryCounts() {
   const catCounts = { watches: 0, bags: 0, sneakers: 0, clothing: 0, accessories: 0, perfumes: 0 };
   allProducts.forEach(p => {
     const c = (p.category || '').toLowerCase();
-    if (catCounts[c] !== undefined) catCounts[c]++;
-    else catCounts[c] = 1;
+    catCounts[c] = (catCounts[c] || 0) + 1;
   });
 
   for (const cat in catCounts) {
     const el = document.getElementById('count-cat-' + cat);
     if (el) el.textContent = catCounts[cat];
+    const pillEl = document.getElementById('pill-count-' + cat);
+    if (pillEl) pillEl.textContent = `(${catCounts[cat]})`;
   }
+  const allEl = document.getElementById('pill-count-all');
+  if (allEl) allEl.textContent = `(${allProducts.length})`;
 }
 
 function handleURLParameters() {
@@ -460,25 +520,22 @@ function handleURLParameters() {
   const movement = params.get('movement');
   const sale = params.get('sale');
 
-  if (cat) {
+  if (cat && cat.toLowerCase() !== 'all') {
     activeFilters.categories = [cat.toLowerCase()];
-    document.querySelectorAll(`.filter-cat[value="${cat.toLowerCase()}"]`).forEach(cb => cb.checked = true);
-    
-    // Update breadcrumb
-    const bc = document.getElementById('catalog-breadcrumb-current');
-    if (bc) bc.textContent = cat === 'watches' ? "Men's Watches" : cat.toUpperCase();
+    document.querySelectorAll(`.filter-cat[value="${cat.toLowerCase()}"]`).forEach(cb => { cb.checked = true; });
   }
   if (brand) {
     activeFilters.brands = [brand];
-    document.querySelectorAll(`.filter-brand[value="${brand}"]`).forEach(cb => cb.checked = true);
-    // sync top pills
+    document.querySelectorAll('.filter-brand').forEach(cb => {
+      if (cb.value.toLowerCase() === brand.toLowerCase()) cb.checked = true;
+    });
     document.querySelectorAll('#brand-pills-bar .brand-pill').forEach(pill => {
       pill.classList.toggle('active', pill.dataset.brandFilter && pill.dataset.brandFilter.toLowerCase() === brand.toLowerCase());
     });
   }
   if (movement) {
     activeFilters.movements = [movement];
-    document.querySelectorAll(`.filter-movement[value="${movement}"]`).forEach(cb => cb.checked = true);
+    document.querySelectorAll(`.filter-movement[value="${movement}"]`).forEach(cb => { cb.checked = true; });
   }
   if (sale === '1') {
     activeFilters.minDiscount = 40;
@@ -488,7 +545,6 @@ function handleURLParameters() {
 }
 
 function initFilterListeners() {
-  // Brand search within filter
   const brandSearch = document.getElementById('brand-filter-search');
   if (brandSearch) {
     brandSearch.addEventListener('input', () => {
@@ -500,40 +556,40 @@ function initFilterListeners() {
     });
   }
 
-  // Quick brand pills bar
   document.querySelectorAll('#brand-pills-bar .brand-pill').forEach(pill => {
     pill.addEventListener('click', function() {
       document.querySelectorAll('#brand-pills-bar .brand-pill').forEach(p => p.classList.remove('active'));
       this.classList.add('active');
 
       const targetBrand = this.dataset.brandFilter;
-      // Clear individual brand checkboxes
-      document.querySelectorAll('.filter-brand').forEach(cb => cb.checked = false);
+      document.querySelectorAll('.filter-brand').forEach(cb => { cb.checked = false; });
 
       if (!targetBrand || targetBrand === 'ALL') {
         activeFilters.brands = [];
       } else {
         activeFilters.brands = [targetBrand];
-        const matchingCb = document.querySelector(`.filter-brand[value="${targetBrand}"]`);
-        if (matchingCb) matchingCb.checked = true;
+        document.querySelectorAll('.filter-brand').forEach(cb => {
+          if (cb.value.toLowerCase() === targetBrand.toLowerCase()) cb.checked = true;
+        });
       }
       renderFilteredCatalog();
       updateFilterChips();
+      updateMobileFilterBadge();
     });
   });
 
-  // Brand checkboxes
   const brandListEl = document.getElementById('brand-filter-list');
   if (brandListEl) {
     brandListEl.addEventListener('change', e => {
       if (e.target.classList.contains('filter-brand')) {
         const val = e.target.value;
         if (e.target.checked) {
-          if (!activeFilters.brands.includes(val)) activeFilters.brands.push(val);
+          if (!activeFilters.brands.some(b => b.toLowerCase() === val.toLowerCase())) {
+            activeFilters.brands.push(val);
+          }
         } else {
           activeFilters.brands = activeFilters.brands.filter(b => b.toLowerCase() !== val.toLowerCase());
         }
-        // sync top pills
         document.querySelectorAll('#brand-pills-bar .brand-pill').forEach(p => {
           if (activeFilters.brands.length === 1 && p.dataset.brandFilter && p.dataset.brandFilter.toLowerCase() === activeFilters.brands[0].toLowerCase()) {
             p.classList.add('active');
@@ -545,11 +601,11 @@ function initFilterListeners() {
         });
         renderFilteredCatalog();
         updateFilterChips();
+        updateMobileFilterBadge();
       }
     });
   }
 
-  // Category checkboxes
   document.querySelectorAll('.filter-cat').forEach(cb => {
     cb.addEventListener('change', function() {
       const catVal = this.value.toLowerCase();
@@ -558,12 +614,13 @@ function initFilterListeners() {
       } else {
         activeFilters.categories = activeFilters.categories.filter(c => c !== catVal);
       }
+      syncCategoryUI();
       renderFilteredCatalog();
       updateFilterChips();
+      updateMobileFilterBadge();
     });
   });
 
-  // Strap checkboxes
   document.querySelectorAll('.filter-strap').forEach(cb => {
     cb.addEventListener('change', function() {
       const val = this.value;
@@ -574,10 +631,10 @@ function initFilterListeners() {
       }
       renderFilteredCatalog();
       updateFilterChips();
+      updateMobileFilterBadge();
     });
   });
 
-  // Movement checkboxes
   document.querySelectorAll('.filter-movement').forEach(cb => {
     cb.addEventListener('change', function() {
       const val = this.value;
@@ -588,10 +645,10 @@ function initFilterListeners() {
       }
       renderFilteredCatalog();
       updateFilterChips();
+      updateMobileFilterBadge();
     });
   });
 
-  // Gender checkboxes
   document.querySelectorAll('.filter-gender').forEach(cb => {
     cb.addEventListener('change', function() {
       const val = this.value;
@@ -602,10 +659,10 @@ function initFilterListeners() {
       }
       renderFilteredCatalog();
       updateFilterChips();
+      updateMobileFilterBadge();
     });
   });
 
-  // Price slider
   const priceSlider = document.getElementById('price-range');
   const priceLabel = document.getElementById('price-max-label');
   if (priceSlider) {
@@ -613,14 +670,12 @@ function initFilterListeners() {
       const val = parseInt(priceSlider.value, 10);
       activeFilters.maxPrice = val;
       if (priceLabel) priceLabel.textContent = formatPrice(val);
-      // Reset radio bracket to all
       const allRadio = document.querySelector('.price-bracket-radio[value="all"]');
       if (allRadio) allRadio.checked = true;
       renderFilteredCatalog();
     });
   }
 
-  // Price radio brackets
   document.querySelectorAll('.price-bracket-radio').forEach(rb => {
     rb.addEventListener('change', function() {
       if (this.value === 'all') {
@@ -633,19 +688,19 @@ function initFilterListeners() {
       }
       renderFilteredCatalog();
       updateFilterChips();
+      updateMobileFilterBadge();
     });
   });
 
-  // Discount radio
   document.querySelectorAll('.filter-discount').forEach(rb => {
     rb.addEventListener('change', function() {
       activeFilters.minDiscount = parseInt(this.value, 10) || 0;
       renderFilteredCatalog();
       updateFilterChips();
+      updateMobileFilterBadge();
     });
   });
 
-  // Sort select
   const sortSelect = document.getElementById('sort-select');
   if (sortSelect) {
     sortSelect.addEventListener('change', e => {
@@ -654,7 +709,6 @@ function initFilterListeners() {
     });
   }
 
-  // Clear filters
   const clearBtn = document.getElementById('clear-filters');
   if (clearBtn) clearBtn.addEventListener('click', clearFilters);
 }
@@ -671,22 +725,23 @@ function clearFilters() {
     minDiscount: 0,
     searchQuery: ''
   };
-
-  document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-  document.querySelectorAll('.price-bracket-radio[value="all"]').forEach(rb => rb.checked = true);
-  document.querySelectorAll('.filter-discount[value="0"]').forEach(rb => rb.checked = true);
-  
+  document.querySelectorAll('.filter-brand, .filter-cat, .filter-strap, .filter-movement, .filter-gender').forEach(cb => { cb.checked = false; });
   const priceSlider = document.getElementById('price-range');
-  const priceLabel = document.getElementById('price-max-label');
   if (priceSlider) priceSlider.value = 1500000;
-  if (priceLabel) priceLabel.textContent = '₦1,500,000';
-
+  const priceLabel = document.getElementById('price-max-label');
+  if (priceLabel) priceLabel.textContent = formatPrice(1500000);
+  const allPriceRb = document.querySelector('.price-bracket-radio[value="all"]');
+  if (allPriceRb) allPriceRb.checked = true;
+  const zeroDiscRb = document.querySelector('.filter-discount[value="0"]');
+  if (zeroDiscRb) zeroDiscRb.checked = true;
   document.querySelectorAll('#brand-pills-bar .brand-pill').forEach(p => {
     p.classList.toggle('active', p.dataset.brandFilter === 'ALL');
   });
 
+  syncCategoryUI();
   renderFilteredCatalog();
   updateFilterChips();
+  updateMobileFilterBadge();
 }
 
 function renderFilteredCatalog() {
@@ -696,28 +751,21 @@ function renderFilteredCatalog() {
 
   let list = [...allProducts];
 
-  // Brand filter
   if (activeFilters.brands.length > 0) {
     list = list.filter(p => activeFilters.brands.some(b => b.toLowerCase() === p.brand.toLowerCase()));
   }
 
-  // Category filter
   if (activeFilters.categories.length > 0) {
     list = list.filter(p => activeFilters.categories.some(c => c.toLowerCase() === (p.category || '').toLowerCase()));
   }
-  if (activeFilters.genders.length > 0) {
-    list = list.filter(p => activeFilters.genders.includes(p.gender));
-  }
 
-  // Strap material filter
   if (activeFilters.strapMaterials.length > 0) {
     list = list.filter(p => {
-      const strap = (p.strapMaterial || '').toLowerCase();
+      const strap = (p.strapMaterial || p.material || '').toLowerCase();
       return activeFilters.strapMaterials.some(sm => strap.includes(sm.toLowerCase()));
     });
   }
 
-  // Movement filter
   if (activeFilters.movements.length > 0) {
     list = list.filter(p => {
       const move = (p.movement || '').toLowerCase();
@@ -725,38 +773,39 @@ function renderFilteredCatalog() {
     });
   }
 
-  // Gender filter
   if (activeFilters.genders.length > 0) {
-    list = list.filter(p => activeFilters.genders.some(g => (p.gender || 'unisex').toLowerCase() === g.toLowerCase() || p.gender === 'unisex'));
+    list = list.filter(p =>
+      activeFilters.genders.some(g => (p.gender || 'unisex').toLowerCase() === g.toLowerCase() || (p.gender || '').toLowerCase() === 'unisex')
+    );
   }
 
-  // Price range filter
   list = list.filter(p => p.price >= activeFilters.minPrice && p.price <= activeFilters.maxPrice);
 
-  // Discount range
   if (activeFilters.minDiscount > 0) {
     list = list.filter(p => savingsPercent(p.price, p.originalPrice) >= activeFilters.minDiscount);
   }
 
-  // Sorting
   switch (activeSortBy) {
     case 'price-asc':
-      list.sort((a,b) => a.price - b.price);
+      list.sort((a, b) => a.price - b.price);
       break;
     case 'price-desc':
-      list.sort((a,b) => b.price - a.price);
+      list.sort((a, b) => b.price - a.price);
       break;
     case 'savings':
-      list.sort((a,b) => savingsPercent(b.price, b.originalPrice) - savingsPercent(a.price, a.originalPrice));
+      list.sort((a, b) => savingsPercent(b.price, b.originalPrice) - savingsPercent(a.price, a.originalPrice));
       break;
     case 'rating':
-      list.sort((a,b) => (b.rating || 4.5) - (a.rating || 4.5));
+      list.sort((a, b) => (b.rating || 4.5) - (a.rating || 4.5));
       break;
     case 'newest':
-      list.sort((a,b) => b.id - a.id);
+      list.sort((a, b) => b.id - a.id);
       break;
     default:
-      list.sort((a,b) => (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0) || (b.reviews || 0) - (a.reviews || 0));
+      list.sort((a, b) =>
+        (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0) ||
+        (b.ratingCount || b.reviews || 0) - (a.ratingCount || a.reviews || 0)
+      );
   }
 
   if (countEl) countEl.textContent = `${list.length} item${list.length !== 1 ? 's' : ''}`;
@@ -764,18 +813,18 @@ function renderFilteredCatalog() {
   if (!list.length) {
     grid.innerHTML = `
       <div style="grid-column:1/-1;text-align:center;padding:5rem 2rem;color:var(--text-muted)">
-        <div style="font-size:3.5rem;margin-bottom:1rem">🔍</div>
-        <h3 style="font-size:1.4rem;font-weight:700;margin-bottom:0.5rem;color:var(--text)">No Matching Timepieces Found</h3>
-        <p style="font-size:0.92rem;margin-bottom:1.5rem">Try clearing some of your filters to explore our full watch and designer catalog.</p>
+        <div style="font-size:3rem;margin-bottom:1rem">🔍</div>
+        <h3 style="font-size:1.35rem;font-weight:700;margin-bottom:0.5rem;color:var(--text)">No Matching Luxury Items Found</h3>
+        <p style="font-size:0.92rem;margin-bottom:1.5rem">Try adjusting or clearing your filters to explore our full Fashion, Watches & Accessories edit.</p>
         <button onclick="clearFilters()" class="btn btn-primary" style="margin-inline:auto">Reset All Filters</button>
       </div>`;
   } else {
     grid.innerHTML = list.map(renderProductCard).join('');
-    if (window.LuxeAnim) {
-      window.LuxeAnim.initStaggerGrids();
-      window.LuxeAnim.initCardTilt();
-      window.LuxeAnim.initWishlistButtons();
-      window.LuxeAnim.initRipple();
+    if (window.TaeAnim) {
+      window.TaeAnim.initStaggerGrids();
+      window.TaeAnim.initCardTilt();
+      window.TaeAnim.initWishlistButtons();
+      window.TaeAnim.initRipple();
     }
   }
 }
@@ -787,8 +836,9 @@ function updateFilterChips() {
   const chips = [];
   activeFilters.brands.forEach(b => chips.push({ label: b, type: 'brand', val: b }));
   activeFilters.categories.forEach(c => chips.push({ label: c.toUpperCase(), type: 'cat', val: c }));
-  activeFilters.strapMaterials.forEach(s => chips.push({ label: 'Strap: ' + s, type: 'strap', val: s }));
+  activeFilters.strapMaterials.forEach(s => chips.push({ label: 'Material: ' + s, type: 'strap', val: s }));
   activeFilters.movements.forEach(m => chips.push({ label: 'Movement: ' + m, type: 'movement', val: m }));
+  activeFilters.genders.forEach(g => chips.push({ label: 'Gender: ' + g, type: 'gender', val: g }));
   if (activeFilters.minDiscount > 0) chips.push({ label: `${activeFilters.minDiscount}%+ Off`, type: 'discount', val: '0' });
 
   if (!chips.length) { area.innerHTML = ''; return; }
@@ -799,7 +849,7 @@ function updateFilterChips() {
       ${chips.map(chip => `
         <span style="display:inline-flex;align-items:center;gap:0.4rem;background:#fff;border:1.5px solid var(--green-light);color:var(--green-dark);padding:0.25rem 0.65rem;border-radius:99px;font-size:0.78rem;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,0.05)">
           ${chip.label}
-          <button onclick="removeFilterChip('${chip.type}', '${chip.val}')" style="background:none;border:none;cursor:pointer;color:var(--green);font-size:0.9rem;line-height:1;display:flex;align-items:center" aria-label="Remove filter">✕</button>
+          <button onclick="removeFilterChip('${chip.type}', '${chip.val}')" style="background:none;border:none;cursor:pointer;color:var(--green);font-size:0.85rem;line-height:1;display:flex;align-items:center" aria-label="Remove filter">✕</button>
         </span>
       `).join('')}
       <button onclick="clearFilters()" style="margin-left:auto;background:none;border:none;color:var(--green-dark);font-size:0.78rem;font-weight:800;cursor:pointer;text-decoration:underline">Clear All</button>
@@ -810,25 +860,35 @@ function updateFilterChips() {
 function removeFilterChip(type, val) {
   if (type === 'brand') {
     activeFilters.brands = activeFilters.brands.filter(b => b.toLowerCase() !== val.toLowerCase());
-    document.querySelectorAll(`.filter-brand[value="${val}"]`).forEach(cb => cb.checked = false);
+    document.querySelectorAll('.filter-brand').forEach(cb => {
+      if (cb.value.toLowerCase() === val.toLowerCase()) cb.checked = false;
+    });
+    document.querySelectorAll('#brand-pills-bar .brand-pill').forEach(p => {
+      p.classList.toggle('active', activeFilters.brands.length === 0 && p.dataset.brandFilter === 'ALL');
+    });
   } else if (type === 'cat') {
     activeFilters.categories = activeFilters.categories.filter(c => c.toLowerCase() !== val.toLowerCase());
-    document.querySelectorAll(`.filter-cat[value="${val}"]`).forEach(cb => cb.checked = false);
+    document.querySelectorAll(`.filter-cat[value="${val}"]`).forEach(cb => { cb.checked = false; });
+    syncCategoryUI();
   } else if (type === 'strap') {
     activeFilters.strapMaterials = activeFilters.strapMaterials.filter(s => s !== val);
-    document.querySelectorAll(`.filter-strap[value="${val}"]`).forEach(cb => cb.checked = false);
+    document.querySelectorAll(`.filter-strap[value="${val}"]`).forEach(cb => { cb.checked = false; });
   } else if (type === 'movement') {
     activeFilters.movements = activeFilters.movements.filter(m => m !== val);
-    document.querySelectorAll(`.filter-movement[value="${val}"]`).forEach(cb => cb.checked = false);
+    document.querySelectorAll(`.filter-movement[value="${val}"]`).forEach(cb => { cb.checked = false; });
+  } else if (type === 'gender') {
+    activeFilters.genders = activeFilters.genders.filter(g => g !== val);
+    document.querySelectorAll(`.filter-gender[value="${val}"]`).forEach(cb => { cb.checked = false; });
   } else if (type === 'discount') {
     activeFilters.minDiscount = 0;
-    document.querySelectorAll('.filter-discount[value="0"]').forEach(rb => rb.checked = true);
+    document.querySelectorAll('.filter-discount[value="0"]').forEach(rb => { rb.checked = true; });
   }
   renderFilteredCatalog();
   updateFilterChips();
+  updateMobileFilterBadge();
 }
 
-// ── Product Detail Page (Myntra Standard) ──
+// ── Product Detail Page ──
 function initProductDetailPage() {
   const detailName = document.getElementById('detail-name');
   if (!detailName) return;
@@ -836,14 +896,15 @@ function initProductDetailPage() {
   const params = new URLSearchParams(window.location.search);
   let id = parseInt(params.get('id'), 10);
   if (!id) {
-    id = parseInt(localStorage.getItem('luxenaija_viewing'), 10) || 101;
+    id = parseInt(localStorage.getItem('tae_viewing'), 10) || 101;
   }
 
   const products = window.PRODUCTS || [];
   const product = products.find(p => p.id === id) || products[0];
   if (!product) return;
 
-  document.title = `${product.brand} ${product.name} — LuxeNaija`;
+  const displayTitle = getDisplayTitle(product);
+  document.title = `${displayTitle} — The Authentic Edit`;
 
   const brandEl = document.getElementById('detail-brand');
   if (brandEl) brandEl.textContent = product.brand;
@@ -859,99 +920,112 @@ function initProductDetailPage() {
   if (savingsEl) savingsEl.textContent = `Save ${savingsPercent(product.price, product.originalPrice)}% OFF`;
 
   const descEl = document.getElementById('detail-desc');
-  if (descEl) descEl.textContent = product.description || 'Crafted with premium materials and sourced directly from official brand boutiques with full receipts.';
+  if (descEl) descEl.textContent = product.description || 'Crafted with premium materials and sourced directly from official global brand boutiques with original receipts.';
 
   const bcEl = document.getElementById('detail-breadcrumb');
-  if (bcEl) bcEl.textContent = `${product.brand} ${product.name}`;
+  if (bcEl) bcEl.textContent = displayTitle;
 
   const ratingEl = document.getElementById('detail-rating');
   if (ratingEl) ratingEl.textContent = (product.rating || 4.8).toFixed(1);
 
   const reviewsEl = document.getElementById('detail-reviews');
   if (reviewsEl) {
-    const rev = product.reviews || 840;
+    const rev = product.ratingCount || product.reviews || 420;
     reviewsEl.textContent = `${Number(rev).toLocaleString()} Ratings & Verified Reviews`;
   }
 
   const mainImg = document.getElementById('detail-main-img');
   if (mainImg) {
     mainImg.src = product.image;
-    mainImg.alt = `${product.brand} ${product.name}`;
+    mainImg.alt = displayTitle;
   }
 
   const thumbImg = document.getElementById('thumb-1');
   if (thumbImg) thumbImg.src = product.image;
 
-  // Options / Sizes
-  const sizesContainer = document.getElementById('detail-sizes');
-  if (sizesContainer) {
-    const sizes = (product.sizes && product.sizes.length) ? product.sizes : ['Standard One Size'];
-    window._selectedDetailSize = sizes[0];
-    sizesContainer.innerHTML = sizes.map((s, idx) => `
-      <button class="size-btn ${idx===0?'active':''}" onclick="selectDetailSize(this, '${s}')" style="padding:0.45rem 1.1rem;border-radius:8px;font-weight:600;font-size:0.88rem">${s}</button>
-    `).join('');
+  // Dynamic Options / Sizes label & buttons
+  const cat = (product.category || '').toLowerCase();
+  const optionsLabel = document.getElementById('detail-options-label');
+  if (optionsLabel) {
+    if (cat === 'clothing' || cat === 'sneakers') optionsLabel.textContent = 'Select Size';
+    else if (cat === 'perfumes') optionsLabel.textContent = 'Bottle Volume';
+    else if (cat === 'watches') optionsLabel.textContent = 'Case & Strap Option';
+    else optionsLabel.textContent = 'Size / Edition';
   }
 
-  // Specifications Grid (Myntra Standard)
+  const sizesContainer = document.getElementById('detail-sizes');
+  if (sizesContainer) {
+    const fallbackOpt = product.caseDiameter || product.volume || 'Standard One Size';
+    const sizes = (product.sizes && product.sizes.length) ? product.sizes : [fallbackOpt];
+    window._selectedDetailSize = sizes[0];
+    sizesContainer.innerHTML = sizes.map((s, idx) => {
+      const safeS = String(s).replace(/"/g, '&quot;');
+      return `<button type="button" class="size-btn ${idx === 0 ? 'active' : ''}" data-size="${safeS}" onclick="selectDetailSize(this, this.dataset.size)" style="padding:0.45rem 1.1rem;border-radius:8px;font-weight:600;font-size:0.88rem">${s}</button>`;
+    }).join('');
+  }
+
+  // Category-specific Specifications Grid
   const specsGrid = document.getElementById('specs-grid');
   if (specsGrid) {
     let specs = [];
-    const cat = (product.category || '').toLowerCase();
     if (cat === 'watches') {
       specs = [
-        { label: 'Brand', val: product.brand },
-        { label: 'Model / Reference', val: product.sku || 'N/A' },
+        { label: 'Brand House', val: product.brand },
+        { label: 'Model / Reference', val: product.sku || 'Official Release' },
         { label: 'Movement / Caliber', val: product.movement || 'Quartz' },
         { label: 'Case Diameter', val: product.caseDiameter || '42 mm' },
         { label: 'Strap Material', val: product.strapMaterial || 'Stainless Steel' },
         { label: 'Dial Shape', val: product.dialShape || 'Round' },
         { label: 'Water Resistance', val: product.waterResistance || '50m (5 ATM)' },
         { label: 'Official Warranty', val: product.warranty || '2 Years International Brand Warranty' },
-        { label: 'Authenticity Certificate', val: 'Official Brand Box & Serial Verification Included' }
+        { label: 'Authenticity Guarantee', val: 'Original Brand Box, Card & Receipt Included' }
       ];
     } else if (cat === 'bags') {
       specs = [
-        { label: 'Brand', val: product.brand },
-        { label: 'Model', val: product.name },
+        { label: 'Brand House', val: product.brand },
+        { label: 'Style / SKU', val: product.sku || product.subcategory || 'Designer Bag' },
         { label: 'Material', val: product.material || 'Genuine Calfskin Leather' },
         { label: 'Dimensions', val: product.dimensions || '25 x 16 x 7 cm' },
-        { label: 'Hardware', val: product.hardware || 'Gold-Tone Metal' },
-        { label: 'Origin', val: 'Direct European Boutique Sourcing' },
+        { label: 'Hardware Finish', val: product.hardware || 'Polished Signature Metal' },
+        { label: 'Sourcing Origin', val: 'Direct Global Flagship Boutique' },
         { label: 'Packaging', val: 'Original Dustbag, Serial & Authentication Cards' }
       ];
     } else if (cat === 'sneakers') {
       specs = [
-        { label: 'Brand', val: product.brand },
-        { label: 'Silhouette', val: product.name },
-        { label: 'Upper Material', val: product.material || 'Premium Leather & Mesh' },
-        { label: 'Cushioning Sole', val: 'High-Response Cushioned Cupsole' },
-        { label: 'Sizing Standard', val: 'EU / UK Sizing' },
-        { label: 'Packaging', val: 'Original Retail Box, Extra Laces & Tags' }
+        { label: 'Brand House', val: product.brand },
+        { label: 'Reference / SKU', val: product.sku || 'Authentic Edition' },
+        { label: 'Upper Material', val: product.material || 'Premium Leather & Textile' },
+        { label: 'Sole Construction', val: 'Cushioned Performance Cupsole' },
+        { label: 'Sizing Standard', val: 'EU / UK True-to-Size Fit' },
+        { label: 'Packaging', val: 'Original Retail Box & Extra Tags' }
       ];
     } else if (cat === 'clothing') {
       specs = [
-        { label: 'Brand', val: product.brand },
-        { label: 'Style / Fit', val: 'Contemporary Luxury Fit' },
-        { label: 'Fabric Composition', val: product.material || '100% Organic French Terry Cotton' },
-        { label: 'Care Instructions', val: 'Dry Clean or Gentle Machine Wash Cold' },
-        { label: 'Origin', val: 'Authentic European Retail Flagship' }
+        { label: 'Brand House', val: product.brand },
+        { label: 'Garment Category', val: product.subcategory || 'Luxury Menswear / Womenswear' },
+        { label: 'Reference / SKU', val: product.sku || 'New Season' },
+        { label: 'Fabric Composition', val: product.material || '100% Premium Cotton' },
+        { label: 'Colorway', val: product.color || 'Signature Shade' },
+        { label: 'Care Instructions', val: 'Dry Clean or Gentle Cold Wash' },
+        { label: 'Packaging', val: 'Original Brand Swing Tags & Garment Bag' }
       ];
     } else if (cat === 'perfumes') {
       specs = [
-        { label: 'Brand House', val: product.brand },
+        { label: 'Fragrance House', val: product.brand },
         { label: 'Concentration', val: product.concentration || 'Eau de Parfum' },
         { label: 'Volume', val: product.volume || '70 ml / 2.4 fl.oz' },
         { label: 'Olfactory Notes', val: product.notes || 'Amber, Wood, Spices' },
-        { label: 'Longevity / Sillage', val: 'Extremely Long-Lasting (12+ Hours)' },
-        { label: 'Packaging', val: '100% Factory-Sealed Presentation Box' }
+        { label: 'Longevity / Sillage', val: 'Long-Lasting (12+ Hours)' },
+        { label: 'Packaging', val: '100% Factory-Sealed Retail Box' }
       ];
     } else {
       specs = [
-        { label: 'Brand', val: product.brand },
-        { label: 'Category', val: (product.category || 'Luxury Goods').toUpperCase() },
-        { label: 'Material', val: product.material || 'Fine Calfskin / Metal Alloy' },
-        { label: 'Hardware / Details', val: product.hardware || 'Polished Finish' },
-        { label: 'Packaging', val: 'Signature Brand Presentation Box' }
+        { label: 'Brand House', val: product.brand },
+        { label: 'Category', val: product.subcategory || (product.category || 'Accessories').toUpperCase() },
+        { label: 'Reference / SKU', val: product.sku || 'Signature Edition' },
+        { label: 'Material', val: product.material || 'Genuine Calfskin / Acetate' },
+        { label: 'Hardware / Finish', val: product.hardware || 'Signature Polished Finish' },
+        { label: 'Packaging', val: 'Official Brand Case, Pouch & Authenticity Card' }
       ];
     }
 
@@ -963,11 +1037,9 @@ function initProductDetailPage() {
     `).join('');
   }
 
-  // Delivery days
   const deliveryDaysEl = document.getElementById('detail-delivery-days');
   if (deliveryDaysEl) deliveryDaysEl.textContent = `≤ ${product.deliveryDays || 18} days`;
 
-  // Add to Bag Button
   const addBtn = document.getElementById('detail-add-cart');
   if (addBtn) {
     addBtn.onclick = () => {
@@ -977,7 +1049,6 @@ function initProductDetailPage() {
     };
   }
 
-  // Qty buttons
   const qtyMinus = document.getElementById('detail-qty-minus');
   const qtyPlus = document.getElementById('detail-qty-plus');
   const qtyInput = document.getElementById('detail-qty');
@@ -992,27 +1063,41 @@ function initProductDetailPage() {
     };
   }
 
-  // Wishlist
   const wishBtn = document.getElementById('detail-wishlist');
   if (wishBtn) {
     wishBtn.dataset.pid = product.id;
-    const wl = JSON.parse(localStorage.getItem('luxenaija_wishlist') || '[]');
-    if (wl.includes(product.id)) wishBtn.classList.add('active');
+    const wl = (window.TaeAnim ? window.TaeAnim.getWishlist() : []);
+    const isSaved = wl.includes(product.id);
+    wishBtn.classList.toggle('active', isSaved);
+    wishBtn.textContent = isSaved ? '♥ Saved to Wishlist' : '♡ Wishlist';
     wishBtn.onclick = () => {
-      if (window.LuxeAnim) window.LuxeAnim.toggleWishlist(product.id);
+      if (window.TaeAnim) window.TaeAnim.toggleWishlist(product.id);
     };
   }
+
+  // Detail Page Info Accordions
+  document.querySelectorAll('#detail-accordion .accordion-trigger').forEach(trigger => {
+    if (trigger.dataset.accBound) return;
+    trigger.dataset.accBound = '1';
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.accordion-item');
+      if (!item) return;
+      const isOpen = item.classList.contains('open');
+      item.classList.toggle('open', !isOpen);
+      trigger.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
 
   // Related Grid
   const relatedGrid = document.getElementById('related-grid');
   if (relatedGrid) {
     const related = products.filter(p => p.id !== product.id && (p.category === product.category || p.brand === product.brand)).slice(0, 4);
     relatedGrid.innerHTML = related.map(renderProductCard).join('');
-    if (window.LuxeAnim) {
-      window.LuxeAnim.initStaggerGrids();
-      window.LuxeAnim.initCardTilt();
-      window.LuxeAnim.initWishlistButtons();
-      window.LuxeAnim.initRipple();
+    if (window.TaeAnim) {
+      window.TaeAnim.initStaggerGrids();
+      window.TaeAnim.initCardTilt();
+      window.TaeAnim.initWishlistButtons();
+      window.TaeAnim.initRipple();
     }
   }
 }
@@ -1032,12 +1117,45 @@ function setDetailThumb(el) {
 }
 
 // ── Cart & Checkout Page ──
+let selectedPaymentMethod = 'Paystack';
+
 function initCartPage() {
   const cartList = document.getElementById('cart-items') || document.getElementById('cart-items-list');
   if (!cartList) return;
 
   renderCartPage();
+  bindPaymentMethods();
   bindCheckoutHandlers();
+}
+
+function bindPaymentMethods() {
+  const methods = document.querySelectorAll('.payment-methods .pay-method');
+  const secNote = document.getElementById('payment-security-note');
+  if (!methods.length) return;
+
+  const noteMap = {
+    'pay-paystack': { label: 'Paystack', msg: 'All card & bank payments are encrypted and secured by Paystack.' },
+    'pay-flutterwave': { label: 'Flutterwave', msg: 'Protected by Flutterwave 256-bit SSL escrow until delivery.' },
+    'pay-transfer': { label: 'Bank Transfer', msg: 'Instant Naira bank transfer confirmation via official TAE account.' }
+  };
+
+  function selectPay(el) {
+    methods.forEach(m => m.classList.remove('active'));
+    el.classList.add('active');
+    const info = noteMap[el.id] || { label: el.textContent.trim(), msg: 'Secured pre-order checkout.' };
+    selectedPaymentMethod = info.label;
+    if (secNote) secNote.textContent = info.msg;
+  }
+
+  methods.forEach(m => {
+    m.addEventListener('click', () => selectPay(m));
+    m.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectPay(m);
+      }
+    });
+  });
 }
 
 function renderCartPage() {
@@ -1070,17 +1188,17 @@ function renderCartPage() {
     return `
       <div class="cart-item">
         <div class="cart-item-img">
-          <img src="${item.image || 'images/logo.jpg'}" alt="${item.name}" onerror="this.src='images/logo.jpg'">
+          <img src="${item.image || 'images/tae-logo.jpg'}" alt="${item.name}" onerror="this.src='images/tae-logo.jpg'">
         </div>
         <div class="cart-item-details">
-          <div class="cart-item-brand">${item.brand || 'Luxury'}</div>
+          <div class="cart-item-brand">${item.brand || 'The Authentic Edit'}</div>
           <div class="cart-item-name">${item.name}</div>
           <div class="cart-item-size">Option: <strong>${item.size || 'Standard'}</strong></div>
           <div class="qty-control">
-            <button class="qty-btn" onclick="updateQty('${item.key}', -1)">−</button>
+            <button type="button" class="qty-btn" onclick="updateQty('${item.key}', -1)">−</button>
             <span class="qty-num">${qty}</span>
-            <button class="qty-btn" onclick="updateQty('${item.key}', 1)">+</button>
-            <button class="cart-item-remove" onclick="removeFromCart('${item.key}')">Remove</button>
+            <button type="button" class="qty-btn" onclick="updateQty('${item.key}', 1)">+</button>
+            <button type="button" class="cart-item-remove" onclick="removeFromCart('${item.key}')">Remove</button>
           </div>
         </div>
         <div class="cart-item-price">
@@ -1104,77 +1222,83 @@ function renderCartPage() {
 
 function bindCheckoutHandlers() {
   const checkoutForm = document.getElementById('checkout-form');
-  const placeBtn = document.getElementById('place-order-btn');
+  if (!checkoutForm) return;
 
-  function handleOrderSubmission(e) {
-    if (e) e.preventDefault();
+  checkoutForm.addEventListener('submit', function(e) {
+    e.preventDefault();
     if (!cart.length) {
-      showToast('Your pre-order cart is empty! 🛍️', 'error');
+      showToast('Your pre-order bag is empty!', 'error');
       return;
     }
 
     const firstName = document.getElementById('first-name')?.value?.trim() || '';
     const lastName = document.getElementById('last-name')?.value?.trim() || '';
-    const name = document.getElementById('order-name')?.value?.trim() || `${firstName} ${lastName}`.trim();
-    const email = document.getElementById('email')?.value?.trim() || document.getElementById('order-email')?.value?.trim() || '';
-    const phone = document.getElementById('phone')?.value?.trim() || document.getElementById('order-phone')?.value?.trim() || '';
-    const address = document.getElementById('address')?.value?.trim() || document.getElementById('order-address')?.value?.trim() || '';
-    const state = document.getElementById('state')?.value || document.getElementById('order-state')?.value || '';
+    const fullName = `${firstName} ${lastName}`.trim();
+    const email = document.getElementById('email')?.value?.trim() || '';
+    const phone = document.getElementById('phone')?.value?.trim() || '';
+    const address = document.getElementById('address')?.value?.trim() || '';
+    const state = document.getElementById('state')?.value || '';
+    const city = document.getElementById('city')?.value?.trim() || '';
 
-    if (!name || !email || !phone || !address || !state) {
-      showToast('Please fill in all delivery details ✍️', 'error');
+    if (!firstName || !lastName || !email || !phone || !address || !state || !city) {
+      showToast('Please complete all delivery details before placing your order.', 'error');
       return;
     }
 
-    const orderId = 'LN-' + Math.floor(100000 + Math.random() * 900000);
+    const subtotal = getCartTotal();
+    const shipping = subtotal >= 150000 ? 0 : 3500;
+    const orderId = 'TAE-' + Math.floor(100000 + Math.random() * 900000);
+    const nowIso = new Date().toISOString();
+
     const orderData = {
       id: orderId,
-      date: new Date().toISOString(),
-      customer: { name, email, phone, address, state },
+      createdAt: nowIso,
+      date: nowIso,
+      customer: { firstName, lastName, name: fullName, email, phone, address, city, state },
       items: [...cart],
-      subtotal: getCartTotal(),
-      total: getCartTotal() + (getCartTotal() >= 150000 ? 0 : 3500),
+      subtotal,
+      shipping,
+      total: subtotal + shipping,
+      paymentMethod: selectedPaymentMethod,
       batch: 'Batch 7',
       status: 'Payment Confirmed'
     };
 
-    const orders = JSON.parse(localStorage.getItem('luxenaija_orders') || '[]');
-    orders.push(orderData);
-    localStorage.setItem('luxenaija_orders', JSON.stringify(orders));
+    const orders = JSON.parse(localStorage.getItem('tae_orders') || '[]');
+    orders.unshift(orderData);
+    localStorage.setItem('tae_orders', JSON.stringify(orders));
 
     cart = [];
     saveCart();
     renderCartPage();
 
     showOrderSuccessModal(orderData);
-  }
-
-  if (checkoutForm) checkoutForm.addEventListener('submit', handleOrderSubmission);
-  if (placeBtn) placeBtn.addEventListener('click', handleOrderSubmission);
+  });
 }
 
 function showOrderSuccessModal(order) {
   const modal = document.createElement('div');
   modal.className = 'modal-overlay open';
-  modal.style.cssText = 'position:fixed;inset:0;background:rgba(12,81,63,0.6);backdrop-filter:blur(8px);z-index:99999;display:flex;align-items:center;justify-content:center;padding:1.5rem';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(12,81,63,0.65);backdrop-filter:blur(8px);z-index:99999;display:flex;align-items:center;justify-content:center;padding:1.5rem';
   modal.innerHTML = `
     <div style="background:#fff;border-radius:24px;max-width:480px;width:100%;padding:2.5rem;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.2)">
       <div style="width:68px;height:68px;background:var(--green-xlight);border:2px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2rem;color:var(--green)">✓</div>
-      <h3 style="font-family:var(--font-display);font-size:1.8rem;font-weight:700;color:var(--text);margin-bottom:0.5rem">Pre-Order Confirmed!</h3>
-      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1.5rem">Thank you, <strong>${order.customer.name}</strong>! Your items have been locked in for <strong>Batch 7</strong> sourcing.</p>
+      <h3 style="font-family:var(--font-display);font-size:1.85rem;font-weight:700;color:var(--text);margin-bottom:0.5rem">Pre-Order Confirmed!</h3>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1.5rem">Thank you, <strong>${order.customer.name}</strong>! Your TAE Batch 7 order is now locked in.</p>
       <div style="background:var(--off-white);padding:1rem;border-radius:12px;margin-bottom:1.5rem;font-size:0.85rem;text-align:left">
         <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem"><span>Order ID:</span><strong style="color:var(--green-dark)">${order.id}</strong></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem"><span>Payment:</span><span>${order.paymentMethod}</span></div>
         <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem"><span>Total:</span><strong>${formatPrice(order.total)}</strong></div>
-        <div style="display:flex;justify-content:space-between"><span>Delivery:</span><span>≤18 Days (${order.customer.state})</span></div>
+        <div style="display:flex;justify-content:space-between"><span>Delivery:</span><span>≤18 Days (${order.customer.city}, ${order.customer.state})</span></div>
       </div>
-      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.5rem">We have sent a confirmation to <strong>${order.customer.email}</strong> and our team will contact your WhatsApp.</p>
-      <button class="btn btn-primary btn-full" onclick="this.closest('.modal-overlay').remove(); window.location.href='index.html'" style="justify-content:center">Continue to Home →</button>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.5rem">Confirmation sent to <strong>${order.customer.email}</strong>. You will also receive WhatsApp batch tracking updates.</p>
+      <button class="btn btn-primary btn-full" onclick="this.closest('.modal-overlay').remove(); window.location.href='index.html'" style="justify-content:center">Continue to TAE Home →</button>
     </div>
   `;
   document.body.appendChild(modal);
 }
 
-// ── Live Search (Instant Autocomplete) ──
+// ── Live Search (Multi-Department Instant Autocomplete) ──
 function initLiveSearch() {
   const trigger = document.getElementById('search-trigger-btn');
   const modal = document.getElementById('search-modal');
@@ -1199,7 +1323,7 @@ function initLiveSearch() {
   trigger.addEventListener('click', openSearch);
   if (closeBtn) closeBtn.addEventListener('click', closeSearch);
   modal.addEventListener('click', e => { if (e.target === modal) closeSearch(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSearch(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeSearch(); });
 
   if (!input || !results) return;
 
@@ -1212,22 +1336,26 @@ function initLiveSearch() {
       p.name.toLowerCase().includes(q) ||
       p.brand.toLowerCase().includes(q) ||
       (p.category || '').toLowerCase().includes(q) ||
+      (p.subcategory || '').toLowerCase().includes(q) ||
+      (p.material || '').toLowerCase().includes(q) ||
+      (p.color || '').toLowerCase().includes(q) ||
       (p.movement || '').toLowerCase().includes(q) ||
-      (p.strapMaterial || '').toLowerCase().includes(q)
-    ).slice(0, 8);
+      (p.strapMaterial || '').toLowerCase().includes(q) ||
+      (Array.isArray(p.tags) && p.tags.some(t => t.toLowerCase().includes(q)))
+    ).slice(0, 10);
 
     if (!matches.length) {
-      results.innerHTML = `<div style="padding:2.5rem;text-align:center;color:var(--text-muted);font-size:0.95rem">No items found matching "${q}"</div>`;
+      results.innerHTML = `<div style="padding:2.5rem;text-align:center;color:var(--text-muted);font-size:0.95rem">No authentic items found matching "${q}"</div>`;
       return;
     }
 
     results.innerHTML = matches.map(p => `
       <div class="search-result-item" onclick="goToProduct(${p.id})">
-        <div class="search-result-img"><img src="${p.image}" alt="${p.brand}" onerror="this.src='images/logo.jpg'"></div>
+        <div class="search-result-img"><img src="${p.image}" alt="${p.brand}" onerror="this.src='images/tae-logo.jpg'"></div>
         <div style="flex:1">
           <div style="font-size:0.72rem;font-weight:800;color:var(--green);letter-spacing:0.15em;text-transform:uppercase">${p.brand}</div>
           <div style="font-weight:600;font-size:0.9rem;color:var(--text)">${p.name}</div>
-          <div style="font-size:0.75rem;color:var(--text-muted)">${p.movement || (p.category ? p.category.toUpperCase() : 'DESIGNER')}</div>
+          <div style="font-size:0.75rem;color:var(--text-muted)">${p.subcategory || p.movement || (p.category ? p.category.toUpperCase() : 'LUXURY')}</div>
         </div>
         <div style="font-weight:800;font-size:0.95rem;color:var(--green-dark);white-space:nowrap">${formatPrice(p.price)}</div>
       </div>
@@ -1235,28 +1363,26 @@ function initLiveSearch() {
   });
 }
 
-
-// ===== Mobile Catalog Controls (Filter Drawer + Sort Sheet + Hamburger) =====
+// ── Mobile Catalog Controls (Filter Drawer + Sort Sheet) ──
 function initMobileCatalogControls() {
-  const sidebar    = document.getElementById('filter-sidebar');
-  const backdrop   = document.getElementById('filter-drawer-backdrop');
+  const sidebar = document.getElementById('filter-sidebar');
+  const backdrop = document.getElementById('filter-drawer-backdrop');
   const openFilter = document.getElementById('open-filter-btn');
-  const closeFilter= document.getElementById('close-filter-drawer');
-  const applyBtn   = document.getElementById('mobile-apply-btn');
-  const clearMob   = document.getElementById('mobile-clear-btn');
-  const badge      = document.getElementById('mobile-filter-badge');
-  const sortSheet  = document.getElementById('sort-sheet-overlay');
-  const openSort   = document.getElementById('open-sort-btn');
-  const closeSort  = document.getElementById('close-sort-sheet');
+  const closeFilter = document.getElementById('close-filter-drawer');
+  const applyBtn = document.getElementById('mobile-apply-btn');
+  const clearMob = document.getElementById('mobile-clear-btn');
+  const sortSheet = document.getElementById('sort-sheet-overlay');
+  const openSort = document.getElementById('open-sort-btn');
+  const closeSort = document.getElementById('close-sort-sheet');
   const sortSelect = document.getElementById('sort-select');
 
   function openDrawer() {
-    if (sidebar)  sidebar.classList.add('drawer-open');
+    if (sidebar) sidebar.classList.add('drawer-open');
     if (backdrop) backdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
   function closeDrawer() {
-    if (sidebar)  sidebar.classList.remove('drawer-open');
+    if (sidebar) sidebar.classList.remove('drawer-open');
     if (backdrop) backdrop.classList.remove('active');
     document.body.style.overflow = '';
   }
@@ -1268,40 +1394,17 @@ function initMobileCatalogControls() {
     if (sortSheet) sortSheet.classList.remove('open');
     document.body.style.overflow = '';
   }
-  function updateFilterBadge() {
-    if (!badge) return;
-    const checked = document.querySelectorAll(
-      '.filter-cat:checked, .filter-strap:checked, .filter-movement:checked, .filter-gender:checked'
-    ).length;
-    const priceRadio = document.querySelector('.price-bracket-radio:checked');
-    const discountRadio = document.querySelector('.filter-discount:checked');
-    let extra = 0;
-    if (priceRadio && priceRadio.value !== 'all') extra++;
-    if (discountRadio && discountRadio.value !== '0') extra++;
-    const total = checked + extra;
-    if (total > 0) {
-      badge.textContent = total;
-      badge.style.display = 'inline-flex';
-    } else {
-      badge.style.display = 'none';
-    }
-  }
 
-  if (openFilter)  openFilter.addEventListener('click', openDrawer);
+  if (openFilter) openFilter.addEventListener('click', openDrawer);
   if (closeFilter) closeFilter.addEventListener('click', closeDrawer);
-  if (backdrop)    backdrop.addEventListener('click', closeDrawer);
-  if (applyBtn)    applyBtn.addEventListener('click', closeDrawer);
-  if (clearMob)    clearMob.addEventListener('click', () => {
-    const clearBtn = document.getElementById('clear-filters');
-    if (clearBtn) clearBtn.click();
-    updateFilterBadge();
-  });
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+  if (applyBtn) applyBtn.addEventListener('click', closeDrawer);
+  if (clearMob) clearMob.addEventListener('click', clearFilters);
 
   if (openSort) openSort.addEventListener('click', openSortSheet);
   if (closeSort) closeSort.addEventListener('click', closeSortSheet);
   if (sortSheet) sortSheet.addEventListener('click', e => { if (e.target === sortSheet) closeSortSheet(); });
 
-  // Mobile sort radio -> sync desktop select
   document.querySelectorAll('input[name="mobile-sort"]').forEach(radio => {
     radio.addEventListener('change', () => {
       if (!radio.checked) return;
@@ -1313,7 +1416,6 @@ function initMobileCatalogControls() {
     });
   });
 
-  // Sync desktop sort select -> mobile radio
   if (sortSelect) {
     sortSelect.addEventListener('change', () => {
       const r = document.querySelector(`input[name="mobile-sort"][value="${sortSelect.value}"]`);
@@ -1321,38 +1423,51 @@ function initMobileCatalogControls() {
     });
   }
 
-  // Update badge whenever a filter changes
-  document.querySelectorAll(
-    '.filter-cat, .filter-strap, .filter-movement, .filter-gender, .price-bracket-radio, .filter-discount'
-  ).forEach(el => el.addEventListener('change', updateFilterBadge));
-
-  updateFilterBadge();
+  updateMobileFilterBadge();
 }
 
-// ===== Hamburger Nav Menu =====
+// ── Hamburger Nav Menu (Single Authoritative Owner) ──
 function initHamburger() {
-  const ham    = document.getElementById('hamburger');
-  const menu   = document.getElementById('mobile-menu');
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
   const closeB = document.getElementById('mobile-menu-close');
   if (!ham || !menu) return;
+
+  const links = menu.querySelectorAll('a, button');
 
   function openMenu() {
     menu.classList.add('open');
     ham.classList.add('active');
+    ham.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    links.forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(-18px)';
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+        el.style.opacity = '1';
+        el.style.transform = 'translateX(0)';
+      }, 40 + i * 35);
+    });
   }
+
   function closeMenu() {
     menu.classList.remove('open');
     ham.classList.remove('active');
+    ham.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
   }
-  ham.addEventListener('click', openMenu);
+
+  ham.addEventListener('click', () => {
+    if (menu.classList.contains('open')) closeMenu();
+    else openMenu();
+  });
   if (closeB) closeB.addEventListener('click', closeMenu);
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu(); });
 }
 
-// ===== Bootstrapper =====
+// ── Bootstrapper ──
 document.addEventListener('DOMContentLoaded', function() {
   updateCartCount();
   initLiveSearch();
@@ -1376,9 +1491,6 @@ window.removeFilterChip = removeFilterChip;
 window.showToast = showToast;
 window.formatPrice = formatPrice;
 window.filterHomeWatches = filterHomeWatches;
+window.filterByCategory = filterByCategory;
 window.selectDetailSize = selectDetailSize;
 window.setDetailThumb = setDetailThumb;
-
-
-
-window.filterByCategory = filterByCategory;

@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Cart — LuxeNaija</title>
-  <meta name="description" content="Review your pre-order cart and complete checkout on LuxeNaija.">
+  <title>Your Pre-Order Bag — The Authentic Edit (TAE)</title>
+  <meta name="description" content="Review your Fashion, Watches &amp; Accessories pre-order bag and complete checkout on The Authentic Edit (TAE).">
+  <meta property="og:image" content="images/tae-og.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/tae-icon-180.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
 </head>
 <body>
 
 <!-- Page Loader -->
 <div class="page-loader" id="page-loader">
-  <div class="loader-logo">Luxe<span>Naija</span></div>
-  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <div class="loader-monogram-pill"><img src="images/tae-mark.png" alt="TAE"></div>
+  <div class="loader-brand">THE AUTHENTIC EDIT</div>
 </div>
 
 <!-- Scroll Progress -->
@@ -23,76 +25,77 @@
 <!-- Promo Bar -->
 <div class="promo-bar" aria-label="Promotions">
   <div class="promo-track" id="promo-track">
-    <div class="promo-item"><span class="promo-dot"></span> 🔥 Batch 7 Now Open — Pre-Order Before It Closes!</div>
-    <div class="promo-item"><span class="promo-dot"></span> ✈️ Free Delivery on Orders Above ₦150,000</div>
-    <div class="promo-item"><span class="promo-dot"></span> 💎 100% Authentic — Official Brand Receipts Included</div>
-    <div class="promo-item"><span class="promo-dot"></span> 🚀 Up to 70% Cheaper Than Local Market Prices</div>
-    <div class="promo-item"><span class="promo-dot"></span> 🇳🇬 Delivery Nationwide — Lagos, Abuja, PH & More</div>
-    <div class="promo-item"><span class="promo-dot"></span> 🔥 Batch 7 Now Open — Pre-Order Before It Closes!</div>
-    <div class="promo-item"><span class="promo-dot"></span> ✈️ Free Delivery on Orders Above ₦150,000</div>
-    <div class="promo-item"><span class="promo-dot"></span> 💎 100% Authentic — Official Brand Receipts Included</div>
-    <div class="promo-item"><span class="promo-dot"></span> 🚀 Up to 70% Cheaper Than Local Market Prices</div>
-    <div class="promo-item"><span class="promo-dot"></span> 🇳🇬 Delivery Nationwide — Lagos, Abuja, PH & More</div>
+    <div class="promo-item"><span class="promo-dot"></span> ✨ The Authentic Edit (TAE) — 100% Original. Timeless Style. Authentic Luxury.</div>
+    <div class="promo-item"><span class="promo-dot"></span> 👔 Fashion, Watches &amp; Accessories — Curated Global Luxury</div>
+    <div class="promo-item"><span class="promo-dot"></span> 🔥 Batch 7 Now Open — Save Up to 70% via Direct Global Sourcing</div>
+    <div class="promo-item"><span class="promo-dot"></span> ✈️ Free Insured Delivery on Orders Above ₦150,000</div>
+    <div class="promo-item"><span class="promo-dot"></span> 🇳🇬 Nationwide Delivery Across All 36 States &amp; FCT</div>
+    <div class="promo-item"><span class="promo-dot"></span> ✨ The Authentic Edit (TAE) — 100% Original. Timeless Style. Authentic Luxury.</div>
+    <div class="promo-item"><span class="promo-dot"></span> 👔 Fashion, Watches &amp; Accessories — Curated Global Luxury</div>
+    <div class="promo-item"><span class="promo-dot"></span> 🔥 Batch 7 Now Open — Save Up to 70% via Direct Global Sourcing</div>
   </div>
 </div>
 
 <!-- NAVBAR -->
-<nav class="navbar scrolled" id="navbar">
+<nav class="navbar" id="navbar">
   <div class="container">
-    <a href="index.html" class="nav-logo">
-      <img src="images/logo.jpg" alt="LuxeNaija Logo" class="nav-logo-img">
+    <a href="index.html" class="nav-logo" aria-label="The Authentic Edit Home">
+      <div class="nav-logo-badge"><img src="images/tae-mark.png" alt="TAE Monogram" class="nav-logo-mark"></div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">The Authentic <span>Edit</span></span>
+        <span class="nav-brand-sub">Fashion · Watches · Accessories</span>
+      </div>
     </a>
-        <ul class="nav-links">
+    <ul class="nav-links" role="navigation" aria-label="Main navigation">
       <li><a href="index.html" id="nav-home">Home</a></li>
+      <li><a href="products.html?cat=clothing" id="nav-fashion">Fashion</a></li>
       <li><a href="products.html?cat=watches" id="nav-watches" class="nav-link-badge">Watches <span>50+</span></a></li>
-      <li><a href="products.html?cat=bags" id="nav-bags">Bags & Purses</a></li>
-      <li><a href="products.html?cat=sneakers" id="nav-sneakers">Sneakers</a></li>
-      <li><a href="products.html?cat=clothing" id="nav-clothing">Clothing</a></li>
       <li><a href="products.html?cat=accessories" id="nav-accessories">Accessories</a></li>
-      <li><a href="products.html?cat=perfumes" id="nav-perfumes">Fragrances</a></li>
       <li><a href="products.html" id="nav-shop">Shop All</a></li>
+      <li><a href="about.html" id="nav-about">How It Works</a></li>
     </ul>
     <div class="nav-actions">
       <button class="nav-icon-btn" id="search-trigger-btn" aria-label="Search catalog">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
-      <button class="nav-icon-btn" id="cart-btn" aria-label="View cart" onclick="location.href='cart.html'">
+      <button class="nav-icon-btn" id="cart-btn" aria-label="View bag" onclick="location.href='cart.html'">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         <span class="cart-count" id="cart-count">0</span>
       </button>
-      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
+
 <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true">
   <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">&#10005;</button>
   <a href="index.html">🏠 Home</a>
+  <a href="products.html?cat=clothing">👔 Clothing &amp; Fashion</a>
   <a href="products.html?cat=watches">⌚ Luxury Watches (50+)</a>
-  <a href="products.html?cat=bags">👜 Designer Bags & Purses</a>
+  <a href="products.html?cat=bags">👜 Designer Bags &amp; Purses</a>
   <a href="products.html?cat=sneakers">👟 Exclusive Sneakers</a>
-  <a href="products.html?cat=clothing">👕 High Fashion & Clothing</a>
-  <a href="products.html?cat=accessories">💍 Jewelry & Designer Belts</a>
-  <a href="products.html?cat=perfumes">✨ Luxury Fragrances</a>
-  <a href="products.html">🛍️ Shop All Products</a>
-  <a href="about.html">ℹ️ How It Works</a>
-  <a href="cart.html">🛒 View Cart</a>
+  <a href="products.html?cat=accessories">🕶️ Accessories &amp; Eyewear</a>
+  <a href="products.html?cat=perfumes">✨ Niche Fragrances</a>
+  <a href="products.html">🛍️ Shop All Luxury</a>
+  <a href="about.html">ℹ️ How TAE Works</a>
+  <a href="cart.html">🛒 View Bag</a>
 </div>
 
 <!-- PAGE HEADER -->
 <div class="page-hero">
   <div class="container">
-    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Cart</span></div>
-    <div class="section-label">Review Your Order</div>
-    <h1 class="section-title">Your <em>Pre-Order Cart</em></h1>
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Bag &amp; Checkout</span></div>
+    <div class="section-label">The Authentic Edit · Batch 7 Checkout</div>
+    <h1 class="section-title">Your <em>Pre-Order Bag</em></h1>
   </div>
 </div>
 
 <!-- EMPTY CART STATE -->
-<div id="cart-empty" style="display:none;text-align:center;padding:6rem 2rem">
-  <div style="font-size:4rem;margin-bottom:1.5rem">🛒</div>
-  <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:600;margin-bottom:0.75rem">Your cart is empty</h2>
-  <p class="text-muted" style="margin-bottom:2rem;max-width:400px;margin-inline:auto">Discover authentic luxury fashion and add items to your pre-order cart.</p>
-  <a href="products.html" class="btn btn-primary btn-lg" id="empty-cart-shop">Start Shopping →</a>
+<div id="cart-empty" style="display:none;text-align:center;padding:5.5rem 2rem">
+  <div style="font-size:4rem;margin-bottom:1.25rem">🛍️</div>
+  <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:700;margin-bottom:0.75rem;color:var(--text)">Your TAE Bag is Empty</h2>
+  <p class="text-muted" style="margin-bottom:2rem;max-width:440px;margin-inline:auto">Explore 100% original clothing, watches, handbags, sneakers, eyewear &amp; fragrances sourced directly from global boutiques.</p>
+  <a href="products.html" class="btn btn-primary btn-lg" id="empty-cart-shop">Explore The Catalog →</a>
 </div>
 
 <!-- CART CONTENT -->
@@ -106,18 +109,18 @@
         <a href="products.html" class="btn btn-outline" id="cart-continue-shopping">← Continue Shopping</a>
         <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;color:var(--text-muted)">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          Buyer protection on all orders
+          Escrow buyer protection on all orders
         </div>
       </div>
 
       <!-- Savings summary banner -->
-      <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,rgba(74,222,128,0.08),rgba(74,222,128,0.03));border:1px solid rgba(74,222,128,0.2);border-radius:var(--radius-md)">
-        <div style="display:flex;align-items:center;gap:0.75rem">
-          <span style="font-size:1.5rem">🎉</span>
+      <div style="margin-top:2rem;padding:1.35rem 1.5rem;background:var(--green-xlight);border:1.5px solid var(--green-light);border-radius:var(--radius-md)">
+        <div style="display:flex;align-items:center;gap:0.85rem">
+          <span style="font-size:1.5rem">💎</span>
           <div>
-            <div style="font-weight:600;font-size:0.95rem;color:#4ade80">You're saving big!</div>
+            <div style="font-weight:700;font-size:0.95rem;color:var(--green-dark)">Smart Global Sourcing Savings</div>
             <div style="font-size:0.85rem;color:var(--text-muted)">
-              vs. local market prices: <strong style="color:#4ade80" id="summary-savings">₦0</strong>
+              You are saving vs. local boutique markups: <strong style="color:var(--green-dark)" id="summary-savings">₦0</strong>
             </div>
           </div>
         </div>
@@ -134,26 +137,26 @@
           <span id="summary-subtotal">₦0</span>
         </div>
         <div class="summary-row">
-          <span>Shipping (Nigeria-wide)</span>
+          <span>Insured Delivery (Nationwide)</span>
           <span id="summary-shipping">₦3,500</span>
         </div>
         <div class="summary-row">
-          <span>Pre-order processing</span>
-          <span style="color:#4ade80">FREE</span>
+          <span>International Consolidation</span>
+          <span style="color:var(--green-dark);font-weight:700">FREE</span>
         </div>
         <div class="summary-row total">
           <span>Total</span>
           <span class="total-val" id="summary-total">₦0</span>
         </div>
 
-        <div style="margin:1.25rem 0;padding:0.85rem;background:var(--green-xlight);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.82rem;color:var(--text-muted);display:flex;gap:0.5rem;align-items:flex-start">
+        <div style="margin:1.25rem 0;padding:0.85rem 1rem;background:var(--green-xlight);border:1px solid var(--green-light);border-radius:var(--radius-sm);font-size:0.82rem;color:var(--text-muted);display:flex;gap:0.6rem;align-items:flex-start">
           <span style="color:var(--green)">⏰</span>
-          <span>Your order will be sourced within the current <strong style="color:#fff">Batch 7</strong> — estimated delivery <strong style="color:var(--green)">within 30 days</strong>.</span>
+          <span>Your order joins <strong style="color:var(--green-dark)">Batch 7</strong> — estimated delivery anywhere in Nigeria <strong style="color:var(--green-dark)">within 18–30 days</strong>.</span>
         </div>
 
         <!-- Delivery Form -->
         <form class="checkout-form" id="checkout-form" novalidate>
-          <h3 style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;margin-bottom:1rem">Delivery Details</h3>
+          <h3 style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:1rem;color:var(--text)">Delivery Details</h3>
 
           <div class="form-row">
             <div class="form-group">
@@ -167,7 +170,7 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="phone">Phone Number (WhatsApp preferred)</label>
+            <label class="form-label" for="phone">Phone Number (WhatsApp updates)</label>
             <input type="tel" class="form-input" id="phone" placeholder="+234 801 234 5678" required>
           </div>
 
@@ -177,8 +180,8 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="address">Delivery Address</label>
-            <input type="text" class="form-input" id="address" placeholder="House No, Street Name, Area" required>
+            <label class="form-label" for="address">Street / Delivery Address</label>
+            <input type="text" class="form-input" id="address" placeholder="House No, Street Name, Estate / Area" required>
           </div>
 
           <div class="form-row">
@@ -203,31 +206,31 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="city">City / LGA</label>
-              <input type="text" class="form-input" id="city" placeholder="Ikeja" required>
+              <input type="text" class="form-input" id="city" placeholder="Lekki / Victoria Island" required>
             </div>
           </div>
 
-          <h3 style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;margin:1.25rem 0 0.75rem">Payment Method</h3>
+          <h3 style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin:1.25rem 0 0.75rem;color:var(--text)">Payment Method</h3>
           <div class="payment-methods">
             <div class="pay-method active" id="pay-paystack" role="button" tabindex="0">
-              💳 Paystack
+              💳 Paystack (Card / USSD / Bank)
             </div>
             <div class="pay-method" id="pay-flutterwave" role="button" tabindex="0">
-              ⚡ Flutterwave
+              ⚡ Flutterwave Instant Checkout
             </div>
             <div class="pay-method" id="pay-transfer" role="button" tabindex="0">
-              🏦 Bank Transfer
+              🏦 Direct Naira Bank Transfer
             </div>
           </div>
 
-          <div style="margin:1rem 0;padding:0.75rem;background:var(--off-white);border-radius:var(--radius-sm);font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;gap:0.5rem">
+          <div style="margin:1rem 0 1.25rem;padding:0.75rem;background:var(--off-white);border-radius:var(--radius-sm);font-size:0.8rem;color:var(--text-muted);display:flex;align-items:center;gap:0.5rem">
             <span style="color:var(--green)">🔒</span>
-            All payments are encrypted and secured by Paystack
+            <span id="payment-security-note">All card &amp; bank payments are encrypted and secured by Paystack.</span>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-full btn-lg" id="place-order-btn">
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="place-order-btn" style="justify-content:center">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            Confirm Pre-Order →
+            Confirm TAE Pre-Order →
           </button>
         </form>
       </div>
@@ -239,8 +242,49 @@
 <!-- FOOTER -->
 <footer style="margin-top:4rem">
   <div class="container">
-    <div class="footer-bottom" style="padding-top:2rem;border-top:1px solid var(--border)">
-      <p>© 2024 LuxeNaija. All rights reserved.</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/tae-logo.png" alt="The Authentic Edit (TAE)" class="footer-logo-img">
+        <div class="footer-tagline">100% Original. Timeless Style. Authentic Luxury.</div>
+        <p class="footer-desc">
+          The Authentic Edit (TAE) is Nigeria's premier luxury house for Fashion, Watches &amp; Accessories — sourcing directly from global flagships with verifiable receipts.
+        </p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Departments</div>
+        <ul>
+          <li><a href="products.html?cat=clothing">Clothing &amp; Fashion</a></li>
+          <li><a href="products.html?cat=watches">Luxury Watches</a></li>
+          <li><a href="products.html?cat=bags">Designer Bags &amp; Briefcases</a></li>
+          <li><a href="products.html?cat=sneakers">Sneakers &amp; Footwear</a></li>
+          <li><a href="products.html?cat=accessories">Accessories &amp; Eyewear</a></li>
+          <li><a href="products.html?cat=perfumes">Niche Fragrances</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Featured Houses</div>
+        <ul>
+          <li><a href="products.html?brand=BOSS">BOSS &amp; Ralph Lauren</a></li>
+          <li><a href="products.html?brand=Tommy%20Hilfiger">Tommy Hilfiger &amp; Lacoste</a></li>
+          <li><a href="products.html?brand=CASIO">Casio &amp; Fossil</a></li>
+          <li><a href="products.html?brand=Emporio%20Armani">Emporio Armani &amp; Ferragamo</a></li>
+          <li><a href="products.html?brand=Chanel">Chanel, Dior &amp; Gucci</a></li>
+          <li><a href="products.html?brand=Ray-Ban">Ray-Ban &amp; Versace</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Client Care</div>
+        <ul>
+          <li><a href="about.html">About TAE</a></li>
+          <li><a href="about.html#how-it-works">How Pre-Order Works</a></li>
+          <li><a href="about.html#authenticity">Authenticity Guarantee</a></li>
+          <li><a href="about.html#faq">FAQ &amp; Delivery</a></li>
+          <li><a href="products.html">Browse Catalog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 The Authentic Edit (TAE). All rights reserved. 100% Original. Timeless Style. Authentic Luxury.</p>
       <a href="products.html" class="btn-ghost">← Back to Shop</a>
     </div>
   </div>
@@ -251,14 +295,14 @@
   <div class="search-box-container">
     <div class="search-input-wrap">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" class="search-input" id="search-modal-input" placeholder="Search Gucci, Nike, Zara, Bags, Sneakers..." aria-label="Search items">
+      <input type="text" class="search-input" id="search-modal-input" placeholder="Search BOSS, Ralph Lauren, Casio, Fossil, Chanel, Ray-Ban..." aria-label="Search items">
       <button class="search-close-btn" id="search-modal-close" aria-label="Close search">✕</button>
     </div>
     <div class="search-results-grid" id="search-modal-results"></div>
   </div>
 </div>
 
-<div class="toast" id="toast"><span class="toast-icon">✓</span><span id="toast-msg">Added to cart!</span></div>
+<div class="toast" id="toast" role="alert" aria-live="polite"><span class="toast-icon" id="toast-icon">✓</span><span id="toast-msg">Added to bag!</span></div>
 
 <script src="js/products-data.js"></script>
 <script src="js/animations.js"></script>

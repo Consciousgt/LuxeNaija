@@ -1,9 +1,9 @@
-﻿// ============================================================
-//  LuxeNaija — Animation Engine (animations.js)
-//  LUXENAIJA Letter Loader, Scroll Reveals, Counters, Carousel
+// ============================================================
+//  The Authentic Edit (TAE) — Animation Engine (animations.js)
+//  TAE Sleek Loader, Scroll Reveals, Counters, FAQ, Wishlist
 // ============================================================
 
-// ── LUXENAIJA Letter-by-Letter Sleek Page Loader ──
+// ── THE AUTHENTIC EDIT (TAE) Sleek Page Loader ──
 (function() {
   function startLoader() {
     let loader = document.getElementById('page-loader');
@@ -13,23 +13,25 @@
       loader.className = 'page-loader';
       document.body.prepend(loader);
     }
-    
+
+    const brandText = 'THE AUTHENTIC EDIT';
+    const charHTML = Array.from(brandText).map((ch, idx) => {
+      if (ch === ' ') return '<span class="space" aria-hidden="true"></span>';
+      const isEdit = idx >= 14 ? ' data-accent="1"' : '';
+      return `<span class="char"${isEdit}>${ch}</span>`;
+    }).join('');
+
     loader.innerHTML = `
-      <div class="loader-brand" id="loader-brand" aria-label="LUXENAIJA">
-        <span class="char">L</span>
-        <span class="char">U</span>
-        <span class="char">X</span>
-        <span class="char">E</span>
-        <span class="char">N</span>
-        <span class="char">A</span>
-        <span class="char">I</span>
-        <span class="char">J</span>
-        <span class="char">A</span>
+      <div class="loader-monogram-pill">
+        <img src="images/tae-mark.png" alt="TAE Monogram">
+      </div>
+      <div class="loader-brand" id="loader-brand" aria-label="THE AUTHENTIC EDIT">
+        ${charHTML}
       </div>
       <div class="loader-progress-line">
         <div class="loader-progress-fill" id="loader-fill"></div>
       </div>
-      <div class="loader-sub" id="loader-sub">Authentic Luxury · Nigeria</div>
+      <div class="loader-sub" id="loader-sub">100% Original · Timeless Style · Authentic Luxury</div>
     `;
 
     const chars = loader.querySelectorAll('.loader-brand .char');
@@ -40,25 +42,24 @@
 
     const interval = setInterval(() => {
       if (index < total) {
-        chars[index].classList.add('active');
-        if (index >= 4) {
-          chars[index].classList.add('highlight'); // N A I J A green
+        const el = chars[index];
+        el.classList.add('active');
+        if (el.hasAttribute('data-accent')) {
+          el.classList.add('highlight');
         }
         if (fill) fill.style.width = ((index + 1) / total * 100) + '%';
         index++;
       } else {
         clearInterval(interval);
         if (sub) sub.classList.add('active');
-        
-        // As the last letter 'A' finishes, smoothly fade out the loader
         setTimeout(() => {
           loader.classList.add('done');
           setTimeout(() => {
             if (loader.parentNode) loader.parentNode.removeChild(loader);
-          }, 500);
-        }, 180);
+          }, 420);
+        }, 160);
       }
-    }, 65);
+    }, 36);
   }
 
   if (document.readyState === 'loading') {
@@ -74,7 +75,8 @@
   if (!bar) return;
   window.addEventListener('scroll', () => {
     const doc = document.documentElement;
-    const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+    const denom = Math.max(1, doc.scrollHeight - doc.clientHeight);
+    const pct = (doc.scrollTop / denom) * 100;
     bar.style.width = Math.min(pct, 100) + '%';
   }, { passive: true });
 })();
@@ -96,7 +98,7 @@ function initScrollReveal() {
 
 // ── Animated Counters ──
 function animateCounter(el, target, duration) {
-  duration = duration || 1600;
+  duration = duration || 1500;
   const suffix = el.dataset.suffix || '';
   const prefix = el.dataset.prefix || '';
   let start = null;
@@ -134,27 +136,29 @@ function addRipple(e) {
   const rect = btn.getBoundingClientRect();
   const size = Math.max(rect.width, rect.height) * 2;
   ripple.style.width = ripple.style.height = size + 'px';
-  ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
-  ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+  ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+  ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
   btn.appendChild(ripple);
   ripple.addEventListener('animationend', () => ripple.remove());
 }
 
 function initRipple() {
   document.querySelectorAll('.ripple-container, .btn-primary, .btn-outline').forEach(btn => {
+    if (btn.dataset.rippleBound) return;
+    btn.dataset.rippleBound = '1';
     btn.addEventListener('click', addRipple);
   });
 }
 
-// ── Testimonial Carousel ──
+// ── Testimonial Carousel (only slides when track uses carousel track wrapper, never grid) ──
 function initTestimonialCarousel() {
-  const carousel = document.getElementById('testimonial-carousel') || document.querySelector('.testimonials');
-  const track = document.getElementById('testimonial-track') || document.querySelector('.testimonials-track');
+  const carousel = document.getElementById('testimonial-carousel');
+  const track = document.getElementById('testimonial-track');
+  if (!carousel || !track || !track.classList.contains('testimonial-track-inner')) return;
+
   const dotsContainer = document.getElementById('carousel-dots');
   const prevBtn = document.getElementById('test-prev');
   const nextBtn = document.getElementById('test-next');
-  if (!carousel || !track) return;
-
   const slides = track.querySelectorAll('.testimonial-slide, .testimonial-card');
   if (!slides.length) return;
 
@@ -178,7 +182,7 @@ function initTestimonialCarousel() {
     for (let i = 0; i < total; i++) {
       const dot = document.createElement('button');
       dot.style.cssText = 'width:8px;height:8px;border-radius:50%;border:none;cursor:pointer;transition:all 0.3s ease;background:' + (i === 0 ? 'var(--green)' : 'var(--border)');
-      dot.setAttribute('aria-label', 'Slide ' + (i+1));
+      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
       dot.addEventListener('click', () => goTo(i));
       dotsContainer.appendChild(dot);
     }
@@ -209,7 +213,6 @@ function initTestimonialCarousel() {
       if (currentIndex >= maxIndex()) goTo(0); else next();
     }, 4500);
   }
-
   function stopAuto() { clearInterval(autoTimer); }
 
   if (prevBtn) prevBtn.addEventListener('click', () => { stopAuto(); prev(); startAuto(); });
@@ -237,7 +240,7 @@ function initTestimonialCarousel() {
   startAuto();
 }
 
-// ── Countdown Timer ──
+// ── Countdown Timer (Rolling Batch 7 Close Window) ──
 function initCountdown() {
   const daysEl = document.getElementById('cd-days');
   const hoursEl = document.getElementById('cd-hours');
@@ -245,7 +248,8 @@ function initCountdown() {
   const secsEl = document.getElementById('cd-secs');
   if (!daysEl) return;
 
-  const target = new Date('2026-09-02T23:59:59').getTime();
+  const fixedTarget = new Date('2027-01-15T23:59:59').getTime();
+  const target = fixedTarget > Date.now() ? fixedTarget : (Date.now() + 6 * 86400000);
   function pad(n) { return String(n).padStart(2, '0'); }
 
   function tick() {
@@ -255,69 +259,51 @@ function initCountdown() {
     const h = Math.floor((diff % 86400000) / 3600000);
     const m = Math.floor((diff % 3600000) / 60000);
     const s = Math.floor((diff % 60000) / 1000);
-    daysEl.textContent  = pad(d);
+    daysEl.textContent = pad(d);
     hoursEl.textContent = pad(h);
-    minsEl.textContent  = pad(m);
-    secsEl.textContent  = pad(s);
+    minsEl.textContent = pad(m);
+    secsEl.textContent = pad(s);
   }
 
   tick();
   setInterval(tick, 1000);
 }
 
-// ── Mobile Menu ──
-function initMobileMenu() {
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const closeBtn   = document.getElementById('mobile-menu-close');
-  if (!hamburger || !mobileMenu) return;
-
-  const links = mobileMenu.querySelectorAll('a, button');
-
-  function openMenu() {
-    mobileMenu.classList.add('open');
-    hamburger.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-    links.forEach((el, i) => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateX(-24px)';
-      setTimeout(() => {
-        el.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-        el.style.opacity = '1';
-        el.style.transform = 'translateX(0)';
-      }, 60 + i * 50);
-    });
-  }
-
-  function closeMenu() {
-    mobileMenu.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-
-  hamburger.addEventListener('click', openMenu);
-  if (closeBtn) closeBtn.addEventListener('click', closeMenu);
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-}
-
 // ── Navbar Scroll Effect ──
 function initNavbar() {
   const navbar = document.getElementById('navbar');
   if (!navbar) return;
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 30);
-  }, { passive: true });
+  const sync = () => navbar.classList.toggle('scrolled', window.scrollY > 30);
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
 }
 
-// ── FAQ Accordion ──
+// ── FAQ Accordion (supports .faq-q and .faq-question) ──
 function initFAQ() {
   document.querySelectorAll('.faq-item').forEach(item => {
-    const question = item.querySelector('.faq-question');
-    if (!question) return;
-    question.addEventListener('click', () => {
+    const question = item.querySelector('.faq-q, .faq-question');
+    if (!question || question.dataset.faqBound) return;
+    question.dataset.faqBound = '1';
+
+    const toggle = () => {
       const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => {
+        i.classList.remove('open');
+        const qEl = i.querySelector('.faq-q, .faq-question');
+        if (qEl) qEl.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        question.setAttribute('aria-expanded', 'true');
+      }
+    };
+
+    question.addEventListener('click', toggle);
+    question.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
     });
   });
 }
@@ -334,12 +320,12 @@ function initStaggerGrids() {
           setTimeout(() => {
             item.style.opacity = '1';
             item.style.transform = 'translateY(0)';
-          }, i * 60);
+          }, Math.min(i, 12) * 50);
         });
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.05 });
+  }, { threshold: 0.04 });
 
   grids.forEach(grid => {
     const items = grid.querySelectorAll('.product-card, .step-card, [data-stagger-item]');
@@ -352,13 +338,16 @@ function initStaggerGrids() {
   });
 }
 
-// ── Card Hover Tilt ──
+// ── Card Hover Tilt (Desktop mouse only) ──
 function initCardTilt() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
   document.querySelectorAll('.product-card').forEach(card => {
+    if (card.dataset.tiltBound) return;
+    card.dataset.tiltBound = '1';
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
-      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -6;
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 5;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -5;
       card.style.transform = `translateY(-4px) rotateX(${y}deg) rotateY(${x}deg)`;
     });
     card.addEventListener('mouseleave', () => {
@@ -367,46 +356,58 @@ function initCardTilt() {
   });
 }
 
-// ── Wishlist (localStorage) ──
-const WISHLIST_KEY = 'luxenaija_wishlist';
+// ── Wishlist (localStorage with legacy migration) ──
+const WISHLIST_KEY = 'tae_wishlist';
 
 function getWishlist() {
-  return JSON.parse(localStorage.getItem(WISHLIST_KEY) || '[]');
+  let list = JSON.parse(localStorage.getItem(WISHLIST_KEY) || 'null');
+  if (list === null) {
+    const legacy = localStorage.getItem('luxenaija_wishlist');
+    if (legacy) {
+      list = JSON.parse(legacy || '[]');
+      localStorage.setItem(WISHLIST_KEY, JSON.stringify(list));
+    } else {
+      list = [];
+    }
+  }
+  return list;
 }
 
 function toggleWishlist(productId) {
-  let list = getWishlist();
+  const list = getWishlist();
   const idx = list.indexOf(productId);
-  if (idx >= 0) {
+  const added = idx < 0;
+  if (added) {
+    list.push(productId);
+    if (window.showToast) showToast('Added to your TAE wishlist', 'success');
+  } else {
     list.splice(idx, 1);
     if (window.showToast) showToast('Removed from wishlist', 'info');
-  } else {
-    list.push(productId);
-    if (window.showToast) showToast('❤️ Added to wishlist!', 'success');
   }
   localStorage.setItem(WISHLIST_KEY, JSON.stringify(list));
   document.querySelectorAll('.wishlist-btn[data-pid="' + productId + '"]').forEach(btn => {
-    btn.classList.toggle('active', list.includes(productId));
+    btn.classList.toggle('active', added);
+    btn.style.transform = 'scale(1.25)';
+    setTimeout(() => btn.style.transform = '', 200);
   });
+  const detailWish = document.getElementById('detail-wishlist');
+  if (detailWish && parseInt(detailWish.dataset.pid, 10) === productId) {
+    detailWish.classList.toggle('active', added);
+    detailWish.textContent = added ? '♥ Saved to Wishlist' : '♡ Wishlist';
+  }
 }
 
 function initWishlistButtons() {
+  const list = getWishlist();
   document.querySelectorAll('.wishlist-btn').forEach(btn => {
     const pid = parseInt(btn.dataset.pid, 10);
-    if (getWishlist().includes(pid)) btn.classList.add('active');
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      toggleWishlist(pid);
-      btn.style.transform = 'scale(1.3)';
-      setTimeout(() => btn.style.transform = '', 200);
-    });
+    btn.classList.toggle('active', list.includes(pid));
   });
 }
 
 // ── Init on DOM Ready ──
 document.addEventListener('DOMContentLoaded', function() {
   initNavbar();
-  initMobileMenu();
   initScrollReveal();
   initCounters();
   initRipple();
@@ -417,10 +418,10 @@ document.addEventListener('DOMContentLoaded', function() {
     initStaggerGrids();
     initCardTilt();
     initWishlistButtons();
-  }, 100);
+  }, 80);
 });
 
-window.LuxeAnim = {
+window.TaeAnim = {
   animateCounter,
   toggleWishlist,
   getWishlist,
@@ -429,3 +430,5 @@ window.LuxeAnim = {
   initWishlistButtons,
   initRipple
 };
+// Backward compatibility alias for inline callers if any remain
+window.LuxeAnim = window.TaeAnim;

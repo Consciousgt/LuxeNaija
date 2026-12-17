@@ -1,13 +1,13 @@
 /**
- * LuxeNaija Admin Operations & Dynamic State Engine
+ * The Authentic Edit (TAE) — Admin Operations & Dynamic State Engine
  */
 
 const ADMIN_PIN = "8888";
 
-// Sample Seed Orders for initial presentation if storage empty
+// Sample Seed Orders referencing real product IDs in js/products-data.js
 const SAMPLE_ORDERS = [
   {
-    id: "LN-849201",
+    id: "TAE-849201",
     customer: {
       firstName: "Chinedu",
       lastName: "Okeke",
@@ -18,18 +18,18 @@ const SAMPLE_ORDERS = [
       city: "Lekki"
     },
     items: [
-      { id: 1, size: "41mm Oystersteel", qty: 1 }
+      { id: 504, size: "41 mm", qty: 1 }
     ],
-    subtotal: 345000,
-    shipping: 3500,
-    total: 348500,
+    subtotal: 750000,
+    shipping: 0,
+    total: 750000,
     paymentMethod: "Paystack",
     status: "Sourcing in UK/US/Dubai",
     batch: "Batch 7",
     createdAt: new Date(Date.now() - 3600 * 1000 * 24 * 2).toISOString()
   },
   {
-    id: "LN-710482",
+    id: "TAE-710482",
     customer: {
       firstName: "Amina",
       lastName: "Bello",
@@ -40,19 +40,19 @@ const SAMPLE_ORDERS = [
       city: "Maitama"
     },
     items: [
-      { id: 2, size: "Medium", qty: 1 },
-      { id: 5, size: "90cm", qty: 1 }
+      { id: 201, size: "Standard", qty: 1 },
+      { id: 502, size: "90 cm", qty: 1 }
     ],
-    subtotal: 380000,
-    shipping: 3500,
-    total: 383500,
+    subtotal: 605000,
+    shipping: 0,
+    total: 605000,
     paymentMethod: "Flutterwave",
     status: "Payment Confirmed",
     batch: "Batch 7",
     createdAt: new Date(Date.now() - 3600 * 1000 * 12).toISOString()
   },
   {
-    id: "LN-992341",
+    id: "TAE-992341",
     customer: {
       firstName: "Tolu",
       lastName: "Adeyemi",
@@ -63,11 +63,11 @@ const SAMPLE_ORDERS = [
       city: "Port Harcourt"
     },
     items: [
-      { id: 3, size: "Medium (25.5cm)", qty: 1 }
+      { id: 701, size: "L", qty: 1 }
     ],
-    subtotal: 295000,
+    subtotal: 118000,
     shipping: 3500,
-    total: 298500,
+    total: 121500,
     paymentMethod: "Bank Transfer",
     status: "Shipped to Nigeria",
     batch: "Batch 7",
@@ -75,12 +75,18 @@ const SAMPLE_ORDERS = [
   }
 ];
 
-// Initialize Orders State
 function getStoredOrders() {
   try {
-    const orders = localStorage.getItem('luxenaija_orders');
+    let orders = localStorage.getItem('tae_orders');
+    if (!orders) {
+      const legacy = localStorage.getItem('luxenaija_orders');
+      if (legacy) {
+        localStorage.setItem('tae_orders', legacy);
+        orders = legacy;
+      }
+    }
     if (!orders || JSON.parse(orders).length === 0) {
-      localStorage.setItem('luxenaija_orders', JSON.stringify(SAMPLE_ORDERS));
+      localStorage.setItem('tae_orders', JSON.stringify(SAMPLE_ORDERS));
       return SAMPLE_ORDERS;
     }
     return JSON.parse(orders);
@@ -90,12 +96,17 @@ function getStoredOrders() {
 }
 
 function saveStoredOrders(orders) {
-  localStorage.setItem('luxenaija_orders', JSON.stringify(orders));
+  localStorage.setItem('tae_orders', JSON.stringify(orders));
 }
 
-// Format Currency
 function formatNaira(num) {
   return '₦' + Number(num || 0).toLocaleString('en-NG');
+}
+
+function getCustomerName(c) {
+  if (!c) return 'Guest Customer';
+  if (c.firstName || c.lastName) return `${c.firstName || ''} ${c.lastName || ''}`.trim();
+  return c.name || 'Guest Customer';
 }
 
 // ── Auth Handling ──
@@ -106,15 +117,16 @@ function initAdminAuth() {
   const authError = document.getElementById('auth-error');
   const logoutBtn = document.getElementById('admin-logout-btn');
 
-  const isAuth = sessionStorage.getItem('luxenaija_admin_session');
-  if (isAuth === 'true') {
+  const isAuth = sessionStorage.getItem('tae_admin_session') || sessionStorage.getItem('luxenaija_admin_session');
+  if (isAuth === 'true' && lock) {
     lock.style.display = 'none';
   }
 
   authForm?.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (pinInput.value.trim() === ADMIN_PIN || pinInput.value.trim() === 'luxenaija') {
-      sessionStorage.setItem('luxenaija_admin_session', 'true');
+    const val = pinInput.value.trim().toLowerCase();
+    if (val === ADMIN_PIN || val === 'tae') {
+      sessionStorage.setItem('tae_admin_session', 'true');
       lock.style.display = 'none';
       renderAdminDashboard();
     } else {
@@ -124,6 +136,7 @@ function initAdminAuth() {
   });
 
   logoutBtn?.addEventListener('click', () => {
+    sessionStorage.removeItem('tae_admin_session');
     sessionStorage.removeItem('luxenaija_admin_session');
     location.reload();
   });
@@ -144,7 +157,6 @@ function renderAdminDashboard() {
   const orders = getStoredOrders();
   const products = window.PRODUCTS || [];
 
-  // Stats calculation
   const totalRevenue = orders.reduce((sum, o) => sum + (o.total || 0), 0);
   const pendingOrders = orders.filter(o => o.status !== 'Delivered').length;
 
@@ -171,14 +183,16 @@ function renderOverviewOrdersTable(orders) {
 
   tbody.innerHTML = orders.map(o => {
     const badgeClass = getStatusBadgeClass(o.status);
+    const fullName = getCustomerName(o.customer);
+    const loc = o.customer.city ? `${o.customer.city}, ${o.customer.state}` : (o.customer.state || 'Nigeria');
     return `
       <tr>
         <td style="font-weight:700;color:var(--admin-gold)">#${o.id}</td>
         <td>
-          <div style="font-weight:600">${o.customer.firstName} ${o.customer.lastName}</div>
-          <div style="font-size:0.75rem;color:var(--admin-text-muted)">${o.customer.phone}</div>
+          <div style="font-weight:600">${fullName}</div>
+          <div style="font-size:0.75rem;color:var(--admin-text-muted)">${o.customer.phone || ''}</div>
         </td>
-        <td>${o.customer.city}, ${o.customer.state}</td>
+        <td>${loc}</td>
         <td>${o.items.length} Item(s)</td>
         <td style="font-weight:600">${formatNaira(o.total)}</td>
         <td><span class="badge ${badgeClass}">${o.status}</span></td>
@@ -199,11 +213,11 @@ function renderAllOrdersTable(orders) {
   const statusFilter = document.getElementById('order-filter-status')?.value || '';
 
   const filtered = orders.filter(o => {
-    const matchesSearch = !searchTerm || 
-      o.id.toLowerCase().includes(searchTerm) || 
-      o.customer.firstName.toLowerCase().includes(searchTerm) || 
-      o.customer.lastName.toLowerCase().includes(searchTerm) || 
-      o.customer.state.toLowerCase().includes(searchTerm);
+    const fullName = getCustomerName(o.customer).toLowerCase();
+    const matchesSearch = !searchTerm ||
+      o.id.toLowerCase().includes(searchTerm) ||
+      fullName.includes(searchTerm) ||
+      (o.customer.state || '').toLowerCase().includes(searchTerm);
     const matchesStatus = !statusFilter || o.status === statusFilter;
     return matchesSearch && matchesStatus;
   });
@@ -215,27 +229,32 @@ function renderAllOrdersTable(orders) {
 
   tbody.innerHTML = filtered.map(o => {
     const badgeClass = getStatusBadgeClass(o.status);
+    const fullName = getCustomerName(o.customer);
+    const loc = o.customer.city ? `${o.customer.city}, ${o.customer.state}` : (o.customer.state || 'Nigeria');
+    const orderDate = o.createdAt || o.date || new Date().toISOString();
     const itemSummary = o.items.map(it => {
-      const p = (window.PRODUCTS || []).find(prod => prod.id === it.id);
-      return `<div style="font-size:0.8rem">• ${p ? p.brand + ' ' + p.name : 'Luxury Item'} (${it.size || 'Standard'}) x${it.qty || 1}</div>`;
+      const pid = it.id || it.productId;
+      const p = (window.PRODUCTS || []).find(prod => prod.id === pid);
+      const label = it.brand && it.name ? `${it.brand} ${it.name}` : (p ? `${p.brand} ${p.name}` : 'Authentic Luxury Item');
+      return `<div style="font-size:0.8rem">• ${label} (${it.size || 'Standard'}) x${it.qty || 1}</div>`;
     }).join('');
 
     return `
       <tr>
-        <td style="font-weight:700;color:var(--admin-gold)">#${o.id}<div style="font-size:0.7rem;color:var(--admin-text-muted)">${new Date(o.createdAt).toLocaleDateString()}</div></td>
+        <td style="font-weight:700;color:var(--admin-gold)">#${o.id}<div style="font-size:0.7rem;color:var(--admin-text-muted)">${new Date(orderDate).toLocaleDateString()}</div></td>
         <td>
-          <div style="font-weight:600">${o.customer.firstName} ${o.customer.lastName}</div>
-          <div style="font-size:0.75rem;color:var(--admin-text-muted)">${o.customer.email}</div>
-          <a href="https://wa.me/${o.customer.phone.replace(/[^0-9]/g, '')}" target="_blank" style="font-size:0.75rem;color:var(--admin-green);text-decoration:none;display:inline-flex;align-items:center;gap:0.25rem;margin-top:0.2rem">💬 WhatsApp</a>
+          <div style="font-weight:600">${fullName}</div>
+          <div style="font-size:0.75rem;color:var(--admin-text-muted)">${o.customer.email || ''}</div>
+          <a href="https://wa.me/${(o.customer.phone || '').replace(/[^0-9]/g, '')}" target="_blank" style="font-size:0.75rem;color:var(--admin-green);text-decoration:none;display:inline-flex;align-items:center;gap:0.25rem;margin-top:0.2rem">💬 WhatsApp</a>
         </td>
         <td style="max-width:200px">
-          <div>${o.customer.address}</div>
-          <div style="font-weight:600;color:var(--admin-gold)">${o.customer.city}, ${o.customer.state}</div>
+          <div>${o.customer.address || ''}</div>
+          <div style="font-weight:600;color:var(--admin-gold)">${loc}</div>
         </td>
         <td>${itemSummary}</td>
         <td>
           <div style="font-weight:700">${formatNaira(o.total)}</div>
-          <div style="font-size:0.7rem;color:var(--admin-text-muted)">Via ${o.paymentMethod}</div>
+          <div style="font-size:0.7rem;color:var(--admin-text-muted)">Via ${o.paymentMethod || 'Paystack'}</div>
         </td>
         <td><span class="badge ${badgeClass}">${o.status}</span></td>
         <td>
@@ -279,7 +298,12 @@ function renderAllProductsTable(products) {
   if (!tbody) return;
 
   const searchTerm = (document.getElementById('product-search')?.value || '').toLowerCase();
-  const filtered = products.filter(p => !searchTerm || p.name.toLowerCase().includes(searchTerm) || p.brand.toLowerCase().includes(searchTerm));
+  const filtered = products.filter(p =>
+    !searchTerm ||
+    p.name.toLowerCase().includes(searchTerm) ||
+    p.brand.toLowerCase().includes(searchTerm) ||
+    (p.category || '').toLowerCase().includes(searchTerm)
+  );
 
   tbody.innerHTML = filtered.map(p => {
     const savings = Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100);
@@ -307,7 +331,11 @@ function renderAllProductsTable(products) {
 
 window.handleDeleteProduct = function(id) {
   if (confirm("Are you sure you want to remove this product from the live catalog?")) {
-    window.deleteProduct(id);
+    if (window.deleteProduct) {
+      window.deleteProduct(id);
+    } else if (Array.isArray(window.PRODUCTS)) {
+      window.PRODUCTS = window.PRODUCTS.filter(p => p.id !== id);
+    }
     renderAdminDashboard();
   }
 };
@@ -339,10 +367,10 @@ function initProductModal() {
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    
+
     let imgPath = document.getElementById('prod-image-url').value.trim();
     if (!imgPath) {
-      imgPath = "images/product_gucci_bag.jpg"; // Default fallback luxury image
+      imgPath = "images/product_gucci_bag.jpg";
     }
 
     const sizesArr = document.getElementById('prod-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
@@ -361,25 +389,29 @@ function initProductModal() {
       isFeatured: document.getElementById('prod-featured').checked,
       image: imgPath,
       rating: 5.0,
-      reviews: 1,
-      batch: "Batch 7",
-      isSale: false
+      ratingCount: 1,
+      batch: "Batch 7"
     };
 
-    // If a local file was chosen, read as DataURL
+    const persist = (prod) => {
+      if (window.saveCustomProduct) {
+        window.saveCustomProduct(prod);
+      } else if (Array.isArray(window.PRODUCTS)) {
+        window.PRODUCTS.unshift(prod);
+      }
+      closeModal();
+      renderAdminDashboard();
+    };
+
     if (imgFileInput.files && imgFileInput.files[0]) {
       const reader = new FileReader();
       reader.onload = function(evt) {
         newProd.image = evt.target.result;
-        window.saveCustomProduct(newProd);
-        closeModal();
-        renderAdminDashboard();
+        persist(newProd);
       };
       reader.readAsDataURL(imgFileInput.files[0]);
     } else {
-      window.saveCustomProduct(newProd);
-      closeModal();
-      renderAdminDashboard();
+      persist(newProd);
     }
   });
 }
@@ -406,13 +438,13 @@ function initAdminListeners() {
 
   document.getElementById('export-orders-btn')?.addEventListener('click', () => {
     const orders = getStoredOrders();
-    const csvContent = "data:text/csv;charset=utf-8," + 
-      "Order ID,Customer,Phone,Email,State,City,Total,Status,Date\n" + 
-      orders.map(o => `"${o.id}","${o.customer.firstName} ${o.customer.lastName}","${o.customer.phone}","${o.customer.email}","${o.customer.state}","${o.customer.city}","${o.total}","${o.status}","${o.createdAt}"`).join("\n");
+    const csvContent = "data:text/csv;charset=utf-8," +
+      "Order ID,Customer,Phone,Email,State,City,Total,Status,Date\n" +
+      orders.map(o => `"${o.id}","${getCustomerName(o.customer)}","${o.customer.phone || ''}","${o.customer.email || ''}","${o.customer.state || ''}","${o.customer.city || ''}","${o.total}","${o.status}","${o.createdAt || o.date || ''}"`).join("\n");
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `LuxeNaija_Orders_${new Date().toISOString().slice(0,10)}.csv`);
+    link.setAttribute("download", `TAE_Orders_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

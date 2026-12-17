@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LuxeNaija — Executive Admin Portal</title>
+  <title>The Authentic Edit (TAE) — Executive Admin Portal</title>
   <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="stylesheet" href="css/admin.css">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <!-- ════════════════════ AUTH LOCK SCREEN ════════════════════ -->
+  <!-- AUTH LOCK SCREEN -->
   <div class="admin-lock-screen" id="admin-lock">
     <div class="lock-card">
-      <img src="images/logo.jpg" alt="LuxeNaija" class="lock-logo">
-      <h2 class="lock-title">Executive Access</h2>
-      <p class="lock-subtitle">Enter administrator passcode to access inventory & order dispatch.</p>
-      
+      <img src="images/tae-logo.png" alt="The Authentic Edit (TAE)" class="lock-logo" style="height:68px">
+      <h2 class="lock-title">TAE Executive Access</h2>
+      <p class="lock-subtitle">Enter administrator passcode to manage The Authentic Edit inventory &amp; dispatch.</p>
+
       <form id="admin-auth-form" class="pin-input-group">
         <input type="password" id="admin-pin" class="pin-input" placeholder="••••" maxlength="12" required autofocus>
         <button type="submit" class="btn-admin">Authenticate Portal →</button>
@@ -30,14 +31,13 @@
     </div>
   </div>
 
-  <!-- ════════════════════ ADMIN DASHBOARD ════════════════════ -->
   <!-- Sidebar -->
   <aside class="admin-sidebar">
     <div class="admin-brand">
-      <img src="images/logo.jpg" alt="Logo" style="height:34px;border-radius:4px">
+      <img src="images/tae-mark.png" alt="TAE Logo" style="height:34px;border-radius:4px">
       <div>
-        <div style="font-weight:700;font-size:1.05rem;color:var(--admin-text);letter-spacing:0.02em">Luxe<span style="color:var(--admin-gold)">Admin</span></div>
-        <div style="font-size:0.65rem;color:var(--admin-gold);letter-spacing:0.1em;text-transform:uppercase">Internal System</div>
+        <div style="font-weight:700;font-size:1.05rem;color:var(--admin-text);letter-spacing:0.02em">TAE <span style="color:var(--admin-gold)">Admin</span></div>
+        <div style="font-size:0.65rem;color:var(--admin-gold);letter-spacing:0.1em;text-transform:uppercase">The Authentic Edit</div>
       </div>
     </div>
 
@@ -73,12 +73,12 @@
   <!-- Main View -->
   <main class="admin-main">
 
-    <!-- ── TAB: OVERVIEW ── -->
+    <!-- TAB: OVERVIEW -->
     <div class="admin-tab active" id="tab-overview">
       <div class="admin-header">
         <div class="admin-header-title">
           <h1>Operations Dashboard</h1>
-          <p>Real-time pre-order aggregation and international sourcing status</p>
+          <p>The Authentic Edit (TAE) — Real-time pre-order aggregation &amp; global sourcing</p>
         </div>
         <button class="btn-admin" id="quick-add-prod-btn">
           + Add New Product
@@ -100,7 +100,7 @@
         <div class="stat-card">
           <div class="stat-label">Catalog Products Active</div>
           <div class="stat-val" id="stat-products-count">0</div>
-          <div class="stat-change">10 Global Brands</div>
+          <div class="stat-change">35+ Global Luxury Houses</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Current Batch Deadline</div>
@@ -128,20 +128,18 @@
                 <th>Action</th>
               </tr>
             </thead>
-            <tbody id="overview-orders-tbody">
-              <!-- Rendered by JS -->
-            </tbody>
+            <tbody id="overview-orders-tbody"></tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <!-- ── TAB: ORDERS ── -->
+    <!-- TAB: ORDERS -->
     <div class="admin-tab" id="tab-orders">
       <div class="admin-header">
         <div class="admin-header-title">
           <h1>Pre-Order Management</h1>
-          <p>Track payments, overseas procurement, international flights & dispatch</p>
+          <p>Track payments, overseas procurement, international flights &amp; dispatch</p>
         </div>
         <button class="btn-admin btn-admin-outline" id="export-orders-btn">
           Export Orders CSV
@@ -176,20 +174,18 @@
                 <th>Change Status</th>
               </tr>
             </thead>
-            <tbody id="all-orders-tbody">
-              <!-- Rendered by JS -->
-            </tbody>
+            <tbody id="all-orders-tbody"></tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <!-- ── TAB: PRODUCTS ── -->
+    <!-- TAB: PRODUCTS -->
     <div class="admin-tab" id="tab-products">
       <div class="admin-header">
         <div class="admin-header-title">
           <h1>Product Inventory</h1>
-          <p>Add, manage, feature, or price luxury catalog pieces</p>
+          <p>Add, manage, feature, or price TAE Fashion, Watches &amp; Accessories pieces</p>
         </div>
         <button class="btn-admin" id="add-product-btn">
           + Add New Product
@@ -198,7 +194,7 @@
 
       <div class="admin-card">
         <div class="card-top">
-          <input type="text" id="product-search" class="form-control" placeholder="Search products by brand or name..." style="width:300px">
+          <input type="text" id="product-search" class="form-control" placeholder="Search products by brand, category, or name..." style="width:300px">
         </div>
 
         <div class="admin-table-wrap">
@@ -206,7 +202,7 @@
             <thead>
               <tr>
                 <th>Image</th>
-                <th>Brand & Item</th>
+                <th>Brand &amp; Item</th>
                 <th>Category</th>
                 <th>Pre-Order Price</th>
                 <th>Original Market</th>
@@ -215,15 +211,13 @@
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="all-products-tbody">
-              <!-- Rendered by JS -->
-            </tbody>
+            <tbody id="all-products-tbody"></tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <!-- ── TAB: BATCH PIPELINE ── -->
+    <!-- TAB: BATCH PIPELINE -->
     <div class="admin-tab" id="tab-batches">
       <div class="admin-header">
         <div class="admin-header-title">
@@ -235,19 +229,19 @@
       <div class="form-grid" style="gap:1.5rem">
         <div class="admin-card">
           <div class="card-title" style="margin-bottom:1rem">Active Batch 7</div>
-          <p style="color:var(--admin-text-muted);font-size:0.85rem;margin-bottom:1.5rem">Current active pre-order consolidation pool for Lagos/Abuja/Nationwide delivery.</p>
-          
+          <p style="color:var(--admin-text-muted);font-size:0.85rem;margin-bottom:1.5rem">Current active pre-order consolidation pool for Lagos, Abuja &amp; Nationwide delivery.</p>
+
           <div class="form-group">
             <label>Consolidation Target</label>
             <input type="text" class="form-control" value="₦15,000,000 / ₦20,000,000" readonly>
           </div>
           <div class="form-group">
-            <label>Batch Close Date</label>
-            <input type="text" class="form-control" value="August 20, 2024 (6 days remaining)">
+            <label>Batch Window Status</label>
+            <input type="text" class="form-control" value="Open (6 days remaining before dispatch lock)">
           </div>
           <div class="form-group">
             <label>Assigned Freight Route</label>
-            <input type="text" class="form-control" value="London Heathrow (LHR) ➔ Lagos Murtala Muhammed (LOS)">
+            <input type="text" class="form-control" value="London Heathrow (LHR) → Lagos Murtala Muhammed (LOS)">
           </div>
           <button class="btn-admin" style="margin-top:0.5rem">Save Batch Configuration</button>
         </div>
@@ -256,12 +250,12 @@
           <div class="card-title" style="margin-bottom:1rem">Next Sourcing Windows</div>
           <div style="display:flex;flex-direction:column;gap:1rem;margin-top:1rem">
             <div style="padding:1rem;background:rgba(255,255,255,0.02);border:1px solid var(--admin-border-subtle);border-radius:8px">
-              <div style="font-weight:600;color:var(--admin-gold)">Batch 8 (Dubai & Milan)</div>
-              <div style="font-size:0.8rem;color:var(--admin-text-muted);margin-top:0.25rem">Opens Aug 21, 2024 • Est. Delivery Sept 12, 2024</div>
+              <div style="font-weight:600;color:var(--admin-gold)">Batch 8 (Dubai &amp; Milan)</div>
+              <div style="font-size:0.8rem;color:var(--admin-text-muted);margin-top:0.25rem">Upcoming Luxury Window · Watches, Leather &amp; Tailoring</div>
             </div>
             <div style="padding:1rem;background:rgba(255,255,255,0.02);border:1px solid var(--admin-border-subtle);border-radius:8px">
-              <div style="font-weight:600;color:var(--admin-text)">Batch 9 (New York & Paris)</div>
-              <div style="font-size:0.8rem;color:var(--admin-text-muted);margin-top:0.25rem">Opens Sept 05, 2024 • Est. Delivery Sept 28, 2024</div>
+              <div style="font-weight:600;color:var(--admin-text)">Batch 9 (New York &amp; Paris)</div>
+              <div style="font-size:0.8rem;color:var(--admin-text-muted);margin-top:0.25rem">Following Window · Apparel, Fragrances &amp; Eyewear</div>
             </div>
           </div>
         </div>
@@ -270,7 +264,7 @@
 
   </main>
 
-  <!-- ════════════════════ ADD / EDIT PRODUCT MODAL ════════════════════ -->
+  <!-- ADD / EDIT PRODUCT MODAL -->
   <div class="admin-modal" id="product-modal">
     <div class="modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem">
@@ -283,28 +277,30 @@
         <div class="form-grid">
           <div class="form-group">
             <label>Brand Name</label>
-            <input type="text" id="prod-brand" class="form-control" placeholder="e.g. Gucci, Rolex, Prada" required>
+            <input type="text" id="prod-brand" class="form-control" placeholder="e.g. BOSS, Gucci, Rolex, Ray-Ban" required>
           </div>
           <div class="form-group">
             <label>Category</label>
             <select id="prod-category" class="form-control" required>
-              <option value="bags">Bags & Purses</option>
-              <option value="sneakers">Sneakers & Footwear</option>
-              <option value="clothing">Clothing & Apparel</option>
-              <option value="accessories">Accessories & Watches</option>
+              <option value="clothing">Clothing &amp; Apparel</option>
+              <option value="watches">Luxury Watches</option>
+              <option value="bags">Bags &amp; Briefcases</option>
+              <option value="sneakers">Sneakers &amp; Footwear</option>
+              <option value="accessories">Accessories &amp; Eyewear</option>
+              <option value="perfumes">Fragrances &amp; Perfumes</option>
             </select>
           </div>
           <div class="form-group full-width">
             <label>Product Title</label>
-            <input type="text" id="prod-name" class="form-control" placeholder="e.g. Classic Double Flap Caviar" required>
+            <input type="text" id="prod-name" class="form-control" placeholder="e.g. BOSS Black Half-Zip Ribbed Polo" required>
           </div>
           <div class="form-group">
             <label>Pre-Order Price (₦)</label>
-            <input type="number" id="prod-price" class="form-control" placeholder="185000" required>
+            <input type="number" id="prod-price" class="form-control" placeholder="118000" required>
           </div>
           <div class="form-group">
             <label>Original Store Price (₦)</label>
-            <input type="number" id="prod-orig-price" class="form-control" placeholder="620000" required>
+            <input type="number" id="prod-orig-price" class="form-control" placeholder="210000" required>
           </div>
           <div class="form-group">
             <label>Gender / Target</label>
@@ -319,16 +315,16 @@
             <input type="number" id="prod-days" class="form-control" value="20" required>
           </div>
           <div class="form-group full-width">
-            <label>Available Sizes (comma separated)</label>
-            <input type="text" id="prod-sizes" class="form-control" placeholder="EU 40, EU 41, EU 42, EU 43" required>
+            <label>Available Sizes / Options (comma separated)</label>
+            <input type="text" id="prod-sizes" class="form-control" placeholder="S, M, L, XL" required>
           </div>
           <div class="form-group full-width">
             <label>Product Image (File or URL)</label>
             <input type="file" id="prod-image-file" class="form-control" accept="image/*" style="margin-bottom:0.5rem">
-            <input type="text" id="prod-image-url" class="form-control" placeholder="or enter image path like images/product_rolex_submariner.jpg">
+            <input type="text" id="prod-image-url" class="form-control" placeholder="or enter path like images/fashion/boss_halfzip_polo.jpg">
           </div>
           <div class="form-group full-width">
-            <label>Description & Provenance</label>
+            <label>Description &amp; Provenance</label>
             <textarea id="prod-desc" class="form-control" rows="3" placeholder="Craftsmanship details, materials, authenticity packaging..." required></textarea>
           </div>
           <div class="form-group full-width" style="display:flex;flex-direction:row;align-items:center;gap:0.5rem">
@@ -338,7 +334,7 @@
         </div>
 
         <div style="display:flex;gap:1rem;margin-top:1.5rem">
-          <button type="submit" class="btn-admin" style="flex:1">Save & Publish to Catalog</button>
+          <button type="submit" class="btn-admin" style="flex:1">Save &amp; Publish to Catalog</button>
           <button type="button" id="modal-cancel-btn" class="btn-admin btn-admin-outline">Cancel</button>
         </div>
       </form>

@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Product Details — LuxeNaija Luxury Sourcing</title>
-  <meta name="description" content="Pre-order authentic luxury watches and international designer items from LuxeNaija — delivered directly to Nigeria in ≤30 days with verified authenticity guarantee.">
+  <title>Product Details — The Authentic Edit (TAE)</title>
+  <meta name="description" content="Pre-order 100% original Fashion, Watches &amp; Accessories from The Authentic Edit (TAE) — delivered directly to Nigeria in ≤30 days with authenticity guarantee.">
+  <meta property="og:image" content="images/tae-og.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/tae-icon-180.png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
 </head>
 <body>
 
 <!-- Page Loader -->
 <div class="page-loader" id="page-loader">
-  <div class="loader-logo">Luxe<span>Naija</span></div>
-  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <div class="loader-monogram-pill"><img src="images/tae-mark.png" alt="TAE"></div>
+  <div class="loader-brand">THE AUTHENTIC EDIT</div>
 </div>
 
 <!-- Scroll Progress -->
@@ -23,38 +25,44 @@
 <!-- Promo Bar -->
 <div class="promo-bar" aria-label="Promotions">
   <div class="promo-track" id="promo-track">
-    <div class="promo-item"><span class="promo-dot"></span> 🔥 Batch 7 Now Open — Pre-Order Watches & Designer Wear Before It Closes!</div>
-    <div class="promo-item"><span class="promo-dot"></span> ⌚ 100% Genuine Timepieces — Casio, Fossil, Titan, Emporio Armani, Michael Kors & Ferragamo</div>
+    <div class="promo-item"><span class="promo-dot"></span> ✨ The Authentic Edit (TAE) — 100% Original. Timeless Style. Authentic Luxury.</div>
+    <div class="promo-item"><span class="promo-dot"></span> 👔 Fashion, Watches &amp; Accessories — Curated Global Luxury</div>
+    <div class="promo-item"><span class="promo-dot"></span> 🔥 Batch 7 Now Open — Save Up to 70% via Direct Global Sourcing</div>
     <div class="promo-item"><span class="promo-dot"></span> ✈️ Free Insured Delivery on Orders Above ₦150,000</div>
-    <div class="promo-item"><span class="promo-dot"></span> 💎 Official Brand Box, Packaging & Warranty Card Included</div>
+    <div class="promo-item"><span class="promo-dot"></span> 🇳🇬 Nationwide Delivery Across All 36 States &amp; FCT</div>
+    <div class="promo-item"><span class="promo-dot"></span> ✨ The Authentic Edit (TAE) — 100% Original. Timeless Style. Authentic Luxury.</div>
+    <div class="promo-item"><span class="promo-dot"></span> 👔 Fashion, Watches &amp; Accessories — Curated Global Luxury</div>
+    <div class="promo-item"><span class="promo-dot"></span> 🔥 Batch 7 Now Open — Save Up to 70% via Direct Global Sourcing</div>
   </div>
 </div>
 
 <!-- NAVBAR -->
-<nav class="navbar scrolled" id="navbar">
+<nav class="navbar" id="navbar">
   <div class="container">
-    <a href="index.html" class="nav-logo">
-      <img src="images/logo.jpg" alt="LuxeNaija Logo" class="nav-logo-img">
+    <a href="index.html" class="nav-logo" aria-label="The Authentic Edit Home">
+      <div class="nav-logo-badge"><img src="images/tae-mark.png" alt="TAE Monogram" class="nav-logo-mark"></div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">The Authentic <span>Edit</span></span>
+        <span class="nav-brand-sub">Fashion · Watches · Accessories</span>
+      </div>
     </a>
-        <ul class="nav-links">
+    <ul class="nav-links" role="navigation" aria-label="Main navigation">
       <li><a href="index.html" id="nav-home">Home</a></li>
+      <li><a href="products.html?cat=clothing" id="nav-fashion">Fashion</a></li>
       <li><a href="products.html?cat=watches" id="nav-watches" class="nav-link-badge">Watches <span>50+</span></a></li>
-      <li><a href="products.html?cat=bags" id="nav-bags">Bags & Purses</a></li>
-      <li><a href="products.html?cat=sneakers" id="nav-sneakers">Sneakers</a></li>
-      <li><a href="products.html?cat=clothing" id="nav-clothing">Clothing</a></li>
       <li><a href="products.html?cat=accessories" id="nav-accessories">Accessories</a></li>
-      <li><a href="products.html?cat=perfumes" id="nav-perfumes">Fragrances</a></li>
-      <li><a href="products.html" id="nav-shop">Shop All</a></li>
+      <li><a href="products.html" class="active" id="nav-shop">Shop All</a></li>
+      <li><a href="about.html" id="nav-about">How It Works</a></li>
     </ul>
     <div class="nav-actions">
       <button class="nav-icon-btn" id="search-trigger-btn" aria-label="Search catalog">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
-      <button class="nav-icon-btn" id="cart-btn" aria-label="View cart" onclick="location.href='cart.html'">
+      <button class="nav-icon-btn" id="cart-btn" aria-label="View bag" onclick="location.href='cart.html'">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
         <span class="cart-count" id="cart-count">0</span>
       </button>
-      <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
@@ -62,138 +70,138 @@
 <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true">
   <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">&#10005;</button>
   <a href="index.html">🏠 Home</a>
+  <a href="products.html?cat=clothing">👔 Clothing &amp; Fashion</a>
   <a href="products.html?cat=watches">⌚ Luxury Watches (50+)</a>
-  <a href="products.html?cat=bags">👜 Designer Bags & Purses</a>
+  <a href="products.html?cat=bags">👜 Designer Bags &amp; Purses</a>
   <a href="products.html?cat=sneakers">👟 Exclusive Sneakers</a>
-  <a href="products.html?cat=clothing">👕 High Fashion & Clothing</a>
-  <a href="products.html?cat=accessories">💍 Jewelry & Designer Belts</a>
-  <a href="products.html?cat=perfumes">✨ Luxury Fragrances</a>
-  <a href="products.html">🛍️ Shop All Products</a>
-  <a href="about.html">ℹ️ How It Works</a>
-  <a href="cart.html">🛒 View Cart</a>
+  <a href="products.html?cat=accessories">🕶️ Accessories &amp; Eyewear</a>
+  <a href="products.html?cat=perfumes">✨ Niche Fragrances</a>
+  <a href="products.html">🛍️ Shop All Luxury</a>
+  <a href="about.html">ℹ️ How TAE Works</a>
+  <a href="cart.html">🛒 View Bag</a>
 </div>
 
 <!-- TOP SPACING & BREADCRUMB -->
-<div style="padding-top:80px;"></div>
+<div class="detail-page-spacer"></div>
 <div class="container">
-  <div style="padding:1.5rem 0 0.5rem">
-    <div class="breadcrumb" style="display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:var(--text-muted)">
-      <a href="index.html" style="color:var(--green)">Home</a>
+  <div style="padding:1.25rem 0 0.5rem">
+    <div class="breadcrumb" style="display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:var(--text-muted);flex-wrap:wrap">
+      <a href="index.html" style="color:var(--green);font-weight:600">Home</a>
       <span style="opacity:0.4">/</span>
-      <a href="products.html" style="color:var(--green)">Shop</a>
+      <a href="products.html" style="color:var(--green);font-weight:600">Shop</a>
       <span style="opacity:0.4">/</span>
       <span id="detail-breadcrumb" style="font-weight:600;color:var(--text)">Product Details</span>
     </div>
   </div>
 
   <div class="detail-layout">
-    <!-- ── Gallery ── -->
+    <!-- Gallery -->
     <div class="detail-gallery fade-up">
       <div class="gallery-main" id="gallery-main-container">
-        <img id="detail-main-img" src="images/logo.jpg" alt="Product image" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+        <img id="detail-main-img" src="images/tae-logo.jpg" alt="Product image" style="width:100%;height:100%;object-fit:cover;border-radius:16px;" onerror="this.src='images/tae-logo.jpg'">
       </div>
       <div class="gallery-thumbs" id="gallery-thumbs">
         <div class="gallery-thumb active" onclick="setDetailThumb(this)">
-          <img id="thumb-1" src="images/logo.jpg" alt="Angle 1">
+          <img id="thumb-1" src="images/tae-logo.jpg" alt="Angle 1" onerror="this.src='images/tae-logo.jpg'">
         </div>
       </div>
     </div>
 
-    <!-- ── Product Info ── -->
+    <!-- Product Info -->
     <div class="detail-info fade-up" style="transition-delay:0.1s">
       <div class="detail-brand" id="detail-brand" style="font-size:0.85rem;letter-spacing:0.18em;font-weight:800;color:var(--green);text-transform:uppercase;margin-bottom:0.4rem">Brand</div>
-      <h1 class="detail-name" id="detail-name" style="font-family:var(--font-display);font-size:1.85rem;font-weight:700;line-height:1.2;margin-bottom:0.75rem">Product Name</h1>
+      <h1 class="detail-name" id="detail-name" style="font-family:var(--font-display);font-size:1.9rem;font-weight:700;line-height:1.2;margin-bottom:0.75rem">Product Name</h1>
 
-      <!-- Myntra Rating Banner -->
-      <div style="display:inline-flex;align-items:center;gap:0.4rem;background:#f3f4f6;padding:0.35rem 0.85rem;border-radius:6px;border:1px solid var(--border);margin-bottom:1rem">
-        <span style="font-weight:800;color:#111827;font-size:0.9rem" id="detail-rating">4.8</span>
+      <!-- Rating Banner -->
+      <div style="display:inline-flex;align-items:center;gap:0.4rem;background:var(--off-white);padding:0.35rem 0.85rem;border-radius:6px;border:1px solid var(--border);margin-bottom:1rem">
+        <span style="font-weight:800;color:var(--text);font-size:0.9rem" id="detail-rating">4.8</span>
         <span style="color:var(--green);font-size:0.9rem">★</span>
         <span style="color:#d1d5db;margin:0 0.2rem">|</span>
-        <span style="font-size:0.8rem;color:var(--text-muted);font-weight:600" id="detail-reviews">1,240 Ratings & Verified Reviews</span>
+        <span style="font-size:0.8rem;color:var(--text-muted);font-weight:600" id="detail-reviews">420 Ratings &amp; Verified Reviews</span>
       </div>
 
       <div class="detail-price-row" style="margin-bottom:1.25rem">
-        <span class="detail-price" id="detail-price" style="font-size:2rem;font-weight:800;color:var(--green-dark)">₦0</span>
+        <span class="detail-price" id="detail-price" style="font-size:2rem;font-weight:800;color:var(--green-dark);margin:0">₦0</span>
         <span class="detail-price-orig" id="detail-orig" style="font-size:1.15rem;color:var(--text-light);text-decoration:line-through">₦0</span>
         <span class="detail-savings-tag" id="detail-savings" style="background:var(--green-xlight);color:var(--green-dark);font-weight:700;padding:0.25rem 0.75rem;border-radius:99px;font-size:0.85rem">Save 0%</span>
       </div>
 
-      <p class="detail-desc" id="detail-desc" style="font-size:0.92rem;line-height:1.65;color:var(--text-muted);margin-bottom:1.5rem">Loading product description...</p>
+      <p class="detail-desc" id="detail-desc" style="font-size:0.94rem;line-height:1.68;color:var(--text-muted);margin-bottom:1.5rem">Loading product details...</p>
 
       <!-- Options / Sizes -->
       <div style="margin-bottom:1.5rem">
-        <div class="size-label" style="font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text);margin-bottom:0.6rem">Options / Case Size</div>
+        <div class="size-label" id="detail-options-label" style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text);margin-bottom:0.6rem">Select Size / Option</div>
         <div class="size-grid" id="detail-sizes" style="display:flex;flex-wrap:wrap;gap:0.6rem"></div>
       </div>
 
       <!-- Quantity -->
       <div class="qty-row" style="display:flex;align-items:center;gap:1.5rem;margin-bottom:1.75rem">
-        <div class="size-label" style="margin:0;font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em">Quantity</div>
+        <div class="size-label" style="margin:0;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em">Quantity</div>
         <div class="qty-ctrl" style="display:flex;align-items:center;border:1.5px solid var(--border);border-radius:8px;overflow:hidden">
-          <button id="detail-qty-minus" style="width:36px;height:36px;background:var(--off-white);border:none;font-weight:700;cursor:pointer;font-size:1.1rem" aria-label="Decrease quantity">−</button>
+          <button type="button" id="detail-qty-minus" style="width:36px;height:36px;background:var(--off-white);border:none;font-weight:700;cursor:pointer;font-size:1.1rem" aria-label="Decrease quantity">−</button>
           <input type="number" id="detail-qty" value="1" min="1" max="10" readonly style="width:48px;height:36px;text-align:center;border:none;font-weight:700;font-size:0.95rem;background:#fff">
-          <button id="detail-qty-plus" style="width:36px;height:36px;background:var(--off-white);border:none;font-weight:700;cursor:pointer;font-size:1.1rem" aria-label="Increase quantity">+</button>
+          <button type="button" id="detail-qty-plus" style="width:36px;height:36px;background:var(--off-white);border:none;font-weight:700;cursor:pointer;font-size:1.1rem" aria-label="Increase quantity">+</button>
         </div>
       </div>
 
       <!-- Actions -->
       <div class="detail-cta-row" style="display:flex;gap:1rem;margin-bottom:1.5rem">
-        <button class="btn btn-primary btn-lg" id="detail-add-cart" style="flex:2;justify-content:center;font-weight:700;font-size:1rem;padding:0.95rem 1.5rem">
+        <button type="button" class="btn btn-primary btn-lg" id="detail-add-cart" style="flex:2;justify-content:center;font-weight:700;font-size:1rem;padding:0.95rem 1.5rem">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          Add to Bag & Pre-Order
+          Add to Bag &amp; Pre-Order
         </button>
-        <button class="btn btn-outline btn-lg" id="detail-wishlist" style="flex:1;justify-content:center">
-          ♥ Wishlist
+        <button type="button" class="btn btn-outline btn-lg" id="detail-wishlist" style="flex:1;justify-content:center">
+          ♡ Wishlist
         </button>
       </div>
 
       <!-- Delivery Batch Info -->
       <div class="delivery-info" id="delivery-info" style="display:flex;align-items:flex-start;gap:0.85rem;background:var(--green-xlight);border:1.5px solid var(--green-light);padding:1.1rem;border-radius:12px;margin-bottom:1.75rem">
-        <div style="font-size:1.6rem;line-height:1">⚡</div>
+        <div style="font-size:1.5rem;line-height:1">⚡</div>
         <div style="font-size:0.85rem;color:var(--green-dark);line-height:1.5">
-          <strong>Batch 7 Pre-Order Guaranteed:</strong> Delivery to your address in <span id="detail-delivery-days">≤ 18 days</span>.<br>
-          Includes official brand presentation box, warranty card, and customs clearance receipt.
+          <strong>Batch 7 Pre-Order Guaranteed:</strong> Delivery anywhere in Nigeria within <span id="detail-delivery-days">≤ 18 days</span>.<br>
+          Includes official brand box, dustbag/tags, receipt, and authenticity certificate.
         </div>
       </div>
 
-      <!-- Product Specifications (Myntra Standard) -->
+      <!-- Product Specifications -->
       <div class="specs-section" id="specs-section">
         <h3 class="specs-title">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           Product Specifications
         </h3>
         <div class="specs-grid" id="specs-grid">
-          <!-- Populated by JS -->
+          <!-- Populated dynamically by JS -->
         </div>
       </div>
 
       <!-- Accordion Details -->
       <div class="detail-accordion" id="detail-accordion" style="margin-top:2rem">
-        <div class="accordion-item">
-          <button class="accordion-trigger" id="acc-authenticity" aria-expanded="false">
-            100% Authenticity Guarantee
+        <div class="accordion-item open">
+          <button type="button" class="accordion-trigger" id="acc-authenticity" aria-expanded="true">
+            100% Original &amp; Authenticity Guarantee
             <span class="acc-icon">+</span>
           </button>
           <div class="accordion-body">
-            <p>Every timepiece is 100% authentic and sourced directly from official authorized distributors and brand boutiques in the UK, Japan, Dubai, or Italy. Includes official brand warranty book and serial number verification.</p>
+            Every garment, timepiece, handbag, sneaker, and fragrance from The Authentic Edit (TAE) is sourced directly from official brand boutiques or authorized distributors in London, Milan, Paris, Tokyo, or Dubai — shipped with official tags, packaging, and purchase receipts.
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" id="acc-shipping" aria-expanded="false">
-            Shipping & Nationwide Delivery
+          <button type="button" class="accordion-trigger" id="acc-shipping" aria-expanded="false">
+            Batch Consolidation &amp; Nationwide Delivery
             <span class="acc-icon">+</span>
           </button>
           <div class="accordion-body">
-            <p>Orders are consolidated into bi-weekly batches to give you up to 70% savings on international logistics and retail markups. We deliver to all 36 Nigerian states with real-time tracking and WhatsApp delivery updates.</p>
+            Orders are consolidated into bi-weekly international air freight batches so you save up to 70% over local boutique prices. We deliver to all 36 states &amp; FCT Abuja with WhatsApp tracking updates.
           </div>
         </div>
         <div class="accordion-item">
-          <button class="accordion-trigger" id="acc-returns" aria-expanded="false">
-            Warranty & Buyer Protection
+          <button type="button" class="accordion-trigger" id="acc-returns" aria-expanded="false">
+            Warranty &amp; Buyer Protection
             <span class="acc-icon">+</span>
           </button>
           <div class="accordion-body">
-            <p>Enjoy up to 2 Years International Manufacturer Warranty on watches. We provide 100% money-back buyer protection if any item arrives damaged or deviates from specifications.</p>
+            All timepieces include official international manufacturer warranty. Every TAE order is backed by our 100% money-back authenticity &amp; damage protection guarantee.
           </div>
         </div>
       </div>
@@ -203,12 +211,12 @@
 </div>
 
 <!-- RELATED PRODUCTS -->
-<section class="section" id="related-section" style="padding-top:4rem">
+<section class="section" id="related-section" style="padding-top:3rem">
   <div class="container">
     <div class="section-header">
       <div class="section-label">Curated Recommendations</div>
-      <h2 class="section-title">Similar & <em>Trending Pieces</em></h2>
-      <div class="gold-divider"></div>
+      <h2 class="section-title">Similar &amp; <em>Complementary Pieces</em></h2>
+      <div class="green-divider"></div>
     </div>
     <div class="products-grid" id="related-grid"></div>
   </div>
@@ -217,8 +225,60 @@
 <!-- FOOTER -->
 <footer>
   <div class="container">
-    <div class="footer-bottom" style="padding-top:2rem;border-top:1px solid var(--border)">
-      <p>© 2026 LuxeNaija. All rights reserved. 100% Original Products Guaranteed.</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/tae-logo.png" alt="The Authentic Edit (TAE)" class="footer-logo-img">
+        <div class="footer-tagline">100% Original. Timeless Style. Authentic Luxury.</div>
+        <p class="footer-desc">
+          The Authentic Edit (TAE) is Nigeria's premier luxury house for Fashion, Watches &amp; Accessories — sourcing directly from global flagships with verifiable receipts.
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="TikTok">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Departments</div>
+        <ul>
+          <li><a href="products.html?cat=clothing">Clothing &amp; Fashion</a></li>
+          <li><a href="products.html?cat=watches">Luxury Watches</a></li>
+          <li><a href="products.html?cat=bags">Designer Bags &amp; Briefcases</a></li>
+          <li><a href="products.html?cat=sneakers">Sneakers &amp; Footwear</a></li>
+          <li><a href="products.html?cat=accessories">Accessories &amp; Eyewear</a></li>
+          <li><a href="products.html?cat=perfumes">Niche Fragrances</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Featured Houses</div>
+        <ul>
+          <li><a href="products.html?brand=BOSS">BOSS &amp; Ralph Lauren</a></li>
+          <li><a href="products.html?brand=Tommy%20Hilfiger">Tommy Hilfiger &amp; Lacoste</a></li>
+          <li><a href="products.html?brand=CASIO">Casio &amp; Fossil</a></li>
+          <li><a href="products.html?brand=Emporio%20Armani">Emporio Armani &amp; Ferragamo</a></li>
+          <li><a href="products.html?brand=Chanel">Chanel, Dior &amp; Gucci</a></li>
+          <li><a href="products.html?brand=Ray-Ban">Ray-Ban &amp; Versace</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Client Care</div>
+        <ul>
+          <li><a href="about.html">About TAE</a></li>
+          <li><a href="about.html#how-it-works">How Pre-Order Works</a></li>
+          <li><a href="about.html#authenticity">Authenticity Guarantee</a></li>
+          <li><a href="about.html#faq">FAQ &amp; Delivery</a></li>
+          <li><a href="cart.html">View Bag &amp; Checkout</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 The Authentic Edit (TAE). All rights reserved. 100% Original. Timeless Style. Authentic Luxury.</p>
       <a href="products.html" class="btn-ghost">← Back to Shop</a>
     </div>
   </div>
@@ -229,14 +289,14 @@
   <div class="search-box-container">
     <div class="search-input-wrap">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" class="search-input" id="search-modal-input" placeholder="Search Casio, Fossil, Titan, Armani, Chronograph, Steel..." aria-label="Search items">
+      <input type="text" class="search-input" id="search-modal-input" placeholder="Search BOSS, Ralph Lauren, Casio, Fossil, Chanel, Ray-Ban..." aria-label="Search items">
       <button class="search-close-btn" id="search-modal-close" aria-label="Close search">✕</button>
     </div>
     <div class="search-results-grid" id="search-modal-results"></div>
   </div>
 </div>
 
-<div class="toast" id="toast"><span class="toast-icon">✓</span><span id="toast-msg">Added to cart!</span></div>
+<div class="toast" id="toast" role="alert" aria-live="polite"><span class="toast-icon" id="toast-icon">✓</span><span id="toast-msg">Added to bag!</span></div>
 
 <script src="js/products-data.js"></script>
 <script src="js/animations.js"></script>

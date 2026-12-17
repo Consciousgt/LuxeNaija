@@ -1,7 +1,6 @@
 /**
- * LuxeNaija Luxury Sourcing Catalog Data
- * Fully Multi-Functional: Watches, Designer Bags, Sneakers, Clothing, Accessories, Fragrances
- * All 54+ authentic Myntra watch models with direct high-resolution assets & exact specs.
+ * The Authentic Edit (TAE) — Curated Luxury Catalog Data
+ * Fashion, Watches & Accessories | 100% Original. Timeless Style. Authentic Luxury.
  */
 
 window.PRODUCTS = [
@@ -30,7 +29,8 @@ window.PRODUCTS = [
       "Best Seller",
       "Rugged"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "badge": "bestseller"
   },
   {
     "id": 102,
@@ -111,7 +111,8 @@ window.PRODUCTS = [
       "Tough Solar",
       "Bluetooth"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "badge": "hot"
   },
   {
     "id": 105,
@@ -138,7 +139,8 @@ window.PRODUCTS = [
       "Chronograph",
       "Ion-Plated"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "badge": "bestseller"
   },
   {
     "id": 106,
@@ -219,7 +221,8 @@ window.PRODUCTS = [
       "Couple Set",
       "Anniversary"
     ],
-    "isFeatured": true
+    "isFeatured": false,
+    "badge": "trending"
   },
   {
     "id": 109,
@@ -267,7 +270,7 @@ window.PRODUCTS = [
     "warranty": "2 Years Official Manufacturer Warranty",
     "gender": "men",
     "sku": "1696NC01",
-    "description": "From the world-renowned Titan Edge collection \u2014 the slimmest quartz movement in the universe at an astounding 1.15mm thickness. Features an anthracite dial, scratch-resistant sapphire crystal glass, ceramic/steel construction, and butter-smooth butterfly deployant clasp.",
+    "description": "From the world-renowned Titan Edge collection — the slimmest quartz movement in the universe at an astounding 1.15mm thickness. Features an anthracite dial, scratch-resistant sapphire crystal glass, ceramic/steel construction, and butter-smooth butterfly deployant clasp.",
     "tags": [
       "Batch 7",
       "Ultra-Slim",
@@ -381,7 +384,8 @@ window.PRODUCTS = [
       "Luxury",
       "Italian Haute"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "badge": "bestseller"
   },
   {
     "id": 115,
@@ -489,7 +493,8 @@ window.PRODUCTS = [
       "Gift Set",
       "With Bracelet"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "badge": "new"
   },
   {
     "id": 119,
@@ -543,7 +548,7 @@ window.PRODUCTS = [
       "Luxury",
       "Chrono"
     ],
-    "isFeatured": true
+    "isFeatured": false
   },
   {
     "id": 121,
@@ -597,7 +602,8 @@ window.PRODUCTS = [
       "Lexington",
       "Fluted Bezel"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "badge": "hot"
   },
   {
     "id": 123,
@@ -618,13 +624,14 @@ window.PRODUCTS = [
     "warranty": "2 Years International Brand Warranty",
     "gender": "men",
     "sku": "SF4T00826",
-    "description": "Swiss-made luxury from the prestigious Florentine fashion house. Features an emerald-green guilloch\u00e9 textured brass dial, sapphire crystal glass with anti-reflective coating, Gancini logo motif, solid two-tone stainless steel bracelet, and Swiss quartz caliber.",
+    "description": "Swiss-made luxury from the prestigious Florentine fashion house. Features an emerald-green guilloché textured brass dial, sapphire crystal glass with anti-reflective coating, Gancini logo motif, solid two-tone stainless steel bracelet, and Swiss quartz caliber.",
     "tags": [
       "Batch 7",
       "Swiss Made",
       "Ultra Luxury"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "badge": "trending"
   },
   {
     "id": 124,
@@ -759,7 +766,8 @@ window.PRODUCTS = [
       "Tiffany Blue",
       "Automatic"
     ],
-    "isFeatured": true
+    "isFeatured": false,
+    "badge": "hot"
   },
   {
     "id": 129,
@@ -813,7 +821,7 @@ window.PRODUCTS = [
       "Minimalist",
       "Calvin Klein"
     ],
-    "isFeatured": true
+    "isFeatured": false
   },
   {
     "id": 131,
@@ -867,7 +875,8 @@ window.PRODUCTS = [
       "Swiss Chrono",
       "Leather"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "badge": "new"
   },
   {
     "id": 133,
@@ -1431,7 +1440,8 @@ window.PRODUCTS = [
       "Iconic",
       "Haute Luxury"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "badge": "bestseller"
   },
   {
     "id": 202,
@@ -1455,12 +1465,13 @@ window.PRODUCTS = [
       "Saddle",
       "Dior Signature"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "badge": "trending"
   },
   {
     "id": 203,
     "brand": "Gucci",
-    "name": "Gucci GG Marmont Small Matelass\u00e9 Shoulder Bag",
+    "name": "Gucci GG Marmont Small Matelassé Shoulder Bag",
     "category": "bags",
     "price": 310000,
     "originalPrice": 520000,
@@ -1468,7 +1479,7 @@ window.PRODUCTS = [
     "rating": 4.8,
     "ratingCount": 210,
     "image": "images/product_gucci_bag.jpg",
-    "material": "Matelass\u00e9 Chevron Leather",
+    "material": "Matelassé Chevron Leather",
     "dimensions": "26 x 15 x 7 cm",
     "hardware": "Antique Gold-Toned Double G",
     "gender": "women",
@@ -1479,7 +1490,7 @@ window.PRODUCTS = [
       "Marmont",
       "Gucci"
     ],
-    "isFeatured": true
+    "isFeatured": false
   },
   {
     "id": 204,
@@ -1557,7 +1568,8 @@ window.PRODUCTS = [
       "Grail",
       "Jordan 1"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "badge": "hot"
   },
   {
     "id": 302,
@@ -1588,7 +1600,7 @@ window.PRODUCTS = [
       "Triple S",
       "Chunky Sole"
     ],
-    "isFeatured": true
+    "isFeatured": false
   },
   {
     "id": 303,
@@ -1707,7 +1719,8 @@ window.PRODUCTS = [
       "Oversized",
       "Balenciaga Hood"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "badge": "trending"
   },
   {
     "id": 402,
@@ -1735,7 +1748,7 @@ window.PRODUCTS = [
       "Gucci Web",
       "Track Jacket"
     ],
-    "isFeatured": true
+    "isFeatured": false
   },
   {
     "id": 403,
@@ -1792,12 +1805,13 @@ window.PRODUCTS = [
       "Reversible",
       "Gucci Belt"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "badge": "bestseller"
   },
   {
     "id": 502,
     "brand": "Hermes",
-    "name": "Herm\u00e8s H Constance Reversible 32mm Calfskin Belt",
+    "name": "Hermès H Constance Reversible 32mm Calfskin Belt",
     "category": "accessories",
     "price": 185000,
     "originalPrice": 320000,
@@ -1872,53 +1886,55 @@ window.PRODUCTS = [
       "Rolex Submariner",
       "Crown Jewel"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "badge": "hot"
   },
   {
     "id": 601,
-    "brand": "Maison Francis Kurkdjian",
-    "name": "Baccarat Rouge 540 Eau de Parfum 70ml",
+    "brand": "Chanel",
+    "name": "Chanel Coco Mademoiselle Eau de Parfum 100ml",
     "category": "perfumes",
-    "price": 195000,
-    "originalPrice": 340000,
-    "discount": 43,
+    "price": 185000,
+    "originalPrice": 310000,
+    "discount": 40,
     "rating": 5.0,
     "ratingCount": 480,
     "image": "images/perfume_baccarat.jpg",
-    "volume": "70 ml / 2.4 fl.oz",
+    "volume": "100 ml / 3.4 fl.oz",
     "concentration": "Eau de Parfum",
-    "notes": "Jasmine, Saffron, Cedarwood, Ambergris",
-    "gender": "unisex",
-    "sku": "MFK-BR540",
-    "description": "Luminous, dense, and intense. A poetic alchemy where aerial notes of jasmine and the radiance of saffron carry mineral ambergris facets and cedarwood accords. The most coveted luxury scent in the world.",
+    "notes": "Sicilian Orange, Jasmine, May Rose, Patchouli, Vetiver",
+    "gender": "women",
+    "sku": "CH-COCO-100",
+    "description": "Irresistibly sensual and spirited. A sparkling ambery fragrance opening with vibrant orange and bergamot, unfolding into clear jasmine and May rose over a refined patchouli drydown.",
     "tags": [
       "Batch 7",
-      "Baccarat Rouge",
+      "Chanel Paris",
       "Signature Scent"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "badge": "bestseller"
   },
   {
     "id": 602,
-    "brand": "Dior",
-    "name": "Dior Sauvage Elixir Ultra-Concentrated Fragrance 60ml",
+    "brand": "Chanel",
+    "name": "Chanel Bleu de Chanel Eau de Parfum 100ml",
     "category": "perfumes",
-    "price": 140000,
-    "originalPrice": 240000,
-    "discount": 42,
+    "price": 178000,
+    "originalPrice": 295000,
+    "discount": 40,
     "rating": 4.9,
     "ratingCount": 610,
     "image": "images/perfume_sauvage.jpg",
-    "volume": "60 ml / 2.0 fl.oz",
-    "concentration": "Elixir Parfum",
-    "notes": "Cardamom, Nutmeg, Cinnamon, Lavender, Amber, Licorice",
+    "volume": "100 ml / 3.4 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Grapefruit, Mint, Ginger, Frankincense, Amber, New Caledonian Sandalwood",
     "gender": "men",
-    "sku": "CD-SAUV-ELX",
-    "description": "An extraordinarily concentrated fragrance steeped in the iconic freshness of Sauvage with an intoxicating heart of spices, tailor-made lavender essence, and a blend of rich woods forming a powerful, noble sillage.",
+    "sku": "CH-BLEU-100",
+    "description": "A woody aromatic composition crafted in France that pairs crisp citrus freshness with rich ambery cedar and New Caledonian sandalwood for commanding everyday sophistication.",
     "tags": [
       "Batch 7",
-      "Sauvage Elixir",
-      "Beast Mode"
+      "Bleu de Chanel",
+      "Mens Fragrance"
     ],
     "isFeatured": true
   },
@@ -1943,6 +1959,582 @@ window.PRODUCTS = [
       "Batch 7",
       "Private Blend",
       "Tom Ford"
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": 701,
+    "brand": "BOSS",
+    "name": "BOSS Black Half-Zip Ribbed Collar Logo Polo",
+    "category": "clothing",
+    "subcategory": "Polo T-Shirt",
+    "price": 118000,
+    "originalPrice": 210000,
+    "discount": 44,
+    "rating": 4.9,
+    "ratingCount": 420,
+    "image": "images/fashion/boss_halfzip_polo.jpg",
+    "material": "100% Mercerized Pima Cotton Piqué",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Jet Black",
+    "gender": "men",
+    "sku": "BOSS-HZ-5049",
+    "badge": "bestseller",
+    "description": "Tailored in breathable mercerized cotton piqué with a sleek half-zip metal placket and twin-tipped cuffs. Finished with tonal contrast chest BOSS monogram and official retail swing tags.",
+    "tags": [
+      "Batch 7",
+      "New Season",
+      "BOSS Menswear"
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": 702,
+    "brand": "Tommy Hilfiger",
+    "name": "Tommy Hilfiger Men Embroidered Flag Sporty Bomber Jacket",
+    "category": "clothing",
+    "subcategory": "Jacket",
+    "price": 135000,
+    "originalPrice": 235000,
+    "discount": 43,
+    "rating": 4.8,
+    "ratingCount": 310,
+    "image": "images/fashion/tommy_sporty_jacket.jpg",
+    "material": "Water-Repellent Technical Twill & Cotton Lining",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Midnight Navy",
+    "gender": "men",
+    "sku": "TH-JKT-2961",
+    "badge": "new",
+    "description": "Sharp athletic bomber crafted from wind-resistant matte twill with striped rib-knit collar, hem, and cuffs. Signature embroidered Tommy Hilfiger chest emblem with full front zip closure and welt pockets.",
+    "tags": [
+      "Batch 7",
+      "New Season",
+      "Outerwear"
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": 703,
+    "brand": "Tommy Hilfiger",
+    "name": "Tommy Hilfiger Classic Fit Signature Piqué Polo",
+    "category": "clothing",
+    "subcategory": "Polo T-Shirt",
+    "price": 58000,
+    "originalPrice": 105000,
+    "discount": 45,
+    "rating": 4.7,
+    "ratingCount": 685,
+    "image": "images/fashion/tommy_pique_polo.jpg",
+    "material": "100% Organic Cotton Piqué",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Classic White",
+    "gender": "men",
+    "sku": "TH-POLO-1985",
+    "description": "Essential American prep staple cut in breathable organic piqué knit with signature red-white-and-blue flag embroidery at the chest. Features pearlized two-button placket and side-vented tennis tail hem.",
+    "tags": [
+      "Batch 7",
+      "Everyday Luxury"
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": 704,
+    "brand": "Tommy Hilfiger",
+    "name": "Tommy Hilfiger Navy Blue Solid Polo Collar T-Shirt",
+    "category": "clothing",
+    "subcategory": "Polo T-Shirt",
+    "price": 54000,
+    "originalPrice": 98000,
+    "discount": 45,
+    "rating": 4.6,
+    "ratingCount": 890,
+    "image": "images/fashion/tommy_navy_polo.jpg",
+    "material": "100% Combed Ring-Spun Cotton",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Deep Navy",
+    "gender": "men",
+    "sku": "TH-5722417",
+    "description": "Clean tailored navy blue polo constructed from soft combed cotton with ribbed cuffs and contrast inner neck tape. Ideal for smart-casual layering beneath blazers or chinos.",
+    "tags": [
+      "Batch 7",
+      "Smart Casual"
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": 705,
+    "brand": "Polo Ralph Lauren",
+    "name": "Polo Ralph Lauren Classic Fit Cotton Oxford Shirt",
+    "category": "clothing",
+    "subcategory": "Casual & Formal Shirt",
+    "price": 125000,
+    "originalPrice": 220000,
+    "discount": 43,
+    "rating": 4.9,
+    "ratingCount": 540,
+    "image": "images/fashion/ralph_oxford_shirt.jpg",
+    "material": "100% Garment-Washed Cotton Oxford",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Sky Chambray",
+    "gender": "men",
+    "sku": "PRL-OXF-881",
+    "badge": "bestseller",
+    "description": "Iconic button-down collar Oxford shirt washed for broken-in softness while maintaining crisp structure. Complete with signature multicolored embroidered Pony emblem and split pleated back yoke.",
+    "tags": [
+      "Batch 7",
+      "Menswear Icon",
+      "Oxford"
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": 706,
+    "brand": "Polo Ralph Lauren",
+    "name": "Polo Ralph Lauren Signature Pony Jersey Crewneck T-Shirt",
+    "category": "clothing",
+    "subcategory": "T-Shirt",
+    "price": 72000,
+    "originalPrice": 128000,
+    "discount": 44,
+    "rating": 4.8,
+    "ratingCount": 470,
+    "image": "images/fashion/ralph_signature_tee.jpg",
+    "material": "100% Ultralight Peruvian Cotton Jersey",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Obsidian Black",
+    "gender": "men",
+    "sku": "PRL-TEE-703",
+    "description": "Cut in a modern custom slim fit from finely knit cotton jersey for all-day drape and breathability. Detailed with precision Pony embroidery at the left chest.",
+    "tags": [
+      "Batch 7",
+      "Luxury Essential"
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": 707,
+    "brand": "Lacoste",
+    "name": "Lacoste Men Petit Piqué Iconic Crocodile Polo Shirt",
+    "category": "clothing",
+    "subcategory": "Polo T-Shirt",
+    "price": 88000,
+    "originalPrice": 155000,
+    "discount": 43,
+    "rating": 4.8,
+    "ratingCount": 610,
+    "image": "images/fashion/lacoste_pique_polo.jpg",
+    "material": "100% French Petit Piqué Cotton",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Classic Navy",
+    "gender": "men",
+    "sku": "LAC-L1212-NVY",
+    "badge": "trending",
+    "description": "The original Lacoste L.12.12 silhouette invented by René Lacoste in 1933. Crafted from signature honeycomb petit piqué cotton with genuine mother-of-pearl buttons and embroidered green crocodile appliqué.",
+    "tags": [
+      "Batch 7",
+      "Heritage",
+      "Lacoste L.12.12"
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": 708,
+    "brand": "Lacoste",
+    "name": "Lacoste Classic Fit L.12.12 Rose Piqué Polo Shirt",
+    "category": "clothing",
+    "subcategory": "Polo T-Shirt",
+    "price": 86000,
+    "originalPrice": 152000,
+    "discount": 43,
+    "rating": 4.7,
+    "ratingCount": 340,
+    "image": "images/fashion/lacoste_l1212_pink.jpg",
+    "material": "100% French Petit Piqué Cotton",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Pastel Rose",
+    "gender": "men",
+    "sku": "LAC-1990147",
+    "description": "Resort-ready pastel rose L.12.12 polo crafted in airy two-ply cotton piqué with ribbed polo collar and authentic embroidered crocodile insignia.",
+    "tags": [
+      "Batch 7",
+      "Resort Wear",
+      "Lacoste"
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": 709,
+    "brand": "MANGO",
+    "name": "MANGO Women Tailored Structured Evening Blazer",
+    "category": "clothing",
+    "subcategory": "Blazer & Suiting",
+    "price": 82000,
+    "originalPrice": 145000,
+    "discount": 43,
+    "rating": 4.8,
+    "ratingCount": 395,
+    "image": "images/fashion/mango_blazer_dress.jpg",
+    "material": "Structured Wool-Crepe Blend & Satin Lining",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Classic Black",
+    "gender": "women",
+    "sku": "MNG-BLZ-2026",
+    "badge": "new",
+    "description": "Designed in Barcelona with sharp notched lapels, gently padded shoulders, double welt pockets, and full silky lining. Transitions effortlessly from executive meetings to evening cocktails.",
+    "tags": [
+      "Batch 7",
+      "Womenswear",
+      "Tailored"
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": 710,
+    "brand": "Polo Ralph Lauren",
+    "name": "Polo Ralph Lauren Men Navy Blue Solid Cotton Low-Top Sneakers",
+    "category": "sneakers",
+    "subcategory": "Lifestyle Sneakers",
+    "price": 98000,
+    "originalPrice": 175000,
+    "discount": 44,
+    "rating": 4.8,
+    "ratingCount": 440,
+    "image": "images/fashion/ralph_navy_sneakers.jpg",
+    "material": "Heavyweight Cotton Canvas & Vulcanized Rubber",
+    "sizes": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45"
+    ],
+    "color": "Navy / White",
+    "gender": "men",
+    "sku": "PRL-18704364",
+    "description": "Low-profile court sneaker in deep navy canvas topped with contrasting Polo Pony embroidery, padded ortholite insole, and clean vulcanized rubber foxing.",
+    "tags": [
+      "Batch 7",
+      "Clean Court",
+      "Smart Casual"
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": 711,
+    "brand": "Fossil",
+    "name": "Fossil Men Heritage Brown Genuine Leather Briefcase & Laptop Bag",
+    "category": "bags",
+    "subcategory": "Briefcase & Work Bag",
+    "price": 175000,
+    "originalPrice": 310000,
+    "discount": 44,
+    "rating": 4.9,
+    "ratingCount": 275,
+    "image": "images/fashion/fossil_leather_laptop_bag.jpg",
+    "material": "Full-Grain Vegetable-Tanned Cowhide Leather",
+    "dimensions": "40 x 29 x 8 cm (Fits 16\" Laptop)",
+    "hardware": "Brushed Antique Brass",
+    "sizes": [
+      "One Size (16\" Laptop)"
+    ],
+    "color": "Cognac Brown",
+    "gender": "men",
+    "sku": "FOS-25638408",
+    "badge": "bestseller",
+    "description": "Executive commuter briefcase built from supple full-grain cowhide that develops a rich patina over time. Features padded laptop sleeve, trolley pass-through strap, detachable shoulder strap, and antique brass hardware.",
+    "tags": [
+      "Batch 7",
+      "Executive",
+      "Full-Grain Leather"
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": 712,
+    "brand": "Guess",
+    "name": "Guess Women Structured Luxe Leather Sling Handbag",
+    "category": "bags",
+    "subcategory": "Crossbody & Sling Bag",
+    "price": 118000,
+    "originalPrice": 210000,
+    "discount": 44,
+    "rating": 4.8,
+    "ratingCount": 360,
+    "image": "images/fashion/guess_sling_handbag.jpg",
+    "material": "Pebbled Faux-Calfskin & Gold Chain",
+    "dimensions": "24 x 16 x 7 cm",
+    "hardware": "Polished Light Gold Emblem",
+    "sizes": [
+      "One Size"
+    ],
+    "color": "Noir / Gold",
+    "gender": "women",
+    "sku": "GUS-SLG-5988",
+    "badge": "trending",
+    "description": "Compact statement handbag sculpted with clean architectural lines, signature metallic Guess emblem hardware, organized dual interior compartments, and convertible chain strap.",
+    "tags": [
+      "Batch 7",
+      "Womenswear",
+      "Evening Bag"
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": 713,
+    "brand": "Tommy Hilfiger",
+    "name": "Tommy Hilfiger Men Square UV-Protected Sunglasses",
+    "category": "accessories",
+    "subcategory": "Eyewear & Sunglasses",
+    "price": 68000,
+    "originalPrice": 125000,
+    "discount": 46,
+    "rating": 4.7,
+    "ratingCount": 295,
+    "image": "images/fashion/tommy_square_sunglasses.jpg",
+    "material": "Lightweight Acetate Frame & UV400 Polycarbonate Lenses",
+    "hardware": "Signature Flag Temple Hinge",
+    "sizes": [
+      "Universal Fit"
+    ],
+    "color": "Matte Black / Smoke",
+    "gender": "men",
+    "sku": "TH-31283832",
+    "description": "Sharp navigator-square silhouettes crafted from lightweight bio-acetate with 100% UVA/UVB protective tinted lenses. Ships inside the official Tommy Hilfiger hard protective case with microfiber cloth.",
+    "tags": [
+      "Batch 7",
+      "Eyewear",
+      "UV400"
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": 714,
+    "brand": "Tommy Hilfiger",
+    "name": "Tommy Hilfiger Men Genuine Leather Wallet & Belt Gift Set",
+    "category": "accessories",
+    "subcategory": "Gift Sets",
+    "price": 85000,
+    "originalPrice": 152000,
+    "discount": 44,
+    "rating": 4.9,
+    "ratingCount": 520,
+    "image": "images/fashion/tommy_wallet_belt_set.jpg",
+    "material": "100% Genuine Calfskin Leather",
+    "hardware": "Brushed Nickel Plaque Buckle",
+    "sizes": [
+      "Adjustable (Up to 42 Waist)"
+    ],
+    "color": "Espresso / Black",
+    "gender": "men",
+    "sku": "TH-20089258",
+    "badge": "bestseller",
+    "description": "Curated gentleman's gift box pairing a reversible dress leather belt with a slim RFID-safe bifold leather wallet. Embossed with Tommy Hilfiger crest and presented in an official gift box.",
+    "tags": [
+      "Batch 7",
+      "Gift Box",
+      "RFID Safe"
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": 715,
+    "brand": "Ray-Ban",
+    "name": "Ray-Ban Unisex New Wayfarer Classic Sunglasses 0RB2132",
+    "category": "accessories",
+    "subcategory": "Eyewear & Sunglasses",
+    "price": 112000,
+    "originalPrice": 198000,
+    "discount": 43,
+    "rating": 4.9,
+    "ratingCount": 940,
+    "image": "images/fashion/rayban_wayfarer_2132.jpg",
+    "material": "Injected Nylon Frame & G-15 Crystal Lenses",
+    "hardware": "Riveted Silver Temple Hinges",
+    "sizes": [
+      "55mm Medium Fit"
+    ],
+    "color": "Black / Classic G-15 Green",
+    "gender": "unisex",
+    "sku": "0RB2132",
+    "badge": "bestseller",
+    "description": "A softer, contoured interpretation of the legendary Wayfarer silhouette crafted in Italy by Luxottica. Features crystal-clear G-15 green lenses providing 100% UV protection and natural true-color vision.",
+    "tags": [
+      "Batch 7",
+      "Made in Italy",
+      "Wayfarer"
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": 716,
+    "brand": "Ray-Ban",
+    "name": "Ray-Ban Unisex Original Wayfarer Polarized Sunglasses 0RB2140",
+    "category": "accessories",
+    "subcategory": "Eyewear & Sunglasses",
+    "price": 124000,
+    "originalPrice": 218000,
+    "discount": 43,
+    "rating": 5.0,
+    "ratingCount": 1180,
+    "image": "images/fashion/rayban_wayfarer_2140.jpg",
+    "material": "Handcrafted Acetate & Polarized Mineral Glass",
+    "hardware": "5-Barrel Steel Hinges",
+    "sizes": [
+      "50mm Standard Fit"
+    ],
+    "color": "Polished Black / Polarized G-15",
+    "gender": "unisex",
+    "sku": "0RB2140",
+    "badge": "hot",
+    "description": "The unmistakable 1952 cinema icon equipped with glare-eliminating Polarized crystal lenses and thick sculpted acetate frame. Delivered with Luxottica authenticity booklet and leatherette case.",
+    "tags": [
+      "Batch 7",
+      "Polarized",
+      "Icon"
+    ],
+    "isFeatured": true
+  },
+  {
+    "id": 717,
+    "brand": "Fossil",
+    "name": "Fossil Men Brown Genuine Cowhide Leather Bifold Wallet",
+    "category": "accessories",
+    "subcategory": "Wallets & Cardholders",
+    "price": 48000,
+    "originalPrice": 88000,
+    "discount": 45,
+    "rating": 4.8,
+    "ratingCount": 780,
+    "image": "images/fashion/fossil_leather_wallet.jpg",
+    "material": "100% Genuine Cowhide Leather",
+    "hardware": "Embossed Heritage Crest",
+    "sizes": [
+      "Standard Slim Bifold"
+    ],
+    "color": "Saddle Brown",
+    "gender": "men",
+    "sku": "FOS-1420788",
+    "description": "Rich cognac cowhide bifold built with 8 card slots, 2 slip pockets, full-length currency compartment, and built-in RFID lining to shield cards from unauthorized scanning.",
+    "tags": [
+      "Batch 7",
+      "RFID Protection",
+      "Genuine Leather"
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": 718,
+    "brand": "Fossil",
+    "name": "Fossil Men Parker Genuine Leather Belt MB1274",
+    "category": "accessories",
+    "subcategory": "Belts",
+    "price": 52000,
+    "originalPrice": 95000,
+    "discount": 45,
+    "rating": 4.7,
+    "ratingCount": 410,
+    "image": "images/fashion/fossil_parker_belt.jpg",
+    "material": "Full-Grain Bridle Leather",
+    "hardware": "Brushed Gunmetal Single-Prong Buckle",
+    "sizes": [
+      "85 cm",
+      "90 cm",
+      "95 cm",
+      "100 cm",
+      "105 cm"
+    ],
+    "color": "Dark Brown",
+    "gender": "men",
+    "sku": "MB1274200007",
+    "description": "Classic 38mm leather strap featuring stitched edges, matte gunmetal harness buckle, and signature embossed Fossil keeper loop. Built for decades of wear with denim or chinos.",
+    "tags": [
+      "Batch 7",
+      "Bridle Leather",
+      "Fossil"
+    ],
+    "isFeatured": false
+  },
+  {
+    "id": 719,
+    "brand": "Fossil",
+    "name": "Fossil Women Leather Zip-Around Continental Wristlet Wallet",
+    "category": "accessories",
+    "subcategory": "Wallets & Wristlets",
+    "price": 58000,
+    "originalPrice": 105000,
+    "discount": 45,
+    "rating": 4.8,
+    "ratingCount": 465,
+    "image": "images/fashion/fossil_women_wristlet.jpg",
+    "material": "Pebbled Genuine Leather",
+    "hardware": "Old English Brass Zipper",
+    "sizes": [
+      "20 x 10 x 2.5 cm"
+    ],
+    "color": "Espresso / Neutral",
+    "gender": "women",
+    "sku": "FOS-21350760",
+    "description": "Organize cards, cash, coins, and smartphone effortlessly in a timeless Fossil continental wallet with detachable wristlet strap, 12 card slots, and RFID security lining.",
+    "tags": [
+      "Batch 7",
+      "Womenswear",
+      "Wristlet"
     ],
     "isFeatured": false
   }

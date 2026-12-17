@@ -1,5 +1,5 @@
 /* =====================================================
-   LuxeNaija — Animation Engine
+   The Authentic Edit (TAE) â€” Animation Engine
    ===================================================== */
 
 @keyframes fadeIn { from{opacity:0} to{opacity:1} }
@@ -71,7 +71,7 @@
 .loader-bar-fill { height:100%;background:var(--green);border-radius:99px;animation:progressBar 1.2s cubic-bezier(0.4,0,0.2,1) forwards; }
 
 /* Promo Bar */
-.promo-bar { background:var(--green-dark);padding:0.55rem 0;overflow:hidden;position:relative;z-index:998; }
+.promo-bar { background:var(--green-dark);height:36px;display:flex;align-items:center;overflow:hidden;position:relative;z-index:1001; }
 .promo-track { display:flex;width:max-content;animation:promoScroll 22s linear infinite;gap:5rem; }
 .promo-track:hover{animation-play-state:paused}
 .promo-item { display:flex;align-items:center;gap:0.5rem;white-space:nowrap;font-size:0.78rem;font-weight:600;color:rgba(255,255,255,0.9);letter-spacing:0.04em; }
@@ -159,7 +159,7 @@
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
 
-/* -- LUXENAIJA Letter-by-Letter Sleek Page Loader -- */
+/* -- THE AUTHENTIC EDIT (TAE) Sleek Page Loader -- */
 .page-loader {
   position: fixed;
   inset: 0;
@@ -169,8 +169,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
-  transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), 
+  gap: 1.15rem;
+  padding: 1.5rem;
+  text-align: center;
+  transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1),
               visibility 0.45s cubic-bezier(0.4, 0, 0.2, 1),
               transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: all;
@@ -183,26 +185,50 @@
   transform: scale(1.02);
 }
 
-.loader-brand {
-  display: flex;
+.loader-monogram-pill {
+  background: #0B1210;
+  padding: 10px 20px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(2, 194, 127, 0.35);
+  box-shadow: 0 8px 28px rgba(12, 81, 63, 0.14);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem;
-  font-family: var(--font-body);
-  font-size: clamp(1.8rem, 5vw, 2.8rem);
-  font-weight: 900;
-  letter-spacing: 0.25em;
+}
+
+.loader-monogram-pill img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.loader-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3.8vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
   color: var(--text);
   user-select: none;
+  max-width: 92vw;
 }
 
 .loader-brand span.char {
   display: inline-block;
   opacity: 0;
-  transform: translateY(12px) scale(0.85);
-  transition: opacity 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), 
-              transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), 
+  transform: translateY(10px) scale(0.88);
+  transition: opacity 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+              transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
               color 0.2s ease;
+}
+
+.loader-brand span.space {
+  width: 0.55rem;
 }
 
 .loader-brand span.char.active {
@@ -213,13 +239,13 @@
 
 .loader-brand span.char.highlight {
   color: var(--green) !important;
-  text-shadow: 0 0 16px rgba(2, 194, 127, 0.4);
+  text-shadow: 0 0 14px rgba(2, 194, 127, 0.3);
 }
 
 .loader-sub {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-muted);
   opacity: 0;
@@ -233,7 +259,7 @@
 }
 
 .loader-progress-line {
-  width: 140px;
+  width: 160px;
   height: 2.5px;
   background: var(--border);
   border-radius: 99px;
