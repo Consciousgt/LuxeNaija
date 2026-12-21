@@ -3,6 +3,10 @@
 //  Catalog Filtering, Fashion & Watches Showcase, Detail, Cart & Checkout
 // ============================================================
 
+const TAE_WHATSAPP_PHONE = '2347049786922';
+const TAE_WHATSAPP_DISPLAY = '0704 978 6922';
+const STAR_SVG = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
 // ── Migrate legacy localStorage keys seamlessly ──
 (function migrateLegacyStorage() {
   const migrations = [
@@ -43,7 +47,7 @@ function showToast(msg, type) {
   const toastIcon = toast ? toast.querySelector('.toast-icon, #toast-icon') : null;
   if (!toast) return;
 
-  const icons = { success: '✓', error: '✕', info: 'ℹ', cart: '🛍' };
+  const icons = { success: '✓', error: '✕', info: 'i', cart: '+' };
   const colors = { success: 'var(--green-dark)', error: '#dc2626', info: '#2563eb', cart: 'var(--green-dark)' };
 
   if (toastIcon) toastIcon.textContent = icons[type] || '✓';
@@ -125,6 +129,10 @@ function addToCart(productId, size, qty, sourceEl) {
   const products = window.PRODUCTS || [];
   const product = products.find(p => p.id === productId);
   if (!product) return;
+  if (product.inStock === false || (typeof product.stock === 'number' && product.stock <= 0)) {
+    showToast(`${getDisplayTitle(product)} is currently out of stock`, 'error');
+    return;
+  }
 
   const key = productId + '-' + size;
   const existing = cart.find(i => i.key === key);
@@ -176,18 +184,29 @@ function getCartSavings() {
   }, 0);
 }
 
+function isOutOfStock(p) {
+  return p.inStock === false || (typeof p.stock === 'number' && p.stock <= 0);
+}
+
 // ── Product Card Renderer ──
 function renderProductCard(product) {
   const savings = savingsPercent(product.price, product.originalPrice);
-  const badgeHTML = product.badge === 'hot'
-    ? '<span class="badge-hot">🔥 HOT</span>'
+  const outOfStock = isOutOfStock(product);
+  const lowStock = !outOfStock && typeof product.stock === 'number' && product.stock <= 3;
+
+  const primaryBadge = outOfStock
+    ? '<span class="badge-outstock">OUT OF STOCK</span>'
+    : product.badge === 'hot'
+    ? '<span class="badge-hot">CURATED</span>'
     : product.badge === 'new'
-    ? '<span class="badge-new">✦ NEW</span>'
+    ? '<span class="badge-new">NEW IN</span>'
     : product.badge === 'bestseller'
-    ? '<span class="badge-bestseller">★ BESTSELLER</span>'
+    ? '<span class="badge-bestseller">BESTSELLER</span>'
     : product.badge === 'trending'
-    ? '<span class="badge-trending">↗ TRENDING</span>'
+    ? '<span class="badge-trending">POPULAR</span>'
     : '';
+  const stockBadge = lowStock ? `<span class="badge-lowstock">ONLY ${product.stock} LEFT</span>` : '';
+  const badgeHTML = `${primaryBadge}${stockBadge}`;
 
   const ratingVal = (product.rating || 4.8).toFixed(1);
   const rawReviews = product.ratingCount || product.reviews || 320;
@@ -198,7 +217,7 @@ function renderProductCard(product) {
   const displayTitle = getDisplayTitle(product);
 
   return `
-    <article class="product-card"
+    <article class="product-card ${outOfStock ? 'is-out-of-stock' : ''}"
       id="product-card-${product.id}"
       data-product-id="${product.id}"
       onclick="goToProduct(${product.id})"
@@ -212,7 +231,7 @@ function renderProductCard(product) {
         <!-- Rating Pill -->
         <div class="product-rating-pill" aria-label="Rating ${ratingVal} stars">
           <span style="font-weight:700">${ratingVal}</span>
-          <span class="star">★</span>
+          <span class="star">${STAR_SVG}</span>
           <span class="sep">|</span>
           <span class="count">${reviewCount}</span>
         </div>
@@ -232,15 +251,15 @@ function renderProductCard(product) {
 
         <!-- Slide-up Add to Bag -->
         <div class="product-quick-add-bar" onclick="event.stopPropagation()">
-          <button class="product-quick-add-btn" onclick="addToCart(${product.id}, '${defaultSizeAttr}', 1, this)">
+          <button class="product-quick-add-btn" ${outOfStock ? 'disabled' : `onclick="addToCart(${product.id}, '${defaultSizeAttr}', 1, this)"`}>
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-            Add to Bag
+            ${outOfStock ? 'Out of Stock' : 'Add to Bag'}
           </button>
         </div>
       </div>
       <div class="product-info">
         <div class="product-brand">${product.brand}</div>
-        <div class="product-name" title="${product.name}">${product.name}</div>
+        <div class="product-name" title="${displayTitle}">${displayTitle}</div>
         <div class="product-price-row">
           <div>
             <span class="product-price">${formatPrice(product.price)}</span>
@@ -337,7 +356,6 @@ function initFeaturedGrid() {
 
   if (window.TaeAnim) {
     window.TaeAnim.initStaggerGrids();
-    window.TaeAnim.initCardTilt();
     window.TaeAnim.initWishlistButtons();
     window.TaeAnim.initRipple();
   }
@@ -353,7 +371,6 @@ function initHomeWatchShowcase() {
 
   if (window.TaeAnim) {
     window.TaeAnim.initStaggerGrids();
-    window.TaeAnim.initCardTilt();
     window.TaeAnim.initWishlistButtons();
     window.TaeAnim.initRipple();
   }
@@ -379,7 +396,6 @@ function filterHomeWatches(brand, pillEl) {
 
   if (window.TaeAnim) {
     window.TaeAnim.initStaggerGrids();
-    window.TaeAnim.initCardTilt();
     window.TaeAnim.initWishlistButtons();
     window.TaeAnim.initRipple();
   }
@@ -390,6 +406,7 @@ let allProducts = [];
 let activeFilters = {
   brands: [],
   categories: [],
+  niches: [],
   strapMaterials: [],
   movements: [],
   genders: [],
@@ -401,13 +418,13 @@ let activeFilters = {
 let activeSortBy = 'featured';
 
 const CATEGORY_LABELS = {
-  all: { crumb: 'Shop All Luxury', title: 'Fashion, Watches & <em>Authentic Luxury</em>' },
+  all: { crumb: 'Shop All Luxury', title: 'Fashion, Watches & <em>Luxury Edit</em>' },
   clothing: { crumb: 'Clothing & Apparel', title: 'Designer <em>Clothing & Apparel</em>' },
   watches: { crumb: 'Luxury Watches', title: 'Iconic <em>Luxury Timepieces</em>' },
   bags: { crumb: 'Bags & Purses', title: 'Designer <em>Bags & Leather Goods</em>' },
   sneakers: { crumb: 'Footwear & Sneakers', title: 'Exclusive <em>Sneakers & Footwear</em>' },
   accessories: { crumb: 'Accessories & Eyewear', title: 'Fine <em>Accessories & Eyewear</em>' },
-  perfumes: { crumb: 'Niche Fragrances', title: 'Luxury <em>Fragrances & Perfumes</em>' }
+  perfumes: { crumb: 'Luxury Fragrances', title: 'Haute <em>Fragrances & Perfumes</em>' }
 };
 
 function syncCategoryUI() {
@@ -417,18 +434,37 @@ function syncCategoryUI() {
     pill.classList.toggle('active', pCat === activeCat);
   });
 
+  const nicheBar = document.getElementById('niche-pills-bar');
+  if (nicheBar) {
+    const showNiche = activeCat === 'clothing' || activeFilters.niches.length > 0;
+    nicheBar.style.display = showNiche ? 'flex' : 'none';
+    const activeNiche = activeFilters.niches.length === 1 ? activeFilters.niches[0].toLowerCase() : 'all';
+    nicheBar.querySelectorAll('.brand-pill').forEach(pill => {
+      const nVal = (pill.dataset.nicheFilter || 'all').toLowerCase();
+      pill.classList.toggle('active', nVal === activeNiche);
+    });
+  }
+
   const info = CATEGORY_LABELS[activeCat] || CATEGORY_LABELS.all;
   const bc = document.getElementById('catalog-breadcrumb-current');
-  if (bc) bc.textContent = info.crumb;
+  if (bc) {
+    bc.textContent = (activeFilters.niches.length === 1 && activeCat === 'clothing')
+      ? `${info.crumb} · ${activeFilters.niches[0]}`
+      : info.crumb;
+  }
   const titleEl = document.getElementById('catalog-hero-title');
-  if (titleEl) titleEl.innerHTML = info.title;
+  if (titleEl) {
+    titleEl.innerHTML = (activeFilters.niches.length === 1)
+      ? `${activeFilters.niches[0]}`
+      : info.title;
+  }
 }
 
 function updateMobileFilterBadge() {
   const badge = document.getElementById('mobile-filter-badge');
   if (!badge) return;
   const checked = document.querySelectorAll(
-    '.filter-brand:checked, .filter-cat:checked, .filter-strap:checked, .filter-movement:checked, .filter-gender:checked'
+    '.filter-brand:checked, .filter-cat:checked, .filter-niche:checked, .filter-strap:checked, .filter-movement:checked, .filter-gender:checked'
   ).length;
   const priceRadio = document.querySelector('.price-bracket-radio:checked');
   const discountRadio = document.querySelector('.filter-discount:checked');
@@ -455,7 +491,35 @@ function filterByCategory(cat, pillEl) {
   });
 
   activeFilters.categories = cat === 'all' ? [] : [cat.toLowerCase()];
+  if (cat.toLowerCase() !== 'clothing') {
+    activeFilters.niches = [];
+    document.querySelectorAll('.filter-niche').forEach(cb => { cb.checked = false; });
+  }
 
+  syncCategoryUI();
+  renderFilteredCatalog();
+  updateFilterChips();
+  updateMobileFilterBadge();
+}
+
+function filterByNiche(niche, pillEl) {
+  if (pillEl) {
+    document.querySelectorAll('#niche-pills-bar .brand-pill').forEach(p => p.classList.remove('active'));
+    pillEl.classList.add('active');
+  }
+  if (!niche || niche.toLowerCase() === 'all') {
+    activeFilters.niches = [];
+    document.querySelectorAll('.filter-niche').forEach(cb => { cb.checked = false; });
+  } else {
+    if (!activeFilters.categories.includes('clothing')) {
+      activeFilters.categories = ['clothing'];
+      document.querySelectorAll('.filter-cat[value="clothing"]').forEach(cb => { cb.checked = true; });
+    }
+    activeFilters.niches = [niche];
+    document.querySelectorAll('.filter-niche').forEach(cb => {
+      cb.checked = cb.value.toLowerCase() === niche.toLowerCase();
+    });
+  }
   syncCategoryUI();
   renderFilteredCatalog();
   updateFilterChips();
@@ -500,9 +564,13 @@ function buildDynamicBrandFilter() {
 
 function updateCategoryCounts() {
   const catCounts = { watches: 0, bags: 0, sneakers: 0, clothing: 0, accessories: 0, perfumes: 0 };
+  const nicheCounts = {};
   allProducts.forEach(p => {
     const c = (p.category || '').toLowerCase();
     catCounts[c] = (catCounts[c] || 0) + 1;
+    if (c === 'clothing' && p.niche) {
+      nicheCounts[p.niche] = (nicheCounts[p.niche] || 0) + 1;
+    }
   });
 
   for (const cat in catCounts) {
@@ -513,11 +581,21 @@ function updateCategoryCounts() {
   }
   const allEl = document.getElementById('pill-count-all');
   if (allEl) allEl.textContent = `(${allProducts.length})`;
+
+  const nicheAllEl = document.getElementById('pill-niche-all');
+  if (nicheAllEl) nicheAllEl.textContent = `(${catCounts.clothing})`;
+  document.querySelectorAll('[data-niche-count]').forEach(el => {
+    const k = el.dataset.nicheCount;
+    el.textContent = el.classList.contains('filter-check-count')
+      ? (nicheCounts[k] || 0)
+      : `(${nicheCounts[k] || 0})`;
+  });
 }
 
 function handleURLParameters() {
   const params = new URLSearchParams(window.location.search);
   const cat = params.get('cat');
+  const niche = params.get('niche');
   const brand = params.get('brand');
   const movement = params.get('movement');
   const sale = params.get('sale');
@@ -525,6 +603,16 @@ function handleURLParameters() {
   if (cat && cat.toLowerCase() !== 'all') {
     activeFilters.categories = [cat.toLowerCase()];
     document.querySelectorAll(`.filter-cat[value="${cat.toLowerCase()}"]`).forEach(cb => { cb.checked = true; });
+  }
+  if (niche) {
+    activeFilters.niches = [niche];
+    if (!activeFilters.categories.includes('clothing')) {
+      activeFilters.categories = ['clothing'];
+      document.querySelectorAll('.filter-cat[value="clothing"]').forEach(cb => { cb.checked = true; });
+    }
+    document.querySelectorAll('.filter-niche').forEach(cb => {
+      if (cb.value.toLowerCase() === niche.toLowerCase()) cb.checked = true;
+    });
   }
   if (brand) {
     activeFilters.brands = [brand];
@@ -615,6 +703,27 @@ function initFilterListeners() {
         if (!activeFilters.categories.includes(catVal)) activeFilters.categories.push(catVal);
       } else {
         activeFilters.categories = activeFilters.categories.filter(c => c !== catVal);
+      }
+      syncCategoryUI();
+      renderFilteredCatalog();
+      updateFilterChips();
+      updateMobileFilterBadge();
+    });
+  });
+
+  document.querySelectorAll('.filter-niche').forEach(cb => {
+    cb.addEventListener('change', function() {
+      const nVal = this.value;
+      if (this.checked) {
+        if (!activeFilters.niches.some(n => n.toLowerCase() === nVal.toLowerCase())) {
+          activeFilters.niches.push(nVal);
+        }
+        if (!activeFilters.categories.includes('clothing')) {
+          activeFilters.categories = ['clothing'];
+          document.querySelectorAll('.filter-cat[value="clothing"]').forEach(c => { c.checked = true; });
+        }
+      } else {
+        activeFilters.niches = activeFilters.niches.filter(n => n.toLowerCase() !== nVal.toLowerCase());
       }
       syncCategoryUI();
       renderFilteredCatalog();
@@ -719,6 +828,7 @@ function clearFilters() {
   activeFilters = {
     brands: [],
     categories: [],
+    niches: [],
     strapMaterials: [],
     movements: [],
     genders: [],
@@ -727,7 +837,7 @@ function clearFilters() {
     minDiscount: 0,
     searchQuery: ''
   };
-  document.querySelectorAll('.filter-brand, .filter-cat, .filter-strap, .filter-movement, .filter-gender').forEach(cb => { cb.checked = false; });
+  document.querySelectorAll('.filter-brand, .filter-cat, .filter-niche, .filter-strap, .filter-movement, .filter-gender').forEach(cb => { cb.checked = false; });
   const priceSlider = document.getElementById('price-range');
   if (priceSlider) priceSlider.value = 1500000;
   const priceLabel = document.getElementById('price-max-label');
@@ -759,6 +869,10 @@ function renderFilteredCatalog() {
 
   if (activeFilters.categories.length > 0) {
     list = list.filter(p => activeFilters.categories.some(c => c.toLowerCase() === (p.category || '').toLowerCase()));
+  }
+
+  if (activeFilters.niches.length > 0) {
+    list = list.filter(p => activeFilters.niches.some(n => n.toLowerCase() === (p.niche || '').toLowerCase()));
   }
 
   if (activeFilters.strapMaterials.length > 0) {
@@ -815,16 +929,14 @@ function renderFilteredCatalog() {
   if (!list.length) {
     grid.innerHTML = `
       <div style="grid-column:1/-1;text-align:center;padding:5rem 2rem;color:var(--text-muted)">
-        <div style="font-size:3rem;margin-bottom:1rem">🔍</div>
-        <h3 style="font-size:1.35rem;font-weight:700;margin-bottom:0.5rem;color:var(--text)">No Matching Luxury Items Found</h3>
-        <p style="font-size:0.92rem;margin-bottom:1.5rem">Try adjusting or clearing your filters to explore our full Fashion, Watches & Accessories edit.</p>
+        <h3 style="font-family:var(--font-display);font-size:1.65rem;font-weight:400;margin-bottom:0.5rem;color:var(--text)">No Matching Luxury Items Found</h3>
+        <p style="font-size:0.92rem;margin-bottom:1.5rem">Try adjusting or clearing your filters to explore our full Fashion, Watches &amp; Accessories edit.</p>
         <button onclick="clearFilters()" class="btn btn-primary" style="margin-inline:auto">Reset All Filters</button>
       </div>`;
   } else {
     grid.innerHTML = list.map(renderProductCard).join('');
     if (window.TaeAnim) {
       window.TaeAnim.initStaggerGrids();
-      window.TaeAnim.initCardTilt();
       window.TaeAnim.initWishlistButtons();
       window.TaeAnim.initRipple();
     }
@@ -838,6 +950,7 @@ function updateFilterChips() {
   const chips = [];
   activeFilters.brands.forEach(b => chips.push({ label: b, type: 'brand', val: b }));
   activeFilters.categories.forEach(c => chips.push({ label: c.toUpperCase(), type: 'cat', val: c }));
+  activeFilters.niches.forEach(n => chips.push({ label: n, type: 'niche', val: n }));
   activeFilters.strapMaterials.forEach(s => chips.push({ label: 'Material: ' + s, type: 'strap', val: s }));
   activeFilters.movements.forEach(m => chips.push({ label: 'Movement: ' + m, type: 'movement', val: m }));
   activeFilters.genders.forEach(g => chips.push({ label: 'Gender: ' + g, type: 'gender', val: g }));
@@ -871,6 +984,12 @@ function removeFilterChip(type, val) {
   } else if (type === 'cat') {
     activeFilters.categories = activeFilters.categories.filter(c => c.toLowerCase() !== val.toLowerCase());
     document.querySelectorAll(`.filter-cat[value="${val}"]`).forEach(cb => { cb.checked = false; });
+    syncCategoryUI();
+  } else if (type === 'niche') {
+    activeFilters.niches = activeFilters.niches.filter(n => n.toLowerCase() !== val.toLowerCase());
+    document.querySelectorAll('.filter-niche').forEach(cb => {
+      if (cb.value.toLowerCase() === val.toLowerCase()) cb.checked = false;
+    });
     syncCategoryUI();
   } else if (type === 'strap') {
     activeFilters.strapMaterials = activeFilters.strapMaterials.filter(s => s !== val);
@@ -1004,10 +1123,10 @@ function initProductDetailPage() {
     } else if (cat === 'clothing') {
       specs = [
         { label: 'Brand House', val: product.brand },
-        { label: 'Garment Category', val: product.subcategory || 'Luxury Menswear / Womenswear' },
+        { label: 'Collection Niche', val: product.niche || product.subcategory || 'Designer Apparel' },
         { label: 'Reference / SKU', val: product.sku || 'New Season' },
         { label: 'Fabric Composition', val: product.material || '100% Premium Cotton' },
-        { label: 'Colorway', val: product.color || 'Signature Shade' },
+        { label: 'Fit Profile', val: product.fit || 'Tailored Modern Fit' },
         { label: 'Care Instructions', val: 'Dry Clean or Gentle Cold Wash' },
         { label: 'Packaging', val: 'Original Brand Swing Tags & Garment Bag' }
       ];
@@ -1042,8 +1161,22 @@ function initProductDetailPage() {
   const deliveryDaysEl = document.getElementById('detail-delivery-days');
   if (deliveryDaysEl) deliveryDaysEl.textContent = `≤ ${product.deliveryDays || 18} days`;
 
+  const outOfStock = isOutOfStock(product);
+  const stockEl = document.getElementById('detail-stock-status');
+  if (stockEl) {
+    if (outOfStock) {
+      stockEl.innerHTML = '<span class="badge-outstock">Out of Stock — Check back on next restock</span>';
+    } else if (typeof product.stock === 'number' && product.stock <= 3) {
+      stockEl.innerHTML = `<span class="badge-lowstock">Low Stock — Only ${product.stock} unit(s) left in Batch 7</span>`;
+    } else {
+      stockEl.innerHTML = `<span style="font-size:0.78rem;font-weight:600;color:var(--green-dark)">In Stock (${product.stock || 12} available in current sourcing batch)</span>`;
+    }
+  }
+
   const addBtn = document.getElementById('detail-add-cart');
   if (addBtn) {
+    addBtn.disabled = outOfStock;
+    addBtn.innerHTML = outOfStock ? 'Currently Out of Stock' : 'Add to Bag &amp; Pre-Order';
     addBtn.onclick = () => {
       const qtyInput = document.getElementById('detail-qty');
       const qty = qtyInput ? (parseInt(qtyInput.value, 10) || 1) : 1;
@@ -1071,7 +1204,7 @@ function initProductDetailPage() {
     const wl = (window.TaeAnim ? window.TaeAnim.getWishlist() : []);
     const isSaved = wl.includes(product.id);
     wishBtn.classList.toggle('active', isSaved);
-    wishBtn.textContent = isSaved ? '♥ Saved to Wishlist' : '♡ Wishlist';
+    wishBtn.textContent = isSaved ? 'Saved in Wishlist' : 'Save to Wishlist';
     wishBtn.onclick = () => {
       if (window.TaeAnim) window.TaeAnim.toggleWishlist(product.id);
     };
@@ -1118,8 +1251,8 @@ function setDetailThumb(el) {
   if (img && main) main.src = img.src;
 }
 
-// ── Cart & Checkout Page ──
-let selectedPaymentMethod = 'Paystack';
+// ── Cart & Yusuf WhatsApp Checkout Page ──
+let selectedPaymentMethod = 'WhatsApp Concierge & Bank Transfer';
 
 function initCartPage() {
   const cartList = document.getElementById('cart-items') || document.getElementById('cart-items-list');
@@ -1136,15 +1269,16 @@ function bindPaymentMethods() {
   if (!methods.length) return;
 
   const noteMap = {
-    'pay-paystack': { label: 'Paystack', msg: 'All card & bank payments are encrypted and secured by Paystack.' },
+    'pay-whatsapp': { label: 'WhatsApp Concierge & Bank Transfer', msg: `Confirm your order directly with Yusuf on WhatsApp (${TAE_WHATSAPP_DISPLAY}) with instant account details.` },
+    'pay-paystack': { label: 'Paystack', msg: 'Encrypted Card, USSD & Bank checkout verified alongside your WhatsApp dispatch ticket.' },
     'pay-flutterwave': { label: 'Flutterwave', msg: 'Protected by Flutterwave 256-bit SSL escrow until delivery.' },
-    'pay-transfer': { label: 'Bank Transfer', msg: 'Instant Naira bank transfer confirmation via official TAE account.' }
+    'pay-transfer': { label: 'Bank Transfer', msg: 'Instant Naira bank transfer confirmation via Yusuf on WhatsApp.' }
   };
 
   function selectPay(el) {
     methods.forEach(m => m.classList.remove('active'));
     el.classList.add('active');
-    const info = noteMap[el.id] || { label: el.textContent.trim(), msg: 'Secured pre-order checkout.' };
+    const info = noteMap[el.id] || { label: el.textContent.trim(), msg: 'Secured order checkout via Yusuf on WhatsApp.' };
     selectedPaymentMethod = info.label;
     if (secNote) secNote.textContent = info.msg;
   }
@@ -1222,6 +1356,35 @@ function renderCartPage() {
   if (savingsEl) savingsEl.textContent = formatPrice(totalSavings);
 }
 
+function buildWhatsAppOrderUrl(order) {
+  const lines = [
+    'Hello Yusuf (The Authentic Edit), I would like to confirm my order:',
+    '',
+    `Order Ref: ${order.id}`,
+    `Customer: ${order.customer.name}`,
+    `Phone: ${order.customer.phone}`,
+    `Email: ${order.customer.email}`,
+    `Delivery Address: ${order.customer.address}, ${order.customer.city}, ${order.customer.state}`,
+    `Preferred Payment: ${order.paymentMethod}`,
+    '',
+    'Order Items:'
+  ];
+
+  (order.items || []).forEach((it, idx) => {
+    const skuText = it.sku ? ` | SKU: ${it.sku}` : '';
+    lines.push(`${idx + 1}. ${it.name} | Option: ${it.size || 'Standard'}${skuText} | Qty: ${it.qty} | NGN ${Number(it.price * it.qty).toLocaleString('en-NG')}`);
+  });
+
+  lines.push('');
+  lines.push(`Subtotal: NGN ${Number(order.subtotal).toLocaleString('en-NG')}`);
+  lines.push(`Delivery: ${order.shipping === 0 ? 'FREE' : 'NGN ' + Number(order.shipping).toLocaleString('en-NG')}`);
+  lines.push(`Total Payable: NGN ${Number(order.total).toLocaleString('en-NG')}`);
+  if (order.savings > 0) {
+    lines.push(`Total Savings: NGN ${Number(order.savings).toLocaleString('en-NG')}`);
+  }
+  return `https://wa.me/${TAE_WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 function bindCheckoutHandlers() {
   const checkoutForm = document.getElementById('checkout-form');
   if (!checkoutForm) return;
@@ -1229,7 +1392,17 @@ function bindCheckoutHandlers() {
   checkoutForm.addEventListener('submit', function(e) {
     e.preventDefault();
     if (!cart.length) {
-      showToast('Your pre-order bag is empty!', 'error');
+      showToast('Your shopping bag is empty', 'error');
+      return;
+    }
+
+    const liveCatalog = window.PRODUCTS || [];
+    const unavailable = cart.find(item => {
+      const prod = liveCatalog.find(p => p.id === item.id);
+      return prod && isOutOfStock(prod);
+    });
+    if (unavailable) {
+      showToast(`"${unavailable.name}" is out of stock. Please remove it from your bag.`, 'error');
       return;
     }
 
@@ -1249,22 +1422,32 @@ function bindCheckoutHandlers() {
 
     const subtotal = getCartTotal();
     const shipping = subtotal >= 150000 ? 0 : 3500;
+    const savings = getCartSavings();
     const orderId = 'TAE-' + Math.floor(100000 + Math.random() * 900000);
     const nowIso = new Date().toISOString();
+
+    const orderItems = cart.map(c => {
+      const match = liveCatalog.find(p => p.id === c.id);
+      return { ...c, sku: (match && match.sku) || '' };
+    });
 
     const orderData = {
       id: orderId,
       createdAt: nowIso,
       date: nowIso,
       customer: { firstName, lastName, name: fullName, email, phone, address, city, state },
-      items: [...cart],
+      items: orderItems,
       subtotal,
       shipping,
       total: subtotal + shipping,
+      savings,
       paymentMethod: selectedPaymentMethod,
       batch: 'Batch 7',
       status: 'Payment Confirmed'
     };
+
+    const waUrl = buildWhatsAppOrderUrl(orderData);
+    orderData.whatsappUrl = waUrl;
 
     const orders = JSON.parse(localStorage.getItem('tae_orders') || '[]');
     orders.unshift(orderData);
@@ -1274,27 +1457,33 @@ function bindCheckoutHandlers() {
     saveCart();
     renderCartPage();
 
-    showOrderSuccessModal(orderData);
+    try { window.open(waUrl, '_blank', 'noopener'); } catch (_) {}
+    showOrderSuccessModal(orderData, waUrl);
   });
 }
 
-function showOrderSuccessModal(order) {
+function showOrderSuccessModal(order, waUrl) {
+  const targetWaUrl = waUrl || buildWhatsAppOrderUrl(order);
   const modal = document.createElement('div');
   modal.className = 'modal-overlay open';
-  modal.style.cssText = 'position:fixed;inset:0;background:rgba(12,81,63,0.65);backdrop-filter:blur(8px);z-index:99999;display:flex;align-items:center;justify-content:center;padding:1.5rem';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(12,81,63,0.68);backdrop-filter:blur(8px);z-index:99999;display:flex;align-items:center;justify-content:center;padding:1.25rem';
   modal.innerHTML = `
-    <div style="background:#fff;border-radius:24px;max-width:480px;width:100%;padding:2.5rem;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.2)">
-      <div style="width:68px;height:68px;background:var(--green-xlight);border:2px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2rem;color:var(--green)">✓</div>
-      <h3 style="font-family:var(--font-display);font-size:1.85rem;font-weight:700;color:var(--text);margin-bottom:0.5rem">Pre-Order Confirmed!</h3>
-      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1.5rem">Thank you, <strong>${order.customer.name}</strong>! Your TAE Batch 7 order is now locked in.</p>
-      <div style="background:var(--off-white);padding:1rem;border-radius:12px;margin-bottom:1.5rem;font-size:0.85rem;text-align:left">
-        <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem"><span>Order ID:</span><strong style="color:var(--green-dark)">${order.id}</strong></div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem"><span>Payment:</span><span>${order.paymentMethod}</span></div>
-        <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem"><span>Total:</span><strong>${formatPrice(order.total)}</strong></div>
-        <div style="display:flex;justify-content:space-between"><span>Delivery:</span><span>≤18 Days (${order.customer.city}, ${order.customer.state})</span></div>
+    <div style="background:#fff;border-radius:20px;max-width:480px;width:100%;padding:2.25rem;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.2)">
+      <div style="width:62px;height:62px;background:var(--green-xlight);border:2px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;color:var(--green-dark)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.5rem">Confirmation sent to <strong>${order.customer.email}</strong>. You will also receive WhatsApp batch tracking updates.</p>
-      <button class="btn btn-primary btn-full" onclick="this.closest('.modal-overlay').remove(); window.location.href='index.html'" style="justify-content:center">Continue to TAE Home →</button>
+      <h3 style="font-family:var(--font-display);font-size:2rem;font-weight:400;color:var(--text);margin-bottom:0.4rem">Order Ready for Yusuf</h3>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1.25rem">Thank you, <strong>${order.customer.name}</strong>. Your order summary is ready to send directly to Yusuf on WhatsApp.</p>
+      <div style="background:var(--off-white);padding:1rem;border-radius:12px;margin-bottom:1.25rem;font-size:0.85rem;text-align:left">
+        <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem"><span>Order ID</span><strong style="color:var(--green-dark)">${order.id}</strong></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem"><span>Total Payable</span><strong>${formatPrice(order.total)}</strong></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem"><span>WhatsApp Desk</span><strong>Yusuf (${TAE_WHATSAPP_DISPLAY})</strong></div>
+        <div style="display:flex;justify-content:space-between"><span>Delivery</span><span>${order.customer.city}, ${order.customer.state}</span></div>
+      </div>
+      <a href="${targetWaUrl}" target="_blank" rel="noopener" id="whatsapp-order-cta" class="btn btn-primary btn-full" style="justify-content:center;margin-bottom:0.75rem">
+        Send Order to Yusuf on WhatsApp (${TAE_WHATSAPP_DISPLAY})
+      </a>
+      <button type="button" class="btn btn-outline btn-full" onclick="this.closest('.modal-overlay').remove(); window.location.href='index.html'" style="justify-content:center">Return to Storefront</button>
     </div>
   `;
   document.body.appendChild(modal);
@@ -1469,6 +1658,21 @@ function initHamburger() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu(); });
 }
 
+// ── Live Cloud Sync Refresh Listener ──
+window.addEventListener('tae:catalog-ready', function () {
+  if (document.getElementById('featured-grid')) initFeaturedGrid();
+  if (document.getElementById('home-watches-grid')) initHomeWatchShowcase();
+  if (document.getElementById('products-grid')) {
+    allProducts = window.PRODUCTS || [];
+    buildDynamicBrandFilter();
+    updateCategoryCounts();
+    renderFilteredCatalog();
+  }
+  if (document.getElementById('detail-name')) {
+    initProductDetailPage();
+  }
+});
+
 // ── Bootstrapper ──
 document.addEventListener('DOMContentLoaded', function() {
   updateCartCount();
@@ -1494,5 +1698,7 @@ window.showToast = showToast;
 window.formatPrice = formatPrice;
 window.filterHomeWatches = filterHomeWatches;
 window.filterByCategory = filterByCategory;
+window.filterByNiche = filterByNiche;
+window.buildWhatsAppOrderUrl = buildWhatsAppOrderUrl;
 window.selectDetailSize = selectDetailSize;
 window.setDetailThumb = setDetailThumb;

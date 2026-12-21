@@ -1,65 +1,50 @@
 // ============================================================
-//  The Authentic Edit (TAE) — Animation Engine (animations.js)
-//  TAE Sleek Loader, Scroll Reveals, Counters, FAQ, Wishlist
+//  The Authentic Edit (TAE) — Editorial Motion Engine
+//  Native Scroll-Timeline / View-Timeline + Progressive Fallbacks
 // ============================================================
 
-// ── THE AUTHENTIC EDIT (TAE) Sleek Page Loader ──
-(function() {
+// ── Brief First-Visit Curtain (Skipped on in-session navigation for speed) ──
+(function () {
+  function dismissLoader(loader) {
+    if (!loader) return;
+    loader.classList.add('done');
+    setTimeout(() => {
+      if (loader.parentNode) loader.parentNode.removeChild(loader);
+    }, 380);
+  }
+
   function startLoader() {
-    let loader = document.getElementById('page-loader');
-    if (!loader) {
-      loader = document.createElement('div');
-      loader.id = 'page-loader';
-      loader.className = 'page-loader';
-      document.body.prepend(loader);
+    const loader = document.getElementById('page-loader');
+    const seen = sessionStorage.getItem('tae_intro_seen');
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (seen || reduced) {
+      if (loader) dismissLoader(loader);
+      return;
     }
 
-    const brandText = 'THE AUTHENTIC EDIT';
-    const charHTML = Array.from(brandText).map((ch, idx) => {
-      if (ch === ' ') return '<span class="space" aria-hidden="true"></span>';
-      const isEdit = idx >= 14 ? ' data-accent="1"' : '';
-      return `<span class="char"${isEdit}>${ch}</span>`;
-    }).join('');
+    let el = loader;
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'page-loader';
+      el.className = 'page-loader';
+      document.body.prepend(el);
+    }
 
-    loader.innerHTML = `
+    el.innerHTML = `
       <div class="loader-monogram-pill">
         <img src="images/tae-mark.png" alt="TAE Monogram">
       </div>
-      <div class="loader-brand" id="loader-brand" aria-label="THE AUTHENTIC EDIT">
-        ${charHTML}
-      </div>
-      <div class="loader-progress-line">
-        <div class="loader-progress-fill" id="loader-fill"></div>
-      </div>
-      <div class="loader-sub" id="loader-sub">100% Original · Timeless Style · Authentic Luxury</div>
+      <div class="loader-brand" aria-label="THE AUTHENTIC EDIT">THE AUTHENTIC EDIT</div>
+      <div class="loader-progress-line"><div class="loader-progress-fill" id="loader-fill"></div></div>
+      <div class="loader-sub">100% Original · Timeless Style · Authentic Luxury</div>
     `;
 
-    const chars = loader.querySelectorAll('.loader-brand .char');
+    sessionStorage.setItem('tae_intro_seen', '1');
     const fill = document.getElementById('loader-fill');
-    const sub = document.getElementById('loader-sub');
-    const total = chars.length;
-    let index = 0;
-
-    const interval = setInterval(() => {
-      if (index < total) {
-        const el = chars[index];
-        el.classList.add('active');
-        if (el.hasAttribute('data-accent')) {
-          el.classList.add('highlight');
-        }
-        if (fill) fill.style.width = ((index + 1) / total * 100) + '%';
-        index++;
-      } else {
-        clearInterval(interval);
-        if (sub) sub.classList.add('active');
-        setTimeout(() => {
-          loader.classList.add('done');
-          setTimeout(() => {
-            if (loader.parentNode) loader.parentNode.removeChild(loader);
-          }, 420);
-        }, 160);
-      }
-    }, 36);
+    requestAnimationFrame(() => {
+      if (fill) fill.style.width = '100%';
+    });
+    setTimeout(() => dismissLoader(el), 380);
   }
 
   if (document.readyState === 'loading') {
@@ -69,38 +54,88 @@
   }
 })();
 
-// ── Scroll Progress Bar ──
-(function() {
+// ── Scroll Progress Bar Fallback (Only if CSS scroll() timeline is unsupported) ──
+(function () {
   const bar = document.getElementById('scroll-progress');
   if (!bar) return;
-  window.addEventListener('scroll', () => {
-    const doc = document.documentElement;
-    const denom = Math.max(1, doc.scrollHeight - doc.clientHeight);
-    const pct = (doc.scrollTop / denom) * 100;
-    bar.style.width = Math.min(pct, 100) + '%';
-  }, { passive: true });
+  const nativeScrollSupported = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('animation-timeline', 'scroll()');
+  const allowMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  if (!nativeScrollSupported && allowMotion) {
+    const updateProgress = () => {
+      const doc = document.documentElement;
+      const scrollable = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / scrollable));
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+  }
 })();
 
-// ── Scroll Reveal (IntersectionObserver) ──
+// ── Scroll Entry Reveals Fallback (Only when animation-timeline: view() unsupported) ──
 function initScrollReveal() {
-  const els = document.querySelectorAll('.reveal, .fade-up');
+  const nativeViewSupported = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+  const allowMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  if (nativeViewSupported || !allowMotion) return;
+
+  const els = document.querySelectorAll('.reveal, .fade-up, .editorial-reveal');
   if (!els.length) return;
+  document.documentElement.classList.add('anim-ready');
+
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
-  els.forEach(el => observer.observe(el));
+  }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+  els.forEach((el) => observer.observe(el));
+}
+
+// ── Stagger Product Cards Fallback ──
+function initStaggerGrids() {
+  const allowMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  if (!allowMotion) return;
+  const grids = document.querySelectorAll('.products-grid, .steps-grid, [data-stagger-grid]');
+  if (!grids.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const items = entry.target.querySelectorAll('.product-card, .step-card, [data-stagger-item]');
+        items.forEach((item, i) => {
+          setTimeout(() => {
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+          }, Math.min(i, 12) * 40);
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.03 });
+
+  grids.forEach((grid) => {
+    const items = grid.querySelectorAll('.product-card, .step-card, [data-stagger-item]');
+    items.forEach((item) => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateY(14px)';
+      item.style.transition = 'opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+    });
+    observer.observe(grid);
+  });
 }
 
 // ── Animated Counters ──
 function animateCounter(el, target, duration) {
-  duration = duration || 1500;
+  duration = duration || 1300;
   const suffix = el.dataset.suffix || '';
   const prefix = el.dataset.prefix || '';
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = prefix + target.toLocaleString() + suffix;
+    return;
+  }
   let start = null;
   const step = (ts) => {
     if (!start) start = ts;
@@ -117,19 +152,33 @@ function initCounters() {
   const counters = document.querySelectorAll('[data-count]');
   if (!counters.length) return;
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const target = parseInt(entry.target.dataset.count, 10);
         animateCounter(entry.target, target);
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.3 });
-  counters.forEach(el => observer.observe(el));
+  }, { threshold: 0.25 });
+  counters.forEach((el) => observer.observe(el));
 }
 
-// ── Ripple Effect on Buttons ──
+// ── Marquee Pause/Play Accessibility Control (WCAG 2.2.2) ──
+function initMarqueeControl() {
+  const btn = document.getElementById('marquee-toggle');
+  const track = document.getElementById('marquee-track');
+  if (!btn || !track || btn.dataset.bound) return;
+  btn.dataset.bound = '1';
+  btn.addEventListener('click', () => {
+    const paused = track.classList.toggle('marquee-paused');
+    btn.textContent = paused ? 'Play Houses' : 'Pause';
+    btn.setAttribute('aria-label', paused ? 'Resume scrolling houses marquee' : 'Pause scrolling houses marquee');
+  });
+}
+
+// ── Ripple Effect ──
 function addRipple(e) {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const btn = e.currentTarget;
   const ripple = document.createElement('span');
   ripple.className = 'ripple-effect';
@@ -143,14 +192,14 @@ function addRipple(e) {
 }
 
 function initRipple() {
-  document.querySelectorAll('.ripple-container, .btn-primary, .btn-outline').forEach(btn => {
+  document.querySelectorAll('.ripple-container, .btn-primary, .btn-outline').forEach((btn) => {
     if (btn.dataset.rippleBound) return;
     btn.dataset.rippleBound = '1';
     btn.addEventListener('click', addRipple);
   });
 }
 
-// ── Testimonial Carousel (only slides when track uses carousel track wrapper, never grid) ──
+// ── Testimonial Carousel ──
 function initTestimonialCarousel() {
   const carousel = document.getElementById('testimonial-carousel');
   const track = document.getElementById('testimonial-track');
@@ -170,10 +219,7 @@ function initTestimonialCarousel() {
     if (window.innerWidth >= 768) return 2;
     return 1;
   }
-
-  function maxIndex() {
-    return Math.max(0, slides.length - getVisible());
-  }
+  function maxIndex() { return Math.max(0, slides.length - getVisible()); }
 
   function createDots() {
     if (!dotsContainer) return;
@@ -198,8 +244,7 @@ function initTestimonialCarousel() {
   }
 
   function goTo(index) {
-    const max = maxIndex();
-    currentIndex = Math.max(0, Math.min(index, max));
+    currentIndex = Math.max(0, Math.min(index, maxIndex()));
     const pct = (100 / getVisible()) * currentIndex;
     track.style.transform = 'translateX(-' + pct + '%)';
     updateDots();
@@ -209,9 +254,10 @@ function initTestimonialCarousel() {
   function prev() { goTo(currentIndex - 1); }
 
   function startAuto() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     autoTimer = setInterval(() => {
       if (currentIndex >= maxIndex()) goTo(0); else next();
-    }, 4500);
+    }, 5000);
   }
   function stopAuto() { clearInterval(autoTimer); }
 
@@ -219,8 +265,8 @@ function initTestimonialCarousel() {
   if (nextBtn) nextBtn.addEventListener('click', () => { stopAuto(); next(); startAuto(); });
 
   let touchStartX = 0;
-  carousel.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-  carousel.addEventListener('touchend', e => {
+  carousel.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  carousel.addEventListener('touchend', (e) => {
     const diff = touchStartX - e.changedTouches[0].clientX;
     if (Math.abs(diff) > 40) { stopAuto(); (diff > 0 ? next : prev)(); startAuto(); }
   }, { passive: true });
@@ -240,7 +286,7 @@ function initTestimonialCarousel() {
   startAuto();
 }
 
-// ── Countdown Timer (Rolling Batch 7 Close Window) ──
+// ── Countdown Timer ──
 function initCountdown() {
   const daysEl = document.getElementById('cd-days');
   const hoursEl = document.getElementById('cd-hours');
@@ -253,18 +299,12 @@ function initCountdown() {
   function pad(n) { return String(n).padStart(2, '0'); }
 
   function tick() {
-    const now = Date.now();
-    const diff = Math.max(0, target - now);
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    daysEl.textContent = pad(d);
-    hoursEl.textContent = pad(h);
-    minsEl.textContent = pad(m);
-    secsEl.textContent = pad(s);
+    const diff = Math.max(0, target - Date.now());
+    daysEl.textContent = pad(Math.floor(diff / 86400000));
+    hoursEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+    minsEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+    secsEl.textContent = pad(Math.floor((diff % 60000) / 1000));
   }
-
   tick();
   setInterval(tick, 1000);
 }
@@ -278,16 +318,16 @@ function initNavbar() {
   window.addEventListener('scroll', sync, { passive: true });
 }
 
-// ── FAQ Accordion (supports .faq-q and .faq-question) ──
+// ── FAQ Accordion ──
 function initFAQ() {
-  document.querySelectorAll('.faq-item').forEach(item => {
+  document.querySelectorAll('.faq-item').forEach((item) => {
     const question = item.querySelector('.faq-q, .faq-question');
     if (!question || question.dataset.faqBound) return;
     question.dataset.faqBound = '1';
 
     const toggle = () => {
       const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(i => {
+      document.querySelectorAll('.faq-item.open').forEach((i) => {
         i.classList.remove('open');
         const qEl = i.querySelector('.faq-q, .faq-question');
         if (qEl) qEl.setAttribute('aria-expanded', 'false');
@@ -299,7 +339,7 @@ function initFAQ() {
     };
 
     question.addEventListener('click', toggle);
-    question.addEventListener('keydown', e => {
+    question.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         toggle();
@@ -308,67 +348,15 @@ function initFAQ() {
   });
 }
 
-// ── Stagger Grid Items ──
-function initStaggerGrids() {
-  const grids = document.querySelectorAll('.products-grid, .steps-grid, [data-stagger-grid]');
-  if (!grids.length) return;
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const items = entry.target.querySelectorAll('.product-card, .step-card, [data-stagger-item]');
-        items.forEach((item, i) => {
-          setTimeout(() => {
-            item.style.opacity = '1';
-            item.style.transform = 'translateY(0)';
-          }, Math.min(i, 12) * 50);
-        });
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.04 });
-
-  grids.forEach(grid => {
-    const items = grid.querySelectorAll('.product-card, .step-card, [data-stagger-item]');
-    items.forEach(item => {
-      item.style.opacity = '0';
-      item.style.transform = 'translateY(18px)';
-      item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-    });
-    observer.observe(grid);
-  });
-}
-
-// ── Card Hover Tilt (Desktop mouse only) ──
-function initCardTilt() {
-  if (window.matchMedia('(pointer: coarse)').matches) return;
-  document.querySelectorAll('.product-card').forEach(card => {
-    if (card.dataset.tiltBound) return;
-    card.dataset.tiltBound = '1';
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 5;
-      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -5;
-      card.style.transform = `translateY(-4px) rotateX(${y}deg) rotateY(${x}deg)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-}
-
-// ── Wishlist (localStorage with legacy migration) ──
+// ── Wishlist (Clean text + SVG icon, zero emojis) ──
 const WISHLIST_KEY = 'tae_wishlist';
 
 function getWishlist() {
   let list = JSON.parse(localStorage.getItem(WISHLIST_KEY) || 'null');
   if (list === null) {
     const legacy = localStorage.getItem('luxenaija_wishlist');
-    if (legacy) {
-      list = JSON.parse(legacy || '[]');
-      localStorage.setItem(WISHLIST_KEY, JSON.stringify(list));
-    } else {
-      list = [];
-    }
+    list = legacy ? JSON.parse(legacy || '[]') : [];
+    localStorage.setItem(WISHLIST_KEY, JSON.stringify(list));
   }
   return list;
 }
@@ -379,46 +367,46 @@ function toggleWishlist(productId) {
   const added = idx < 0;
   if (added) {
     list.push(productId);
-    if (window.showToast) showToast('Added to your TAE wishlist', 'success');
+    if (window.showToast) showToast('Saved to wishlist', 'success');
   } else {
     list.splice(idx, 1);
     if (window.showToast) showToast('Removed from wishlist', 'info');
   }
   localStorage.setItem(WISHLIST_KEY, JSON.stringify(list));
-  document.querySelectorAll('.wishlist-btn[data-pid="' + productId + '"]').forEach(btn => {
+  document.querySelectorAll('.wishlist-btn[data-pid="' + productId + '"]').forEach((btn) => {
     btn.classList.toggle('active', added);
-    btn.style.transform = 'scale(1.25)';
-    setTimeout(() => btn.style.transform = '', 200);
+    btn.style.transform = 'scale(1.18)';
+    setTimeout(() => { btn.style.transform = ''; }, 180);
   });
   const detailWish = document.getElementById('detail-wishlist');
   if (detailWish && parseInt(detailWish.dataset.pid, 10) === productId) {
     detailWish.classList.toggle('active', added);
-    detailWish.textContent = added ? '♥ Saved to Wishlist' : '♡ Wishlist';
+    detailWish.textContent = added ? 'Saved in Wishlist' : 'Save to Wishlist';
   }
 }
 
 function initWishlistButtons() {
   const list = getWishlist();
-  document.querySelectorAll('.wishlist-btn').forEach(btn => {
+  document.querySelectorAll('.wishlist-btn').forEach((btn) => {
     const pid = parseInt(btn.dataset.pid, 10);
     btn.classList.toggle('active', list.includes(pid));
   });
 }
 
 // ── Init on DOM Ready ──
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   initNavbar();
   initScrollReveal();
   initCounters();
   initRipple();
   initCountdown();
   initTestimonialCarousel();
+  initMarqueeControl();
   initFAQ();
   setTimeout(() => {
     initStaggerGrids();
-    initCardTilt();
     initWishlistButtons();
-  }, 80);
+  }, 50);
 });
 
 window.TaeAnim = {
@@ -426,9 +414,8 @@ window.TaeAnim = {
   toggleWishlist,
   getWishlist,
   initStaggerGrids,
-  initCardTilt,
+  initCardTilt: function () {},
   initWishlistButtons,
   initRipple
 };
-// Backward compatibility alias for inline callers if any remain
 window.LuxeAnim = window.TaeAnim;

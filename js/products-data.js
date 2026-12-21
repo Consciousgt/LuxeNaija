@@ -1,5 +1,5 @@
 /**
- * The Authentic Edit (TAE) — Curated Luxury Catalog Data (140 Authentic Products across Global Houses)
+ * The Authentic Edit (TAE) — Curated Luxury Catalog Data (270 Authentic Products across Global Houses)
  * Fashion, Watches & Accessories | 100% Original. Timeless Style. Authentic Luxury.
  */
 
@@ -30,7 +30,9 @@ window.PRODUCTS = [
       "Rugged"
     ],
     "isFeatured": true,
-    "badge": "bestseller"
+    "badge": "bestseller",
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 102,
@@ -57,7 +59,9 @@ window.PRODUCTS = [
       "Chronograph",
       "Popular"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 103,
@@ -84,7 +88,9 @@ window.PRODUCTS = [
       "Classic",
       "Dress Watch"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 104,
@@ -112,7 +118,9 @@ window.PRODUCTS = [
       "Bluetooth"
     ],
     "isFeatured": false,
-    "badge": "hot"
+    "badge": "hot",
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 105,
@@ -140,7 +148,9 @@ window.PRODUCTS = [
       "Ion-Plated"
     ],
     "isFeatured": true,
-    "badge": "bestseller"
+    "badge": "bestseller",
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 106,
@@ -167,7 +177,9 @@ window.PRODUCTS = [
       "Automatic",
       "Skeleton"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 107,
@@ -194,7 +206,9 @@ window.PRODUCTS = [
       "Top Rated",
       "Steel"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 108,
@@ -222,7 +236,9 @@ window.PRODUCTS = [
       "Anniversary"
     ],
     "isFeatured": false,
-    "badge": "trending"
+    "badge": "trending",
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 109,
@@ -249,7 +265,9 @@ window.PRODUCTS = [
       "Racing",
       "Chronograph"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 110,
@@ -276,7 +294,9 @@ window.PRODUCTS = [
       "Ultra-Slim",
       "Sapphire"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 111,
@@ -303,7 +323,9 @@ window.PRODUCTS = [
       "Couple Set",
       "Royal Blue"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 112,
@@ -330,7 +352,9 @@ window.PRODUCTS = [
       "Couple Set",
       "Two-Tone"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 113,
@@ -357,7 +381,9 @@ window.PRODUCTS = [
       "Couple Set",
       "Minimalist"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 114,
@@ -385,7 +411,9 @@ window.PRODUCTS = [
       "Italian Haute"
     ],
     "isFeatured": true,
-    "badge": "bestseller"
+    "badge": "bestseller",
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 115,
@@ -412,7 +440,9 @@ window.PRODUCTS = [
       "Luxury",
       "Sporty Chic"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 116,
@@ -439,7 +469,9 @@ window.PRODUCTS = [
       "Bold",
       "All Black"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 117,
@@ -466,7 +498,9 @@ window.PRODUCTS = [
       "Leather",
       "Classic AX"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 118,
@@ -494,7 +528,9 @@ window.PRODUCTS = [
       "With Bracelet"
     ],
     "isFeatured": false,
-    "badge": "new"
+    "badge": "new",
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 119,
@@ -521,7 +557,9 @@ window.PRODUCTS = [
       "Gift Set",
       "Two-Tone"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 120,
@@ -548,7 +586,9 @@ window.PRODUCTS = [
       "Luxury",
       "Chrono"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 121,
@@ -575,7 +615,9 @@ window.PRODUCTS = [
       "New Arrival",
       "Gunmetal"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 122,
@@ -603,7 +645,9 @@ window.PRODUCTS = [
       "Fluted Bezel"
     ],
     "isFeatured": false,
-    "badge": "hot"
+    "badge": "hot",
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 123,
@@ -631,7 +675,9 @@ window.PRODUCTS = [
       "Ultra Luxury"
     ],
     "isFeatured": true,
-    "badge": "trending"
+    "badge": "trending",
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 124,
@@ -658,7 +704,9 @@ window.PRODUCTS = [
       "Swiss Made",
       "Luxury"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 125,
@@ -685,7 +733,9 @@ window.PRODUCTS = [
       "Swiss Made",
       "Ferragamo"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 126,
@@ -712,7 +762,9 @@ window.PRODUCTS = [
       "Swiss Made",
       "Florentine"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 127,
@@ -739,7 +791,9 @@ window.PRODUCTS = [
       "Automatic",
       "Seiko Caliber"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 128,
@@ -767,7 +821,9 @@ window.PRODUCTS = [
       "Automatic"
     ],
     "isFeatured": false,
-    "badge": "hot"
+    "badge": "hot",
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 129,
@@ -794,7 +850,9 @@ window.PRODUCTS = [
       "Automatic",
       "Ocean Blue"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 130,
@@ -821,7 +879,9 @@ window.PRODUCTS = [
       "Minimalist",
       "Calvin Klein"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 131,
@@ -848,7 +908,9 @@ window.PRODUCTS = [
       "Textured",
       "Modern"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 132,
@@ -876,7 +938,9 @@ window.PRODUCTS = [
       "Leather"
     ],
     "isFeatured": false,
-    "badge": "new"
+    "badge": "new",
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 133,
@@ -903,7 +967,9 @@ window.PRODUCTS = [
       "Tonneau",
       "Avant-Garde"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 134,
@@ -930,7 +996,9 @@ window.PRODUCTS = [
       "Silver",
       "Monochrome"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 135,
@@ -957,7 +1025,9 @@ window.PRODUCTS = [
       "British Design",
       "Windsor"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 136,
@@ -984,7 +1054,9 @@ window.PRODUCTS = [
       "Gold-Toned",
       "Rover"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 137,
@@ -1011,7 +1083,9 @@ window.PRODUCTS = [
       "White Dial",
       "Classic"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 138,
@@ -1038,7 +1112,9 @@ window.PRODUCTS = [
       "Emerald Green",
       "Trending"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 139,
@@ -1065,7 +1141,9 @@ window.PRODUCTS = [
       "Skeleton",
       "Parker"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 140,
@@ -1092,7 +1170,9 @@ window.PRODUCTS = [
       "Blue Dial",
       "Open Work"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 141,
@@ -1119,7 +1199,9 @@ window.PRODUCTS = [
       "Classic Black",
       "Rover"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 142,
@@ -1146,7 +1228,9 @@ window.PRODUCTS = [
       "Sports",
       "100m Water Resistant"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 143,
@@ -1173,7 +1257,9 @@ window.PRODUCTS = [
       "3 Straps Set",
       "Interchangeable"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 144,
@@ -1200,7 +1286,9 @@ window.PRODUCTS = [
       "Outdoor",
       "Velcro Strap"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 145,
@@ -1227,7 +1315,9 @@ window.PRODUCTS = [
       "Ana-Digi",
       "Chronograph"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 146,
@@ -1254,7 +1344,9 @@ window.PRODUCTS = [
       "Clear Strap",
       "Y2K Aesthetic"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 147,
@@ -1281,7 +1373,9 @@ window.PRODUCTS = [
       "French Fashion",
       "Square Dial"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 148,
@@ -1308,7 +1402,9 @@ window.PRODUCTS = [
       "Parisian",
       "Leather"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 149,
@@ -1335,7 +1431,9 @@ window.PRODUCTS = [
       "Stainless Steel",
       "Dress Watch"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 150,
@@ -1362,7 +1460,9 @@ window.PRODUCTS = [
       "Multifunction",
       "Paris Bercy"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 151,
@@ -1389,7 +1489,9 @@ window.PRODUCTS = [
       "Affordable Luxury",
       "Leather"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 152,
@@ -1416,7 +1518,9 @@ window.PRODUCTS = [
       "Heritage",
       "Timex Steel"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 201,
@@ -1441,7 +1545,9 @@ window.PRODUCTS = [
       "Haute Luxury"
     ],
     "isFeatured": true,
-    "badge": "bestseller"
+    "badge": "bestseller",
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 202,
@@ -1466,7 +1572,9 @@ window.PRODUCTS = [
       "Dior Signature"
     ],
     "isFeatured": true,
-    "badge": "trending"
+    "badge": "trending",
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 203,
@@ -1490,7 +1598,9 @@ window.PRODUCTS = [
       "Marmont",
       "Gucci"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 204,
@@ -1515,7 +1625,9 @@ window.PRODUCTS = [
       "YSL",
       "Saint Laurent"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 205,
@@ -1539,7 +1651,9 @@ window.PRODUCTS = [
       "Louis Vuitton",
       "Wallet"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 301,
@@ -1570,7 +1684,9 @@ window.PRODUCTS = [
       "Jordan 1"
     ],
     "isFeatured": true,
-    "badge": "hot"
+    "badge": "hot",
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 302,
@@ -1601,7 +1717,9 @@ window.PRODUCTS = [
       "Triple S",
       "Chunky Sole"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 303,
@@ -1631,7 +1749,9 @@ window.PRODUCTS = [
       "Monolith",
       "Prada Lug Sole"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 304,
@@ -1661,7 +1781,9 @@ window.PRODUCTS = [
       "Ultraboost",
       "Performance"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 305,
@@ -1691,7 +1813,9 @@ window.PRODUCTS = [
       "Classic",
       "Streetwear"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 401,
@@ -1718,10 +1842,15 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Oversized",
-      "Balenciaga Hood"
+      "Balenciaga Hood",
+      "Hoodies & Knitwear"
     ],
     "isFeatured": true,
-    "badge": "trending"
+    "badge": "trending",
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 402,
@@ -1747,9 +1876,14 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Gucci Web",
-      "Track Jacket"
+      "Track Jacket",
+      "Outerwear & Jackets"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 403,
@@ -1775,9 +1909,14 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Tailored",
-      "Formal Wear"
+      "Formal Wear",
+      "Tailored Blazers & Suits"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Tailored Blazers & Suits",
+    "subcategory": "Tailored Blazers & Suits",
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 501,
@@ -1807,7 +1946,9 @@ window.PRODUCTS = [
       "Gucci Belt"
     ],
     "isFeatured": true,
-    "badge": "bestseller"
+    "badge": "bestseller",
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 502,
@@ -1835,7 +1976,9 @@ window.PRODUCTS = [
       "Hermes H",
       "Haute Luxury"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 503,
@@ -1860,7 +2003,9 @@ window.PRODUCTS = [
       "Biggie",
       "Medusa Gold"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 504,
@@ -1870,7 +2015,7 @@ window.PRODUCTS = [
     "price": 750000,
     "originalPrice": 1250000,
     "discount": 40,
-    "rating": 5.0,
+    "rating": 5,
     "ratingCount": 120,
     "image": "images/product_rolex_submariner.jpg",
     "movement": "Automatic",
@@ -1888,7 +2033,9 @@ window.PRODUCTS = [
       "Crown Jewel"
     ],
     "isFeatured": true,
-    "badge": "hot"
+    "badge": "hot",
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 601,
@@ -1898,7 +2045,7 @@ window.PRODUCTS = [
     "price": 185000,
     "originalPrice": 310000,
     "discount": 40,
-    "rating": 5.0,
+    "rating": 5,
     "ratingCount": 480,
     "image": "images/perfume_baccarat.jpg",
     "volume": "100 ml / 3.4 fl.oz",
@@ -1913,7 +2060,9 @@ window.PRODUCTS = [
       "Signature Scent"
     ],
     "isFeatured": true,
-    "badge": "bestseller"
+    "badge": "bestseller",
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 602,
@@ -1937,7 +2086,9 @@ window.PRODUCTS = [
       "Bleu de Chanel",
       "Mens Fragrance"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 603,
@@ -1961,7 +2112,9 @@ window.PRODUCTS = [
       "Private Blend",
       "Tom Ford"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 701,
@@ -1991,9 +2144,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "New Season",
-      "BOSS Menswear"
+      "BOSS Menswear",
+      "Polo Shirts"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "niche": "Polo Shirts",
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 702,
@@ -2023,9 +2180,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "New Season",
-      "Outerwear"
+      "Outerwear",
+      "Outerwear & Jackets"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "niche": "Outerwear & Jackets",
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 703,
@@ -2053,9 +2214,13 @@ window.PRODUCTS = [
     "description": "Essential American prep staple cut in breathable organic piqué knit with signature red-white-and-blue flag embroidery at the chest. Features pearlized two-button placket and side-vented tennis tail hem.",
     "tags": [
       "Batch 7",
-      "Everyday Luxury"
+      "Everyday Luxury",
+      "Polo Shirts"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Polo Shirts",
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 704,
@@ -2083,9 +2248,13 @@ window.PRODUCTS = [
     "description": "Clean tailored navy blue polo constructed from soft combed cotton with ribbed cuffs and contrast inner neck tape. Ideal for smart-casual layering beneath blazers or chinos.",
     "tags": [
       "Batch 7",
-      "Smart Casual"
+      "Smart Casual",
+      "Polo Shirts"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Polo Shirts",
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 705,
@@ -2115,9 +2284,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Menswear Icon",
-      "Oxford"
+      "Oxford",
+      "Polo Shirts"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "niche": "Polo Shirts",
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 706,
@@ -2145,9 +2318,13 @@ window.PRODUCTS = [
     "description": "Cut in a modern custom slim fit from finely knit cotton jersey for all-day drape and breathability. Detailed with precision Pony embroidery at the left chest.",
     "tags": [
       "Batch 7",
-      "Luxury Essential"
+      "Luxury Essential",
+      "Polo Shirts"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Polo Shirts",
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 707,
@@ -2177,9 +2354,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Heritage",
-      "Lacoste L.12.12"
+      "Lacoste L.12.12",
+      "Polo Shirts"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Polo Shirts",
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 708,
@@ -2208,9 +2389,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Resort Wear",
-      "Lacoste"
+      "Lacoste",
+      "Polo Shirts"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Polo Shirts",
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 709,
@@ -2240,9 +2425,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Womenswear",
-      "Tailored"
+      "Tailored",
+      "Tailored Blazers & Suits"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "niche": "Tailored Blazers & Suits",
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 710,
@@ -2274,7 +2463,9 @@ window.PRODUCTS = [
       "Clean Court",
       "Smart Casual"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 711,
@@ -2304,7 +2495,9 @@ window.PRODUCTS = [
       "Executive",
       "Full-Grain Leather"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 712,
@@ -2334,7 +2527,9 @@ window.PRODUCTS = [
       "Womenswear",
       "Evening Bag"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 713,
@@ -2362,7 +2557,9 @@ window.PRODUCTS = [
       "Eyewear",
       "UV400"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 714,
@@ -2391,7 +2588,9 @@ window.PRODUCTS = [
       "Gift Box",
       "RFID Safe"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 715,
@@ -2420,7 +2619,9 @@ window.PRODUCTS = [
       "Made in Italy",
       "Wayfarer"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 716,
@@ -2431,7 +2632,7 @@ window.PRODUCTS = [
     "price": 124000,
     "originalPrice": 218000,
     "discount": 43,
-    "rating": 5.0,
+    "rating": 5,
     "ratingCount": 1180,
     "image": "images/fashion/rayban_wayfarer_2140.jpg",
     "material": "Handcrafted Acetate & Polarized Mineral Glass",
@@ -2449,7 +2650,9 @@ window.PRODUCTS = [
       "Polarized",
       "Icon"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 717,
@@ -2477,7 +2680,9 @@ window.PRODUCTS = [
       "RFID Protection",
       "Genuine Leather"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 718,
@@ -2509,7 +2714,9 @@ window.PRODUCTS = [
       "Bridle Leather",
       "Fossil"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 719,
@@ -2537,7 +2744,9 @@ window.PRODUCTS = [
       "Womenswear",
       "Wristlet"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 801,
@@ -2566,7 +2775,9 @@ window.PRODUCTS = [
       "Gucci",
       "Crossbody Bags"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 802,
@@ -2595,7 +2806,9 @@ window.PRODUCTS = [
       "Gucci",
       "Shoulder Bags"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 803,
@@ -2628,7 +2841,9 @@ window.PRODUCTS = [
       "Gucci",
       "Designer Sneakers"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 804,
@@ -2659,9 +2874,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Gucci",
-      "Knit Polo Shirts"
+      "Knit Polo Shirts",
+      "Polo Shirts"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Polo Shirts",
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 805,
@@ -2690,7 +2909,9 @@ window.PRODUCTS = [
       "Gucci",
       "Bifold Wallets"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 806,
@@ -2723,7 +2944,9 @@ window.PRODUCTS = [
       "Balenciaga",
       "Designer Sneakers"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 807,
@@ -2756,7 +2979,9 @@ window.PRODUCTS = [
       "Balenciaga",
       "Knit Sneakers"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 808,
@@ -2785,7 +3010,9 @@ window.PRODUCTS = [
       "Balenciaga",
       "Backpacks"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 809,
@@ -2815,9 +3042,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Balenciaga",
-      "Hoodies"
+      "Hoodies",
+      "Hoodies & Knitwear"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Hoodies & Knitwear",
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 810,
@@ -2846,7 +3077,9 @@ window.PRODUCTS = [
       "Balenciaga",
       "Sunglasses"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 811,
@@ -2875,7 +3108,9 @@ window.PRODUCTS = [
       "Bottega Veneta",
       "Messenger Bags"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 812,
@@ -2904,7 +3139,9 @@ window.PRODUCTS = [
       "Bottega Veneta",
       "Shoulder Bags"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 813,
@@ -2933,7 +3170,9 @@ window.PRODUCTS = [
       "Bottega Veneta",
       "Bifold Wallets"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 814,
@@ -2965,7 +3204,9 @@ window.PRODUCTS = [
       "Bottega Veneta",
       "Luxury Boots"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 815,
@@ -2994,7 +3235,9 @@ window.PRODUCTS = [
       "Bottega Veneta",
       "Sunglasses"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 816,
@@ -3024,9 +3267,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Zara",
-      "Jackets"
+      "Jackets",
+      "Outerwear & Jackets"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "niche": "Outerwear & Jackets",
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 817,
@@ -3056,9 +3303,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Zara",
-      "Jackets"
+      "Jackets",
+      "Outerwear & Jackets"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Outerwear & Jackets",
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 818,
@@ -3088,9 +3339,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Zara",
-      "Jackets"
+      "Jackets",
+      "Outerwear & Jackets"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Outerwear & Jackets",
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 819,
@@ -3121,9 +3376,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Zara",
-      "Blazers"
+      "Blazers",
+      "Tailored Blazers & Suits"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Tailored Blazers & Suits",
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 820,
@@ -3154,9 +3413,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Zara",
-      "Blazers"
+      "Blazers",
+      "Tailored Blazers & Suits"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Tailored Blazers & Suits",
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 821,
@@ -3189,7 +3452,9 @@ window.PRODUCTS = [
       "Nike",
       "Lifestyle Sneakers"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 822,
@@ -3222,7 +3487,9 @@ window.PRODUCTS = [
       "Nike",
       "Lifestyle Sneakers"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 823,
@@ -3255,7 +3522,9 @@ window.PRODUCTS = [
       "Nike",
       "Lifestyle Sneakers"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 824,
@@ -3288,7 +3557,9 @@ window.PRODUCTS = [
       "Nike",
       "High-Top Sneakers"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 825,
@@ -3319,9 +3590,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Nike",
-      "Hoodies & Jackets"
+      "Hoodies & Jackets",
+      "Outerwear & Jackets"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Outerwear & Jackets",
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 826,
@@ -3356,7 +3631,9 @@ window.PRODUCTS = [
       "Adidas",
       "Originals Sneakers"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 827,
@@ -3390,7 +3667,9 @@ window.PRODUCTS = [
       "Adidas",
       "Originals Sneakers"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 828,
@@ -3423,7 +3702,9 @@ window.PRODUCTS = [
       "Adidas",
       "Originals Sneakers"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 829,
@@ -3458,7 +3739,9 @@ window.PRODUCTS = [
       "Adidas",
       "Originals Sneakers"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 830,
@@ -3489,9 +3772,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Adidas",
-      "Track Jackets"
+      "Track Jackets",
+      "Outerwear & Jackets"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Outerwear & Jackets",
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 831,
@@ -3524,7 +3811,9 @@ window.PRODUCTS = [
       "Puma",
       "Lifestyle Sneakers"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 832,
@@ -3557,7 +3846,9 @@ window.PRODUCTS = [
       "Puma",
       "Terrace Sneakers"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 833,
@@ -3591,7 +3882,9 @@ window.PRODUCTS = [
       "Puma",
       "Lifestyle Sneakers"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 834,
@@ -3622,9 +3915,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Puma",
-      "Track Jackets"
+      "Track Jackets",
+      "Outerwear & Jackets"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Outerwear & Jackets",
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 835,
@@ -3653,7 +3950,9 @@ window.PRODUCTS = [
       "Puma",
       "Mini Grip Bags"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 836,
@@ -3682,7 +3981,9 @@ window.PRODUCTS = [
       "Prada",
       "Backpacks"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 837,
@@ -3711,7 +4012,9 @@ window.PRODUCTS = [
       "Prada",
       "Shoulder Bags"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 838,
@@ -3741,9 +4044,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Prada",
-      "Outerwear"
+      "Outerwear",
+      "Outerwear & Jackets"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Outerwear & Jackets",
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 839,
@@ -3773,9 +4080,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Burberry",
-      "Trench Coats"
+      "Trench Coats",
+      "Outerwear & Jackets"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "niche": "Outerwear & Jackets",
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 840,
@@ -3805,9 +4116,13 @@ window.PRODUCTS = [
     "tags": [
       "Batch 7",
       "Burberry",
-      "Knitwear"
+      "Knitwear",
+      "Hoodies & Knitwear"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Hoodies & Knitwear",
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 841,
@@ -3836,7 +4151,9 @@ window.PRODUCTS = [
       "Burberry",
       "Scarves"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 842,
@@ -3866,7 +4183,9 @@ window.PRODUCTS = [
       "YSL",
       "Luxury Totes"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 16,
+    "inStock": true
   },
   {
     "id": 843,
@@ -3896,7 +4215,9 @@ window.PRODUCTS = [
       "YSL",
       "Shoulder Bags"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 10,
+    "inStock": true
   },
   {
     "id": 844,
@@ -3926,7 +4247,9 @@ window.PRODUCTS = [
       "YSL",
       "Hobo Bags"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 11,
+    "inStock": true
   },
   {
     "id": 845,
@@ -3959,7 +4282,9 @@ window.PRODUCTS = [
       "Versace",
       "Belts"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 12,
+    "inStock": true
   },
   {
     "id": 846,
@@ -3988,7 +4313,9 @@ window.PRODUCTS = [
       "Versace",
       "Sunglasses"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 13,
+    "inStock": true
   },
   {
     "id": 847,
@@ -4021,7 +4348,10 @@ window.PRODUCTS = [
       "Versace",
       "Polo Shirts"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "niche": "Polo Shirts",
+    "stock": 14,
+    "inStock": true
   },
   {
     "id": 848,
@@ -4056,7 +4386,9 @@ window.PRODUCTS = [
       "New Balance",
       "Lifestyle Sneakers"
     ],
-    "isFeatured": true
+    "isFeatured": true,
+    "stock": 15,
+    "inStock": true
   },
   {
     "id": 849,
@@ -4089,7 +4421,4299 @@ window.PRODUCTS = [
       "New Balance",
       "Heritage Sneakers"
     ],
-    "isFeatured": false
+    "isFeatured": false,
+    "stock": 16,
+    "inStock": true
+  },
+  {
+    "id": 1001,
+    "brand": "Veronica Beard",
+    "name": "Veronica Beard Miller Seersucker Dickey Jacket",
+    "category": "clothing",
+    "price": 102000,
+    "originalPrice": 176000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 145,
+    "image": "images/catalog/veronica_beard_1001_veronica_beard_miller_seersu.jpg",
+    "gender": "women",
+    "sku": "197787419962",
+    "description": "Our #1 bestselling Miller dickey jacket—reworked in light-purple seersucker.",
+    "tags": [
+      "Batch 7",
+      "Veronica Beard",
+      "Tailored Blazers & Suits"
+    ],
+    "isFeatured": true,
+    "badge": "new",
+    "stock": 8,
+    "inStock": true,
+    "niche": "Tailored Blazers & Suits",
+    "subcategory": "Tailored Blazers & Suits",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Tailored Classic Fit",
+    "sizes": [
+      "Pale Orchid Ha",
+      "Pale Orchid Ha",
+      "Pale Orchid Ha",
+      "Pale Orchid Ha",
+      "Pale Orchid Ha",
+      "Pale Orchid Ha"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1002,
+    "brand": "Frame",
+    "name": "Frame Unlined Blazer -- Smoky Green",
+    "category": "clothing",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 162,
+    "image": "images/catalog/frame_1002_frame_unlined_blazer_smoky_g.jpg",
+    "gender": "men",
+    "sku": "MS26WBZ002-SMGN",
+    "description": "The Unlined Blazer is crafted from lightweight wool for a relaxed, breathable feel.",
+    "tags": [
+      "Batch 7",
+      "Frame",
+      "Tailored Blazers & Suits"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 9,
+    "inStock": true,
+    "niche": "Tailored Blazers & Suits",
+    "subcategory": "Tailored Blazers & Suits",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Tailored Classic Fit",
+    "sizes": [
+      "36",
+      "38",
+      "40",
+      "42",
+      "44",
+      "46"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1003,
+    "brand": "Aime Leon Dore",
+    "name": "Aime Leon Dore Double Breasted Parquet Weave Suit Jacket",
+    "category": "clothing",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 179,
+    "image": "images/catalog/aime_leon_dore_1003_aime_leon_dore_double_breast.jpg",
+    "gender": "unisex",
+    "sku": "1118261",
+    "description": "This double-breasted suit jacket is made in Italy from a parquet weave wool and cotton blend, with peak lapels, lower patch pockets, and functional cuff buttons. Pair with the matching trouser for a full suit.",
+    "tags": [
+      "Batch 7",
+      "Aime Leon Dore",
+      "Tailored Blazers & Suits"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 10,
+    "inStock": true,
+    "niche": "Tailored Blazers & Suits",
+    "subcategory": "Tailored Blazers & Suits",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Tailored Classic Fit",
+    "sizes": [
+      "Grey Multi"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1004,
+    "brand": "John Elliott",
+    "name": "John Elliott Brushed Park Blazer / Khaki",
+    "category": "clothing",
+    "price": 263000,
+    "originalPrice": 453000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 196,
+    "image": "images/catalog/john_elliott_1004_john_elliott_brushed_park_bl.jpg",
+    "gender": "men",
+    "sku": "H334F19135A",
+    "description": "Single-breasted blazer crafted from densely woven cotton weather cloth with a brushed surface for a soft, dry hand and subtle peach-like texture.",
+    "tags": [
+      "Batch 7",
+      "John Elliott",
+      "Tailored Blazers & Suits"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 11,
+    "inStock": true,
+    "niche": "Tailored Blazers & Suits",
+    "subcategory": "Tailored Blazers & Suits",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Tailored Classic Fit",
+    "sizes": [
+      "Brushed Park B",
+      "Brushed Park B",
+      "Brushed Park B",
+      "Brushed Park B",
+      "Brushed Park B",
+      "Brushed Park B"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1005,
+    "brand": "Veronica Beard",
+    "name": "Veronica Beard Miller Leather Single-Breasted Dickey Jacket",
+    "category": "clothing",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 213,
+    "image": "images/catalog/veronica_beard_1005_veronica_beard_miller_leathe.jpg",
+    "gender": "women",
+    "sku": "197787499247",
+    "description": "A luxe new take on our bestselling single-breasted Miller dickey jacket. Subtly nipped at the waist for a slim, modern fit, it’s expertly tailored from lambskin leather with a naturally patinaed finish.",
+    "tags": [
+      "Batch 7",
+      "Veronica Beard",
+      "Tailored Blazers & Suits"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 12,
+    "inStock": true,
+    "niche": "Tailored Blazers & Suits",
+    "subcategory": "Tailored Blazers & Suits",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Tailored Classic Fit",
+    "sizes": [
+      "Navy"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1006,
+    "brand": "Aime Leon Dore",
+    "name": "Aime Leon Dore Parquet Weave Suit Trouser",
+    "category": "clothing",
+    "price": 286000,
+    "originalPrice": 493000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 230,
+    "image": "images/catalog/aime_leon_dore_1006_aime_leon_dore_parquet_weave.jpg",
+    "gender": "unisex",
+    "sku": "1118322",
+    "description": "These pleated straight leg trousers are made in Italy from a parquet weave wool and cotton blend. Pair with the matching double-breasted jacket.",
+    "tags": [
+      "Batch 7",
+      "Aime Leon Dore",
+      "Tailored Blazers & Suits"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 13,
+    "inStock": true,
+    "niche": "Tailored Blazers & Suits",
+    "subcategory": "Tailored Blazers & Suits",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Tailored Classic Fit",
+    "sizes": [
+      "Grey Multi"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1007,
+    "brand": "John Elliott",
+    "name": "John Elliott Brushed Park Blazer / Black",
+    "category": "clothing",
+    "price": 263000,
+    "originalPrice": 453000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 247,
+    "image": "images/catalog/john_elliott_1007_john_elliott_brushed_park_bl.jpg",
+    "gender": "men",
+    "sku": "H334F19110A",
+    "description": "\"Single-breasted blazer crafted from densely woven cotton weather cloth with a brushed surface for a soft, dry hand and subtle peach-like texture.",
+    "tags": [
+      "Batch 7",
+      "John Elliott",
+      "Tailored Blazers & Suits"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 14,
+    "inStock": true,
+    "niche": "Tailored Blazers & Suits",
+    "subcategory": "Tailored Blazers & Suits",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Tailored Classic Fit",
+    "sizes": [
+      "Brushed Park B",
+      "Brushed Park B",
+      "Brushed Park B",
+      "Brushed Park B",
+      "Brushed Park B",
+      "Brushed Park B"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1008,
+    "brand": "Veronica Beard",
+    "name": "Veronica Beard Andrea Leather Jacket",
+    "category": "clothing",
+    "price": 360000,
+    "originalPrice": 621000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 264,
+    "image": "images/catalog/veronica_beard_1008_veronica_beard_andrea_leathe.jpg",
+    "gender": "women",
+    "sku": "197787069563",
+    "description": "The classic lady jacket—now in supple lambskin leather. A master class in precision tailoring, the Andrea features a boxy, cropped fit and a collarless design. Front pockets and gold crest buttons complete the look.",
+    "tags": [
+      "Batch 7",
+      "Veronica Beard",
+      "Outerwear & Jackets"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 15,
+    "inStock": true,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Black"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1009,
+    "brand": "Self-Portrait",
+    "name": "Self-Portrait Gold Fringe Knit Jacket",
+    "category": "clothing",
+    "price": 331000,
+    "originalPrice": 571000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 281,
+    "image": "images/catalog/self_portrait_1009_self_portrait_gold_fringe_kn.jpg",
+    "gender": "women",
+    "sku": "SS27-044J-GD-XS",
+    "description": "Pure glamour, this golden bouclé knit jacket is adorned with fringed trim and red crystal buttons for jewel-bright contrast. Wear it with the matching Gold Fringe Knit Midi Skirt for day-to-night dressing.",
+    "tags": [
+      "Batch 7",
+      "Self-Portrait",
+      "Outerwear & Jackets"
+    ],
+    "isFeatured": true,
+    "badge": "new",
+    "stock": 16,
+    "inStock": true,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1010,
+    "brand": "Frame",
+    "name": "Frame The Edit Puffer -- Cedar Moss Check",
+    "category": "clothing",
+    "price": 479000,
+    "originalPrice": 826000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 298,
+    "image": "images/catalog/frame_1010_frame_the_edit_puffer_cedar_.jpg",
+    "gender": "women",
+    "sku": "WP27WOW006-CDMC",
+    "description": "Frame The Edit Puffer -- Cedar Moss Check crafted with signature house tailoring, premium textile construction, and verifiable boutique provenance.",
+    "tags": [
+      "Batch 7",
+      "Frame",
+      "Outerwear & Jackets"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 17,
+    "inStock": true,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XXS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1011,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Noah jacket (W)",
+    "category": "clothing",
+    "price": 166000,
+    "originalPrice": 286000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 315,
+    "image": "images/catalog/a_p_c_1011_a_p_c_noah_jacket_w.jpg",
+    "gender": "women",
+    "sku": "COHLX-M32027_IAA_XXS",
+    "description": "- Straight cut. - Classic collar. - Button closure. - Two pockets on the torso and two on the sides. - Unlined. - Caramel topstitching.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "Outerwear & Jackets"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 18,
+    "inStock": true,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "IAA - Blue"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1012,
+    "brand": "Aime Leon Dore",
+    "name": "Aime Leon Dore Shearling Lined Leather Parka",
+    "category": "clothing",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 332,
+    "image": "images/catalog/aime_leon_dore_1012_aime_leon_dore_shearling_lin.jpg",
+    "gender": "unisex",
+    "sku": "1118797",
+    "description": "Cut from pebbled calf napa leather, this parka features a lamb shearling-lined hood, an onion-quilted lining, and an adjustable drawstring waist.",
+    "tags": [
+      "Batch 7",
+      "Aime Leon Dore",
+      "Outerwear & Jackets"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 8,
+    "inStock": true,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Jet Black"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1013,
+    "brand": "Casablanca",
+    "name": "Casablanca Navy Casablanca Script Pinstripe Double-Breasted Jacket",
+    "category": "clothing",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 349,
+    "image": "images/catalog/casablanca_1013_casablanca_navy_casablanca_s.jpg",
+    "gender": "men",
+    "sku": "5063820093589",
+    "description": "The navy Casablanca Script Pinstripe double-breasted jacket is crafted from a wool and viscose pinstripe jacquard, featuring the house’s pinstripe artwork.",
+    "tags": [
+      "Batch 7",
+      "Casablanca",
+      "Outerwear & Jackets"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 9,
+    "inStock": true,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "44",
+      "46",
+      "48",
+      "50",
+      "52",
+      "54"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1014,
+    "brand": "Kith",
+    "name": "Kith Siedres Ronch Checkered Fur Trim Cropped Jacket - Multi",
+    "category": "clothing",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 366,
+    "image": "images/catalog/kith_1014_kith_siedres_ronch_checkered.jpg",
+    "gender": "unisex",
+    "sku": "12861219",
+    "description": "Lamb suede Color-blocked construction Fur-trimmed spread collar and sleeve cuffs Button closure on the front Pockets on the front Paneled construction Relaxed fit Style: siwfw26cj14 Color: Multi Material: Body 1:.",
+    "tags": [
+      "Batch 7",
+      "Kith",
+      "Outerwear & Jackets"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 10,
+    "inStock": true,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "32",
+      "34",
+      "36",
+      "38",
+      "40",
+      "42"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1015,
+    "brand": "AMIRI",
+    "name": "AMIRI LEATHER COLLAR CARPENTER JACKET - Dark Earth",
+    "category": "clothing",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 383,
+    "image": "images/catalog/amiri_1015_amiri_leather_collar_carpent.jpg",
+    "gender": "men",
+    "sku": "197916977905",
+    "description": "For Pre-Spring 2027, time-honored workwear silhouettes are made memorable with MA Quad-debossed leather detailing.",
+    "tags": [
+      "Batch 7",
+      "AMIRI",
+      "Outerwear & Jackets"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 11,
+    "inStock": true,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Cotton"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1016,
+    "brand": "Fear of God",
+    "name": "Fear of God Signature Filled Coaches Jacket",
+    "category": "clothing",
+    "price": 190000,
+    "originalPrice": 328000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 400,
+    "image": "images/catalog/fear_of_god_1016_fear_of_god_signature_filled.jpg",
+    "gender": "unisex",
+    "sku": "RW01902-0357-2XS",
+    "description": "The Signature Filled Coaches Jacket is crafted from oxford nylon with a waffle lining and polyfill insulation to provide structure and functional warmth.",
+    "tags": [
+      "Batch 7",
+      "Fear of God",
+      "Outerwear & Jackets"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 12,
+    "inStock": true,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Navy"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1017,
+    "brand": "Represent",
+    "name": "Represent Team 247 Mesh Vest - Charcoal Grey",
+    "category": "clothing",
+    "price": 52000,
+    "originalPrice": 90000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 417,
+    "image": "images/catalog/represent_1017_represent_team_247_mesh_vest.jpg",
+    "gender": "men",
+    "sku": "5063467328068",
+    "description": "Introducing the Team 247 Mesh Vest in Charcoal Grey, a slim-fit performance vest constructed from an 86% polyester, 14% elastane mesh fabric engineered to deliver unrestricted movement and active breathability across.",
+    "tags": [
+      "Batch 7",
+      "Represent",
+      "Outerwear & Jackets"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 13,
+    "inStock": true,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1018,
+    "brand": "Rhude",
+    "name": "Rhude NEWMAN PILOT JACKET — CAMEL SUEDE",
+    "category": "clothing",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 434,
+    "image": "images/catalog/rhude_1018_rhude_newman_pilot_jacket_ca.jpg",
+    "gender": "men",
+    "sku": "RHFW26NMJ-CMS-XS",
+    "description": "MADE TO ORDER — ESTIMATED DELIVERY IN 2–5 WEEKS The Newman Pilot Jacket is a wardrobe staple within the RHUDE Uniform, designed as a foundation to build around.",
+    "tags": [
+      "Batch 7",
+      "Rhude",
+      "Outerwear & Jackets"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 14,
+    "inStock": true,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1019,
+    "brand": "John Elliott",
+    "name": "John Elliott Brushed Park Trench Coat / Khaki",
+    "category": "clothing",
+    "price": 383000,
+    "originalPrice": 660000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 451,
+    "image": "images/catalog/john_elliott_1019_john_elliott_brushed_park_tr.jpg",
+    "gender": "men",
+    "sku": "H335F19135A",
+    "description": "Single-breasted trench coat crafted from densely woven cotton weather cloth with a brushed surface for a soft, dry hand and subtle peach-like texture.",
+    "tags": [
+      "Batch 7",
+      "John Elliott",
+      "Outerwear & Jackets"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 15,
+    "inStock": true,
+    "niche": "Outerwear & Jackets",
+    "subcategory": "Outerwear & Jackets",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Brushed Park T",
+      "Brushed Park T",
+      "Brushed Park T",
+      "Brushed Park T",
+      "Brushed Park T",
+      "Brushed Park T"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1020,
+    "brand": "Veronica Beard",
+    "name": "Veronica Beard Soza Knit Polo Shirt",
+    "category": "clothing",
+    "price": 191000,
+    "originalPrice": 329000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 468,
+    "image": "images/catalog/veronica_beard_1020_veronica_beard_soza_knit_pol.jpg",
+    "gender": "women",
+    "sku": "197787489798",
+    "description": "A modern take on classic prep. The Soza polo shirt is crafted from a stretchy bubble-jacquard knit in bold, multicolored stripes.",
+    "tags": [
+      "Batch 7",
+      "Veronica Beard",
+      "Polo Shirts"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 16,
+    "inStock": true,
+    "niche": "Polo Shirts",
+    "subcategory": "Polo Shirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Cobalt Multi"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1021,
+    "brand": "Frame",
+    "name": "Frame The Ritz Brushed Cashmere Rugby Sweater -- Light Blue Multi",
+    "category": "clothing",
+    "price": 287000,
+    "originalPrice": 495000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 485,
+    "image": "images/catalog/frame_1021_frame_the_ritz_brushed_cashm.jpg",
+    "gender": "men",
+    "sku": "MP27KSW018-LBMU",
+    "description": "THE RITZ BRUSHED CASHMERE RUGBY SWEATER",
+    "tags": [
+      "Batch 7",
+      "Frame",
+      "Polo Shirts"
+    ],
+    "isFeatured": true,
+    "badge": "new",
+    "stock": 17,
+    "inStock": true,
+    "niche": "Polo Shirts",
+    "subcategory": "Polo Shirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1022,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Ismael Polo - Cotton rugby polo shirt",
+    "category": "clothing",
+    "price": 158000,
+    "originalPrice": 272000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 502,
+    "image": "images/catalog/a_p_c_1022_a_p_c_ismael_polo_cotton_rug.jpg",
+    "gender": "men",
+    "sku": "COHUG-H26650_IAB_XS",
+    "description": "- Light blue long-sleeved polo shirt. - Straight fit. - Contrasting ecru polo collar. - Three-button placket. - Wide horizontal stripes in dark brown. - Small « A.P.C. » logo embroidered on the chest.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "Polo Shirts"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 18,
+    "inStock": true,
+    "niche": "Polo Shirts",
+    "subcategory": "Polo Shirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "IAB - Blue"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1023,
+    "brand": "Aime Leon Dore",
+    "name": "Aime Leon Dore Long-Sleeve Knit Pocket Polo",
+    "category": "clothing",
+    "price": 180000,
+    "originalPrice": 310000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 519,
+    "image": "images/catalog/aime_leon_dore_1023_aime_leon_dore_long_sleeve_k.jpg",
+    "gender": "unisex",
+    "sku": "1119077",
+    "description": "This long-sleeve polo is knit from cotton, with a ribbed welt pocket at the chest. Layer under a blazer or wear on its own through the cooler months.",
+    "tags": [
+      "Batch 7",
+      "Aime Leon Dore",
+      "Polo Shirts"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 8,
+    "inStock": true,
+    "niche": "Polo Shirts",
+    "subcategory": "Polo Shirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "WHISPER WHITE"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1024,
+    "brand": "Casablanca",
+    "name": "Casablanca White Cropped Short Sleeve Knit Polo Shirt",
+    "category": "clothing",
+    "price": 202000,
+    "originalPrice": 348000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 536,
+    "image": "images/catalog/casablanca_1024_casablanca_white_cropped_sho.jpg",
+    "gender": "women",
+    "sku": "5063820109839",
+    "description": "The cropped short-sleeve knit polo shirt is a refined design crafted from a viscose blend in soft pastel horizontal stripes. This women's polo shirt features the house's signature Casablanca logo.",
+    "tags": [
+      "Batch 7",
+      "Casablanca",
+      "Polo Shirts"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 9,
+    "inStock": true,
+    "niche": "Polo Shirts",
+    "subcategory": "Polo Shirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1025,
+    "brand": "AMIRI",
+    "name": "AMIRI RETRO CHECKER KNIT POLO SHIRT - Black",
+    "category": "clothing",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 553,
+    "image": "images/catalog/amiri_1025_amiri_retro_checker_knit_pol.jpg",
+    "gender": "men",
+    "sku": "197916779011",
+    "description": "Pre-Spring 2027 introduces wool knits steeped in the visual language of America's mid-century.",
+    "tags": [
+      "Batch 7",
+      "AMIRI",
+      "Polo Shirts"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 10,
+    "inStock": true,
+    "niche": "Polo Shirts",
+    "subcategory": "Polo Shirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Wool"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1026,
+    "brand": "Rhude",
+    "name": "Rhude FONTAINE STRIPED LS POLO SHIRT",
+    "category": "clothing",
+    "price": 286000,
+    "originalPrice": 493000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 150,
+    "image": "images/catalog/rhude_1026_rhude_fontaine_striped_ls_po.jpg",
+    "gender": "men",
+    "sku": "RHFW26PO01358-CMO-XS",
+    "description": "Premium long sleeve polo shirt crafted from mid-weight cotton. Features a camp collar with Rhude logo and bandana motif embroidery, quarter button down styling, and flat hem.",
+    "tags": [
+      "Batch 7",
+      "Rhude",
+      "Polo Shirts"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 11,
+    "inStock": true,
+    "niche": "Polo Shirts",
+    "subcategory": "Polo Shirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1027,
+    "brand": "John Elliott",
+    "name": "John Elliott Strada Knit Ls Polo / Charcoal",
+    "category": "clothing",
+    "price": 119000,
+    "originalPrice": 205000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 167,
+    "image": "images/catalog/john_elliott_1027_john_elliott_strada_knit_ls_.jpg",
+    "gender": "men",
+    "sku": "D199P11420A",
+    "description": "Oversized long sleeve polo crafted from cotton with fully fashioned knit construction. Designed with dropped shoulders, a three-button placket, classic point collar, rib-knit cuffs, and a straight hem with side vents.",
+    "tags": [
+      "Batch 7",
+      "John Elliott",
+      "Polo Shirts"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 12,
+    "inStock": true,
+    "niche": "Polo Shirts",
+    "subcategory": "Polo Shirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Strada Knit Ls",
+      "Strada Knit Ls",
+      "Strada Knit Ls",
+      "Strada Knit Ls",
+      "Strada Knit Ls",
+      "Strada Knit Ls"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1028,
+    "brand": "Veronica Beard",
+    "name": "Veronica Beard Marisol Button-Down Shirt",
+    "category": "clothing",
+    "price": 72000,
+    "originalPrice": 124000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 184,
+    "image": "images/catalog/veronica_beard_1028_veronica_beard_marisol_butto.jpg",
+    "gender": "women",
+    "sku": "197787076707",
+    "description": "The perfect crisp white button-down. We obsessed over every detail, from the straight fit down to the curved hem.",
+    "tags": [
+      "Batch 7",
+      "Veronica Beard",
+      "Shirts & Overshirts"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 13,
+    "inStock": true,
+    "niche": "Shirts & Overshirts",
+    "subcategory": "Shirts & Overshirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "White"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1029,
+    "brand": "Self-Portrait",
+    "name": "Self-Portrait Black Floral Guipure Puff Sleeve Blouse",
+    "category": "clothing",
+    "price": 58000,
+    "originalPrice": 100000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 201,
+    "image": "images/catalog/self_portrait_1029_self_portrait_black_floral_g.jpg",
+    "gender": "women",
+    "sku": "PF22-036T-UK04/US00",
+    "description": "This versatile blouse has a face-framing scallop-edged V neck and is fitted and cropped at the waist for a contemporary silhouette. Diamanté buttons and voluminous sleeves add to a sense of timeless romance.",
+    "tags": [
+      "Batch 7",
+      "Self-Portrait",
+      "Shirts & Overshirts"
+    ],
+    "isFeatured": true,
+    "badge": "new",
+    "stock": 14,
+    "inStock": true,
+    "niche": "Shirts & Overshirts",
+    "subcategory": "Shirts & Overshirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "US 0",
+      "US 2",
+      "US 4",
+      "US 6",
+      "US 8",
+      "US 10"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1030,
+    "brand": "Frame",
+    "name": "Frame The Charles Shirt -- Cedar Moss Check",
+    "category": "clothing",
+    "price": 215000,
+    "originalPrice": 371000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 218,
+    "image": "images/catalog/frame_1030_frame_the_charles_shirt_ceda.jpg",
+    "gender": "women",
+    "sku": "WP27WSH012-CDMC",
+    "description": "Frame The Charles Shirt -- Cedar Moss Check crafted with signature house tailoring, premium textile construction, and verifiable boutique provenance.",
+    "tags": [
+      "Batch 7",
+      "Frame",
+      "Shirts & Overshirts"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 15,
+    "inStock": true,
+    "niche": "Shirts & Overshirts",
+    "subcategory": "Shirts & Overshirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Cedar Moss Che",
+      "Cedar Moss Che",
+      "Cedar Moss Che",
+      "Cedar Moss Che",
+      "Cedar Moss Che",
+      "Cedar Moss Che"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1031,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Fashion Shirt - Cotton poplin shirt",
+    "category": "clothing",
+    "price": 173000,
+    "originalPrice": 298000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 235,
+    "image": "images/catalog/a_p_c_1031_a_p_c_fashion_shirt_cotton_p.jpg",
+    "gender": "men",
+    "sku": "COHUA-H12693_AAG_XS",
+    "description": "- Loose-fit cotton shirt. - Button-down collar. - Button fastening at the front. - Long sleeves. - One patch chest pocket with embroidered A.P.C. logo. - Buttoned cuffs. - Relaxed fit. - Made from 100% organic cotton.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "Shirts & Overshirts"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 16,
+    "inStock": true,
+    "niche": "Shirts & Overshirts",
+    "subcategory": "Shirts & Overshirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "AAG - Chalk"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1032,
+    "brand": "Aime Leon Dore",
+    "name": "Aime Leon Dore Boiled Wool Overshirt",
+    "category": "clothing",
+    "price": 238000,
+    "originalPrice": 410000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 252,
+    "image": "images/catalog/aime_leon_dore_1032_aime_leon_dore_boiled_wool_o.jpg",
+    "gender": "unisex",
+    "sku": "1102703",
+    "description": "This overshirt is cut from a boiled virgin wool blend, with branded faux horn buttons and side-seam hand pockets. Wear open over a knit through the colder months.",
+    "tags": [
+      "Batch 7",
+      "Aime Leon Dore",
+      "Shirts & Overshirts"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 17,
+    "inStock": true,
+    "niche": "Shirts & Overshirts",
+    "subcategory": "Shirts & Overshirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Sky Captain"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1033,
+    "brand": "Casablanca",
+    "name": "Casablanca Multicolour Egypt As It Was Long Sleeve Silk Shirt",
+    "category": "clothing",
+    "price": 420000,
+    "originalPrice": 724000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 269,
+    "image": "images/catalog/casablanca_1033_casablanca_multicolour_egypt.jpg",
+    "gender": "men",
+    "sku": "5063820054313",
+    "description": "The multicolour Egypt As It Was long-sleeve silk shirt is an all-over printed design featuring the season's artwork depicting ancient Egypt at the height of its prosperity, serving as the bread basket of the world.",
+    "tags": [
+      "Batch 7",
+      "Casablanca",
+      "Shirts & Overshirts"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 18,
+    "inStock": true,
+    "niche": "Shirts & Overshirts",
+    "subcategory": "Shirts & Overshirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1034,
+    "brand": "Kith",
+    "name": "Kith SIR Lula Shirt - Francine Floral Sage",
+    "category": "clothing",
+    "price": 235000,
+    "originalPrice": 405000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 286,
+    "image": "images/catalog/kith_1034_kith_sir_lula_shirt_francine.jpg",
+    "gender": "unisex",
+    "sku": "98329419",
+    "description": "Printed silk Dropped shoulders Spread collar Logo-engraved button closure on the front and sleeve cuffs Oversized fit Style: sir426-2050-sge Color: Francine Floral Sage Material: 100% Silk",
+    "tags": [
+      "Batch 7",
+      "Kith",
+      "Shirts & Overshirts"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 8,
+    "inStock": true,
+    "niche": "Shirts & Overshirts",
+    "subcategory": "Shirts & Overshirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "0",
+      "1",
+      "2"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1035,
+    "brand": "AMIRI",
+    "name": "AMIRI CAMP SHIRT - Chocolate",
+    "category": "clothing",
+    "price": 379000,
+    "originalPrice": 653000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 303,
+    "image": "images/catalog/amiri_1035_amiri_camp_shirt_chocolate.jpg",
+    "gender": "men",
+    "sku": "197916248753",
+    "description": "PRE-SPRING 2026 introduces new renditions of the house script logo. The AMIRI Camp Shirt is designed with a notched collar with contrast embroidery and finished with buttons featuring the MA icon.",
+    "tags": [
+      "Batch 7",
+      "AMIRI",
+      "Shirts & Overshirts"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 9,
+    "inStock": true,
+    "niche": "Shirts & Overshirts",
+    "subcategory": "Shirts & Overshirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "POLYESTER"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1036,
+    "brand": "John Elliott",
+    "name": "John Elliott Odeon Hemi Oversized Shirt / Vintage Blue Plaid",
+    "category": "clothing",
+    "price": 287000,
+    "originalPrice": 495000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 320,
+    "image": "images/catalog/john_elliott_1036_john_elliott_odeon_hemi_over.jpg",
+    "gender": "men",
+    "sku": "E047I09940A",
+    "description": "Boxy, vintage-inspired button-up shirt with a signature cropped raw hem. Designed with a point collar, button placket, chest pocket, and barrel cuffs. Washed for a lived-in look and soft hand feel.",
+    "tags": [
+      "Batch 7",
+      "John Elliott",
+      "Shirts & Overshirts"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 10,
+    "inStock": true,
+    "niche": "Shirts & Overshirts",
+    "subcategory": "Shirts & Overshirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Odeon Hemi Ove",
+      "Odeon Hemi Ove",
+      "Odeon Hemi Ove",
+      "Odeon Hemi Ove",
+      "Odeon Hemi Ove",
+      "Odeon Hemi Ove"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1037,
+    "brand": "Veronica Beard",
+    "name": "Veronica Beard Lockhart Houndstooth Blouse",
+    "category": "clothing",
+    "price": 191000,
+    "originalPrice": 329000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 337,
+    "image": "images/catalog/veronica_beard_1037_veronica_beard_lockhart_houn.jpg",
+    "gender": "women",
+    "sku": "197787509533",
+    "description": "The Lockhart is a relaxed button-down blouse with a collarless silhouette.",
+    "tags": [
+      "Batch 7",
+      "Veronica Beard",
+      "Shirts & Overshirts"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 11,
+    "inStock": true,
+    "niche": "Shirts & Overshirts",
+    "subcategory": "Shirts & Overshirts",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Ecru/Black Mul",
+      "Ecru/Black Mul",
+      "Ecru/Black Mul",
+      "Ecru/Black Mul",
+      "Ecru/Black Mul",
+      "Ecru/Black Mul"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1038,
+    "brand": "Veronica Beard",
+    "name": "Veronica Beard Anola V-Neck Sweater",
+    "category": "clothing",
+    "price": 72000,
+    "originalPrice": 124000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 354,
+    "image": "images/catalog/veronica_beard_1038_veronica_beard_anola_v_neck_.jpg",
+    "gender": "women",
+    "sku": "197787375848",
+    "description": "The quintessential slouchy sweater. Spun from premium Italian cotton—space-dyed for a speckled effect—the Anola off-white pullover features a subtle high-low hem and a V-neckline.",
+    "tags": [
+      "Batch 7",
+      "Veronica Beard",
+      "Hoodies & Knitwear"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 12,
+    "inStock": true,
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Petal Multi"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1039,
+    "brand": "Self-Portrait",
+    "name": "Self-Portrait White Cut Out Lace Detail Cardigan",
+    "category": "clothing",
+    "price": 67000,
+    "originalPrice": 116000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 371,
+    "image": "images/catalog/self_portrait_1039_self_portrait_white_cut_out_.jpg",
+    "gender": "women",
+    "sku": "SS25-CK-015C-W-XS",
+    "description": "Knits goes fashion-forward courtesy of this white cardigan. Framed by lace ruffles, cut-out details down the sleeves add elements of intrigue. Pair with a mini and brogues for new preppy chic.",
+    "tags": [
+      "Batch 7",
+      "Self-Portrait",
+      "Hoodies & Knitwear"
+    ],
+    "isFeatured": true,
+    "badge": "trending",
+    "stock": 13,
+    "inStock": true,
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1040,
+    "brand": "Frame",
+    "name": "Frame Cashmere Crewneck Sweater -- Camel",
+    "category": "clothing",
+    "price": 287000,
+    "originalPrice": 495000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 388,
+    "image": "images/catalog/frame_1040_frame_cashmere_crewneck_swea.jpg",
+    "gender": "men",
+    "sku": "LMSW0156-CAML",
+    "description": "CASHMERE CREWNECK SWEATER",
+    "tags": [
+      "Batch 7",
+      "Frame",
+      "Hoodies & Knitwear"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 14,
+    "inStock": true,
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Camel"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1041,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Steve sweater",
+    "category": "clothing",
+    "price": 150000,
+    "originalPrice": 259000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 405,
+    "image": "images/catalog/a_p_c_1041_a_p_c_steve_sweater.jpg",
+    "gender": "men",
+    "sku": "RYABF-H23463_IAK",
+    "description": "A.P.C. Golf - Straight cut. - Zipped trucker collar with white piping. - A.P.C. GOLF embroidery on the heart. - White piping on shoulders.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "Hoodies & Knitwear"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 15,
+    "inStock": true,
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "IAK - Navy blu",
+      "IAK - Navy blu",
+      "IAK - Navy blu",
+      "IAK - Navy blu",
+      "IAK - Navy blu"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1042,
+    "brand": "Aime Leon Dore",
+    "name": "Aime Leon Dore Diamond Jacquard Merino Cardigan",
+    "category": "clothing",
+    "price": 216000,
+    "originalPrice": 372000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 422,
+    "image": "images/catalog/aime_leon_dore_1042_aime_leon_dore_diamond_jacqu.jpg",
+    "gender": "unisex",
+    "sku": "1112931",
+    "description": "Knit from merino wool, this cardigan features a contrast diamond jacquard across the body and sleeves and a two-way zip closure.",
+    "tags": [
+      "Batch 7",
+      "Aime Leon Dore",
+      "Hoodies & Knitwear"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 16,
+    "inStock": true,
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Jet Black"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1043,
+    "brand": "Casablanca",
+    "name": "Casablanca Orange & Pink Gradient Jumper",
+    "category": "clothing",
+    "price": 360000,
+    "originalPrice": 621000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 439,
+    "image": "images/catalog/casablanca_1043_casablanca_orange_pink_gradi.jpg",
+    "gender": "men",
+    "sku": "5063820102373",
+    "description": "The Gradient jumper brings a soft, refined feel to summer dressing. Crafted from merino wool, it offers a lightweight, breathable knit with a smooth feel against the skin.",
+    "tags": [
+      "Batch 7",
+      "Casablanca",
+      "Hoodies & Knitwear"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 17,
+    "inStock": true,
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1044,
+    "brand": "Kith",
+    "name": "Kith Khoki Vintage-Effect Cotton Knit Pullover - Green",
+    "category": "clothing",
+    "price": 202000,
+    "originalPrice": 348000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 456,
+    "image": "images/catalog/kith_1044_kith_khoki_vintage_effect_co.jpg",
+    "gender": "men",
+    "sku": "14312293",
+    "description": "High-gauge cotton knit Vintage effect Slightly dropped shoulders Ribbed crew neckline Rolled-up sleeve cuffs and hem Relaxed fit Style: kho26fw-k-05 Color: Green Material: 100% Cotton",
+    "tags": [
+      "Batch 7",
+      "Kith",
+      "Hoodies & Knitwear"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 18,
+    "inStock": true,
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1045,
+    "brand": "AMIRI",
+    "name": "AMIRI WOMEN - WOMEN'S CREST ZIP HOODED SWEATER - Black",
+    "category": "clothing",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 473,
+    "image": "images/catalog/amiri_1045_amiri_women_women_s_crest_zi.jpg",
+    "gender": "women",
+    "sku": "197916591446",
+    "description": "Wool-cashmere knits are eased and elevated through house signature visuals for Pre-Spring 2027.",
+    "tags": [
+      "Batch 7",
+      "AMIRI",
+      "Hoodies & Knitwear"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 8,
+    "inStock": true,
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Wool"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1046,
+    "brand": "Fear of God",
+    "name": "Fear of God Signature Lounge Long Zip Hoodie Oversized Fit",
+    "category": "clothing",
+    "price": 94000,
+    "originalPrice": 162000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 490,
+    "image": "images/catalog/fear_of_god_1046_fear_of_god_signature_lounge.jpg",
+    "gender": "unisex",
+    "sku": "RW01892-0357-XXS",
+    "description": "The Signature Lounge Full Zip Hoodie is crafted from heavyweight 480GSM core fleece, offering a substantial feel with added warmth and structure to an oversized fit.",
+    "tags": [
+      "Batch 7",
+      "Fear of God",
+      "Hoodies & Knitwear"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 9,
+    "inStock": true,
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Navy"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1047,
+    "brand": "Represent",
+    "name": "Represent R Logo Oversize Sweater - Jet Black",
+    "category": "clothing",
+    "price": 72000,
+    "originalPrice": 124000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 507,
+    "image": "images/catalog/represent_1047_represent_r_logo_oversize_sw.jpg",
+    "gender": "men",
+    "sku": "5063467339934",
+    "description": "Introducing the R Logo Oversize Sweater in Jet Black, an oversized crew neck sweater crafted from 380gsm 100% cotton.",
+    "tags": [
+      "Batch 7",
+      "Represent",
+      "Hoodies & Knitwear"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 10,
+    "inStock": true,
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1048,
+    "brand": "Rhude",
+    "name": "Rhude CLASSIQUE ZIP UP HOODIE",
+    "category": "clothing",
+    "price": 204000,
+    "originalPrice": 352000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 524,
+    "image": "images/catalog/rhude_1048_rhude_classique_zip_up_hoodi.jpg",
+    "gender": "men",
+    "sku": "RHFW26HO15012-BWT-XS",
+    "description": "Heavyweight full-zip hoodie with Rhude classique logo embroidered on the front, with a clean back. Zipper closure with custom Rhude hardware. 100% COTTON",
+    "tags": [
+      "Batch 7",
+      "Rhude",
+      "Hoodies & Knitwear"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 11,
+    "inStock": true,
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1049,
+    "brand": "John Elliott",
+    "name": "John Elliott Overcast Fleece Frances Hoodie / Washed Oxblood",
+    "category": "clothing",
+    "price": 119000,
+    "originalPrice": 205000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 541,
+    "image": "images/catalog/john_elliott_1049_john_elliott_overcast_fleece.jpg",
+    "gender": "men",
+    "sku": "B309B491602A",
+    "description": "Boxy, cropped pullover hoodie with dropped shoulders, a kangaroo pocket, and rib-knit cuffs and hem. Made in Turkey. Crafted from 550 GSM fleece, Overcast is our heaviest offering in this category.",
+    "tags": [
+      "Batch 7",
+      "John Elliott",
+      "Hoodies & Knitwear"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 12,
+    "inStock": true,
+    "niche": "Hoodies & Knitwear",
+    "subcategory": "Hoodies & Knitwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Overcast Fleec",
+      "Overcast Fleec",
+      "Overcast Fleec",
+      "Overcast Fleec",
+      "Overcast Fleec",
+      "Overcast Fleec"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1050,
+    "brand": "Veronica Beard",
+    "name": "Veronica Beard Olivana Lace Tank Top",
+    "category": "clothing",
+    "price": 63000,
+    "originalPrice": 109000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 558,
+    "image": "images/catalog/veronica_beard_1050_veronica_beard_olivana_lace_.jpg",
+    "gender": "women",
+    "sku": "197787403558",
+    "description": "An easy tank top with a prairie-inspired feel. Cut from crisp, lightweight ramie—known for its breathable, linen-like feel—the Olivana top has a relaxed fit with a square neckline.",
+    "tags": [
+      "Batch 7",
+      "Veronica Beard",
+      "T-Shirts & Streetwear"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 13,
+    "inStock": true,
+    "niche": "T-Shirts & Streetwear",
+    "subcategory": "T-Shirts & Streetwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Blue Steel"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1051,
+    "brand": "Self-Portrait",
+    "name": "Self-Portrait Black Metallic Boucle Top",
+    "category": "clothing",
+    "price": 60000,
+    "originalPrice": 103000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 155,
+    "image": "images/catalog/self_portrait_1051_self_portrait_black_metallic.jpg",
+    "gender": "women",
+    "sku": "RS25-915T-B-UK04/US00",
+    "description": "A house signature refined to perfection, this top is cut from red tinsel thread bouclé for its soft structure. Cropped at the waist, pair with the matching skirt for date night or style with denim for the weekend.",
+    "tags": [
+      "Batch 7",
+      "Self-Portrait",
+      "T-Shirts & Streetwear"
+    ],
+    "isFeatured": true,
+    "badge": "trending",
+    "stock": 14,
+    "inStock": true,
+    "niche": "T-Shirts & Streetwear",
+    "subcategory": "T-Shirts & Streetwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "US 0",
+      "US 2",
+      "US 4",
+      "US 6",
+      "US 8",
+      "US 10"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1052,
+    "brand": "Club L London",
+    "name": "Club L London Eabha | Black One Shoulder Fitted Top with Fringe Detailing",
+    "category": "clothing",
+    "price": 60000,
+    "originalPrice": 103000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 172,
+    "image": "images/catalog/club_l_london_1052_club_l_london_eabha_black_on.jpg",
+    "gender": "women",
+    "sku": "CL13902000106",
+    "description": "The Eabha top puts a statement spin on a wardrobe staple in classic black. Cut to a figure-hugging silhouette, this mid-stretch style features an asymmetric one-shoulder neckline for a modern, sculptural feel.",
+    "tags": [
+      "Batch 7",
+      "Club L London",
+      "T-Shirts & Streetwear"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 15,
+    "inStock": true,
+    "niche": "T-Shirts & Streetwear",
+    "subcategory": "T-Shirts & Streetwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "US 2",
+      "US 4",
+      "US 6",
+      "US 8",
+      "US 10",
+      "US 12"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1053,
+    "brand": "Frame",
+    "name": "Frame Relaxed Pocket Tee -- Soft Taupe",
+    "category": "clothing",
+    "price": 52000,
+    "originalPrice": 90000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 189,
+    "image": "images/catalog/frame_1053_frame_relaxed_pocket_tee_sof.jpg",
+    "gender": "men",
+    "sku": "MP26JTE008-SFT1",
+    "description": "A lightweight everyday tee with a clean, relaxed feel. Crafted from soft cotton, with a classic crew neckline and chest pocket for subtle detail.",
+    "tags": [
+      "Batch 7",
+      "Frame",
+      "T-Shirts & Streetwear"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 16,
+    "inStock": true,
+    "niche": "T-Shirts & Streetwear",
+    "subcategory": "T-Shirts & Streetwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "SOFT TAUPE"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1054,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Lois T-shirt - T-shirt in cotton jersey (W)",
+    "category": "clothing",
+    "price": 82000,
+    "originalPrice": 141000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 206,
+    "image": "images/catalog/a_p_c_1054_a_p_c_lois_t_shirt_t_shirt_i.jpg",
+    "gender": "women",
+    "sku": "COHUF-M26510_LAA_XXS",
+    "description": "- Grey unisex short-sleeved T-shirt. - Straight fit. - Ribbed crew neck. - Tone-on-tone finishes. - Small “A.P.C.” logo printed on the front. - Made from 100% organically grown cotton.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "T-Shirts & Streetwear"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 17,
+    "inStock": true,
+    "niche": "T-Shirts & Streetwear",
+    "subcategory": "T-Shirts & Streetwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "LAA - Gray"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1055,
+    "brand": "Aime Leon Dore",
+    "name": "Aime Leon Dore ALD / Porsche Fleet Tee",
+    "category": "clothing",
+    "price": 52000,
+    "originalPrice": 90000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 223,
+    "image": "images/catalog/aime_leon_dore_1055_aime_leon_dore_ald_porsche_f.jpg",
+    "gender": "unisex",
+    "sku": "1120646",
+    "description": "Cut from cotton jersey, this Aimé Leon Dore & Porsche tee is printed with co-branded artwork at the chest and back.",
+    "tags": [
+      "Batch 7",
+      "Aime Leon Dore",
+      "T-Shirts & Streetwear"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 18,
+    "inStock": true,
+    "niche": "T-Shirts & Streetwear",
+    "subcategory": "T-Shirts & Streetwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "White"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1056,
+    "brand": "Casablanca",
+    "name": "Casablanca Black Art of Speed Long Sleeve T-Shirt",
+    "category": "clothing",
+    "price": 163000,
+    "originalPrice": 281000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 240,
+    "image": "images/catalog/casablanca_1056_casablanca_black_art_of_spee.jpg",
+    "gender": "men",
+    "sku": "5063820100287",
+    "description": "The Art of Speed long-sleeve t-shirt is a printed design crafted from Portuguese organic cotton, featuring the house’s artwork across the body and sleeves.",
+    "tags": [
+      "Batch 7",
+      "Casablanca",
+      "T-Shirts & Streetwear"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 8,
+    "inStock": true,
+    "niche": "T-Shirts & Streetwear",
+    "subcategory": "T-Shirts & Streetwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1057,
+    "brand": "Kith",
+    "name": "Kith St.Agni Tissue Jersey Top - Light Grey Melange",
+    "category": "clothing",
+    "price": 81000,
+    "originalPrice": 140000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 257,
+    "image": "images/catalog/kith_1057_kith_st_agni_tissue_jersey_t.jpg",
+    "gender": "unisex",
+    "sku": "14317631",
+    "description": "Lyocell Boat neck Cowl neck on the back Elasticated gathered hem Relaxed fit Style: stgr27-21536mgl Color: Light Grey Melange Material: 100% Lyocell",
+    "tags": [
+      "Batch 7",
+      "Kith",
+      "T-Shirts & Streetwear"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 9,
+    "inStock": true,
+    "niche": "T-Shirts & Streetwear",
+    "subcategory": "T-Shirts & Streetwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XXS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1058,
+    "brand": "AMIRI",
+    "name": "AMIRI WOMEN - WOMEN'S MA EMBROIDERED RIBBED TANK - Black",
+    "category": "clothing",
+    "price": 139000,
+    "originalPrice": 240000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 274,
+    "image": "images/catalog/amiri_1058_amiri_women_women_s_ma_embro.jpg",
+    "gender": "women",
+    "sku": "197916366709",
+    "description": "The cotton MA Embroidered Ribbed Tank is cut in a scoop neck silhouette and finished with the MA icon in contrast embroidery.",
+    "tags": [
+      "Batch 7",
+      "AMIRI",
+      "T-Shirts & Streetwear"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 10,
+    "inStock": true,
+    "niche": "T-Shirts & Streetwear",
+    "subcategory": "T-Shirts & Streetwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "COTTON"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1059,
+    "brand": "Fear of God",
+    "name": "Fear of God Tee Classic Fit",
+    "category": "clothing",
+    "price": 52000,
+    "originalPrice": 90000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 291,
+    "image": "images/catalog/fear_of_god_1059_fear_of_god_tee_classic_fit.jpg",
+    "gender": "unisex",
+    "sku": "RW01872-0357-XS",
+    "description": "The Classic Tee is crafted from midweight 100% cotton jersey, featuring a rib-knit crewneck and a classic fit in signature Fear of God relaxed proportions for everyday wear.",
+    "tags": [
+      "Batch 7",
+      "Fear of God",
+      "T-Shirts & Streetwear"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 11,
+    "inStock": true,
+    "niche": "T-Shirts & Streetwear",
+    "subcategory": "T-Shirts & Streetwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Navy"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1060,
+    "brand": "Veronica Beard",
+    "name": "Veronica Beard Bram Silk Mini Dress",
+    "category": "clothing",
+    "price": 93000,
+    "originalPrice": 160000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 308,
+    "image": "images/catalog/veronica_beard_1060_veronica_beard_bram_silk_min.jpg",
+    "gender": "women",
+    "sku": "197787368710",
+    "description": "A flirty mini with day-to-night versatility. Crafted from airy silk georgette, the Bram dress features an intricate custom paisley print in soft beige and pink.",
+    "tags": [
+      "Batch 7",
+      "Veronica Beard",
+      "Dresses & Eveningwear"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 12,
+    "inStock": true,
+    "niche": "Dresses & Eveningwear",
+    "subcategory": "Dresses & Eveningwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Stone Khaki Mu",
+      "Stone Khaki Mu",
+      "Stone Khaki Mu",
+      "Stone Khaki Mu",
+      "Stone Khaki Mu",
+      "Stone Khaki Mu"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1061,
+    "brand": "Self-Portrait",
+    "name": "Self-Portrait Black Taffeta Embellished Trim Mini Dress",
+    "category": "clothing",
+    "price": 72000,
+    "originalPrice": 124000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 325,
+    "image": "images/catalog/self_portrait_1061_self_portrait_black_taffeta_.jpg",
+    "gender": "women",
+    "sku": "AW25-061S-B-UK04/US00",
+    "description": "Clean lines meet party-ready shine in the shift silhouette of this LBD, which unites the soft sheen of taffeta with oversized diamanté trims. Add our statement jewellery for a night to remember.",
+    "tags": [
+      "Batch 7",
+      "Self-Portrait",
+      "Dresses & Eveningwear"
+    ],
+    "isFeatured": true,
+    "badge": "new",
+    "stock": 13,
+    "inStock": true,
+    "niche": "Dresses & Eveningwear",
+    "subcategory": "Dresses & Eveningwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "US 0",
+      "US 2",
+      "US 4",
+      "US 6",
+      "US 8",
+      "US 10"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1062,
+    "brand": "Club L London",
+    "name": "Club L London Ali | Lemon Jersey Sweetheart Maxi Dress With Gathered Detailing And Sash",
+    "category": "clothing",
+    "price": 79000,
+    "originalPrice": 136000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 342,
+    "image": "images/catalog/club_l_london_1062_club_l_london_ali_lemon_jers.jpg",
+    "gender": "women",
+    "sku": "CL13628212104",
+    "description": "Make an effortlessly chic statement in our latest gown, Ali . Crafted in a rich lemon hue of our premium stretch jersey, this maxi dress elegantly skims over your curves.",
+    "tags": [
+      "Batch 7",
+      "Club L London",
+      "Dresses & Eveningwear"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 14,
+    "inStock": true,
+    "niche": "Dresses & Eveningwear",
+    "subcategory": "Dresses & Eveningwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "US 0",
+      "US 2",
+      "US 4",
+      "US 6",
+      "US 8",
+      "US 10"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1063,
+    "brand": "Frame",
+    "name": "Frame The Silk Scoop Neck Dress -- Dark Gold",
+    "category": "clothing",
+    "price": 287000,
+    "originalPrice": 495000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 359,
+    "image": "images/catalog/frame_1063_frame_the_silk_scoop_neck_dr.jpg",
+    "gender": "women",
+    "sku": "WP27WDR021-DKGL",
+    "description": "THE SILK SCOOP NECK DRESS",
+    "tags": [
+      "Batch 7",
+      "Frame",
+      "Dresses & Eveningwear"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 15,
+    "inStock": true,
+    "niche": "Dresses & Eveningwear",
+    "subcategory": "Dresses & Eveningwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XXS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1064,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Aria Dress - Wool dress",
+    "category": "clothing",
+    "price": 206000,
+    "originalPrice": 355000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 376,
+    "image": "images/catalog/a_p_c_1064_a_p_c_aria_dress_wool_dress.jpg",
+    "gender": "women",
+    "sku": "WVBEU-F35338_IAK_34",
+    "description": "- Dress in 100% virgin wool with thin straps. - Straight fit. - Square neckline. - Slightly flared silhouette. - Above-the-knee length.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "Dresses & Eveningwear"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 16,
+    "inStock": true,
+    "niche": "Dresses & Eveningwear",
+    "subcategory": "Dresses & Eveningwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "IAK - Dark nav",
+      "IAK - Dark nav",
+      "IAK - Dark nav",
+      "IAK - Dark nav",
+      "IAK - Dark nav"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1065,
+    "brand": "Kith",
+    "name": "Kith St.Agni Tissue Jersey Skirt - Light Grey Melange",
+    "category": "clothing",
+    "price": 110000,
+    "originalPrice": 190000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 393,
+    "image": "images/catalog/kith_1065_kith_st_agni_tissue_jersey_s.jpg",
+    "gender": "women",
+    "sku": "14317640",
+    "description": "Lyocell Wide yoke waistband Raw hem Gathered construction Low-rise relaxed fit Style: stgr27-26514mgl Color: Light Grey Melange Material: 100% Lyocell",
+    "tags": [
+      "Batch 7",
+      "Kith",
+      "Dresses & Eveningwear"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 17,
+    "inStock": true,
+    "niche": "Dresses & Eveningwear",
+    "subcategory": "Dresses & Eveningwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XXS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1066,
+    "brand": "Veronica Beard",
+    "name": "Veronica Beard Chester Gingham Mini Dress",
+    "category": "clothing",
+    "price": 72000,
+    "originalPrice": 124000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 410,
+    "image": "images/catalog/veronica_beard_1066_veronica_beard_chester_gingh.jpg",
+    "gender": "women",
+    "sku": "197787367591",
+    "description": "A sunny day staple, the Chester mini dress is crafted from premium stretch cotton seersucker in brown-and-blue gingham.",
+    "tags": [
+      "Batch 7",
+      "Veronica Beard",
+      "Dresses & Eveningwear"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 18,
+    "inStock": true,
+    "niche": "Dresses & Eveningwear",
+    "subcategory": "Dresses & Eveningwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Acorn Multi"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1067,
+    "brand": "Self-Portrait",
+    "name": "Self-Portrait Black Viscose Knit Cut Out Maxi Dress",
+    "category": "clothing",
+    "price": 96000,
+    "originalPrice": 166000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 427,
+    "image": "images/catalog/self_portrait_1067_self_portrait_black_viscose_.jpg",
+    "gender": "women",
+    "sku": "SC25-007X-B-XS",
+    "description": "Simple yet striking, this black knit maxi dress packs a mighty punch with its elegant long sleeves and plunging backless design. Show off its high neckline with a pair of our statement earrings.",
+    "tags": [
+      "Batch 7",
+      "Self-Portrait",
+      "Dresses & Eveningwear"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 8,
+    "inStock": true,
+    "niche": "Dresses & Eveningwear",
+    "subcategory": "Dresses & Eveningwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1068,
+    "brand": "Club L London",
+    "name": "Club L London Avessia | Black Satin Round-Neckline Maxi Dress With Sheer-Detailing",
+    "category": "clothing",
+    "price": 77000,
+    "originalPrice": 133000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 444,
+    "image": "images/catalog/club_l_london_1068_club_l_london_avessia_black_.jpg",
+    "gender": "women",
+    "sku": "CL13771300106",
+    "description": "Avessia is a striking maxi dress with an effortlessly elegant feel and a beautifully modern finish.",
+    "tags": [
+      "Batch 7",
+      "Club L London",
+      "Dresses & Eveningwear"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 9,
+    "inStock": true,
+    "niche": "Dresses & Eveningwear",
+    "subcategory": "Dresses & Eveningwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "US 2",
+      "US 4",
+      "US 6",
+      "US 8",
+      "US 10",
+      "US 12"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1069,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Evy dress",
+    "category": "clothing",
+    "price": 148000,
+    "originalPrice": 255000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 461,
+    "image": "images/catalog/a_p_c_1069_a_p_c_evy_dress.jpg",
+    "gender": "women",
+    "sku": "COHNE-F35281_KAV_34",
+    "description": "- Straight cut. - Below-knee length. - Classic collar. - Closes with faux horn buttons. - Two buttoned flap pockets on the chest. - Removable self belt. - 100% organic cotton.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "Dresses & Eveningwear"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 10,
+    "inStock": true,
+    "niche": "Dresses & Eveningwear",
+    "subcategory": "Dresses & Eveningwear",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "KAV - Sage gre",
+      "KAV - Sage gre",
+      "KAV - Sage gre",
+      "KAV - Sage gre",
+      "KAV - Sage gre"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1070,
+    "brand": "Veronica Beard",
+    "name": "Veronica Beard Harley Arc-Leg Jean",
+    "category": "clothing",
+    "price": 52000,
+    "originalPrice": 90000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 478,
+    "image": "images/catalog/veronica_beard_1070_veronica_beard_harley_arc_le.jpg",
+    "gender": "women",
+    "sku": "197787353211",
+    "description": "The arc jean—perfected. Expertly crafted in LA from Italian stretch denim, the Harley features a cropped barrel leg with curved side seams for a modern bowed silhouette.",
+    "tags": [
+      "Batch 7",
+      "Veronica Beard",
+      "Trousers & Denim"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 11,
+    "inStock": true,
+    "niche": "Trousers & Denim",
+    "subcategory": "Trousers & Denim",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Big Splash"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1071,
+    "brand": "Self-Portrait",
+    "name": "Self-Portrait Black Stretch Crepe Lace Short",
+    "category": "clothing",
+    "price": 52000,
+    "originalPrice": 90000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 495,
+    "image": "images/catalog/self_portrait_1071_self_portrait_black_stretch_.jpg",
+    "gender": "women",
+    "sku": "SS25-155PA-B-UK04/US00",
+    "description": "We love short shorts, and this pair, cut from black stretch crepe, is made to party. With fitted belt loops and lace trims, pair with a statement top and heels to set the dancefloor on fire.",
+    "tags": [
+      "Batch 7",
+      "Self-Portrait",
+      "Trousers & Denim"
+    ],
+    "isFeatured": true,
+    "badge": "trending",
+    "stock": 12,
+    "inStock": true,
+    "niche": "Trousers & Denim",
+    "subcategory": "Trousers & Denim",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "US 0",
+      "US 2",
+      "US 4",
+      "US 6",
+      "US 8",
+      "US 10"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1072,
+    "brand": "Club L London",
+    "name": "Club L London Lalia | Cream High Rise Wide Leg Trousers",
+    "category": "clothing",
+    "price": 89000,
+    "originalPrice": 153000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 512,
+    "image": "images/catalog/club_l_london_1072_club_l_london_lalia_cream_hi.jpg",
+    "gender": "women",
+    "sku": "CL13827911106",
+    "description": "The Lalia trousers are crafted from premium stretch crepe in a timeless cream hue. Designed with a contemporary barrel-leg silhouette, this tailored style offers a structured yet fluid finish.",
+    "tags": [
+      "Batch 7",
+      "Club L London",
+      "Trousers & Denim"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 13,
+    "inStock": true,
+    "niche": "Trousers & Denim",
+    "subcategory": "Trousers & Denim",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "US 2",
+      "US 4",
+      "US 6",
+      "US 8",
+      "US 10",
+      "US 12"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1073,
+    "brand": "Frame",
+    "name": "Frame The Plaza Pant -- Cedar Moss Check",
+    "category": "clothing",
+    "price": 239000,
+    "originalPrice": 412000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 529,
+    "image": "images/catalog/frame_1073_frame_the_plaza_pant_cedar_m.jpg",
+    "gender": "women",
+    "sku": "WP27WPA005-CDMC",
+    "description": "Frame The Plaza Pant -- Cedar Moss Check crafted with signature house tailoring, premium textile construction, and verifiable boutique provenance.",
+    "tags": [
+      "Batch 7",
+      "Frame",
+      "Trousers & Denim"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 14,
+    "inStock": true,
+    "niche": "Trousers & Denim",
+    "subcategory": "Trousers & Denim",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Cedar Moss Che",
+      "Cedar Moss Che",
+      "Cedar Moss Che",
+      "Cedar Moss Che",
+      "Cedar Moss Che",
+      "Cedar Moss Che"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1074,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Dylan Pants - Wool pants",
+    "category": "clothing",
+    "price": 264000,
+    "originalPrice": 455000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 546,
+    "image": "images/catalog/a_p_c_1074_a_p_c_dylan_pants_wool_pants.jpg",
+    "gender": "men",
+    "sku": "WVBEU-H08024_IAK_44",
+    "description": "- Straight fit. - Mid-rise waist. - Faux horn button. - Two side pockets and two buttoned back pockets.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "Trousers & Denim"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 15,
+    "inStock": true,
+    "niche": "Trousers & Denim",
+    "subcategory": "Trousers & Denim",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "IAK - Dark nav",
+      "IAK - Dark nav",
+      "IAK - Dark nav",
+      "IAK - Dark nav",
+      "IAK - Dark nav",
+      "IAK - Dark nav"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1075,
+    "brand": "Aime Leon Dore",
+    "name": "Aime Leon Dore Wool Officer Pant",
+    "category": "clothing",
+    "price": 168000,
+    "originalPrice": 290000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 563,
+    "image": "images/catalog/aime_leon_dore_1075_aime_leon_dore_wool_officer_.jpg",
+    "gender": "unisex",
+    "sku": "1103038",
+    "description": "Cut from a felted wool blend in a straight fit, these officer trousers are finished with branded faux horn buttons.",
+    "tags": [
+      "Batch 7",
+      "Aime Leon Dore",
+      "Trousers & Denim"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 16,
+    "inStock": true,
+    "niche": "Trousers & Denim",
+    "subcategory": "Trousers & Denim",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Sky Captain"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1076,
+    "brand": "Casablanca",
+    "name": "Casablanca Gothic Baseball Short Sleeve Shirt",
+    "category": "clothing",
+    "price": 379000,
+    "originalPrice": 653000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 160,
+    "image": "images/catalog/casablanca_1076_casablanca_gothic_baseball_s.jpg",
+    "gender": "men",
+    "sku": "5056733985010",
+    "description": "The Gothic baseball shirt is a short-sleeve design crafted from satin fabric and features the house's Casablanca logo.",
+    "tags": [
+      "Batch 7",
+      "Casablanca",
+      "Trousers & Denim"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 17,
+    "inStock": true,
+    "niche": "Trousers & Denim",
+    "subcategory": "Trousers & Denim",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XXS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1077,
+    "brand": "Kith",
+    "name": "Kith St.Agni Silk Twill Everyday Cuffed Pant - Black",
+    "category": "clothing",
+    "price": 288000,
+    "originalPrice": 497000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 177,
+    "image": "images/catalog/kith_1077_kith_st_agni_silk_twill_ever.jpg",
+    "gender": "unisex",
+    "sku": "14317649",
+    "description": "Silk Elasticated waistband Slash pockets on the front Button closure on the hem Mid-rise balloon-leg fit Style: stgr27-27474blk Color: Black Material: 100% Silk",
+    "tags": [
+      "Batch 7",
+      "Kith",
+      "Trousers & Denim"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 18,
+    "inStock": true,
+    "niche": "Trousers & Denim",
+    "subcategory": "Trousers & Denim",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "XXS",
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1078,
+    "brand": "AMIRI",
+    "name": "AMIRI GARMENT DYE TROUSER - Dark Earth",
+    "category": "clothing",
+    "price": 427000,
+    "originalPrice": 736000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 194,
+    "image": "images/catalog/amiri_1078_amiri_garment_dye_trouser_da.jpg",
+    "gender": "men",
+    "sku": "197916976625",
+    "description": "Pre-Spring 2027 men's silhouettes mimic true vintage rediscovered from former eras. The Garment Dye Trouser in cotton is designed with welt and back patch pockets, a hammer loop, and button fly closure.",
+    "tags": [
+      "Batch 7",
+      "AMIRI",
+      "Trousers & Denim"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 8,
+    "inStock": true,
+    "niche": "Trousers & Denim",
+    "subcategory": "Trousers & Denim",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Cotton"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1079,
+    "brand": "Fear of God",
+    "name": "Fear of God Signature Classic Short",
+    "category": "clothing",
+    "price": 53000,
+    "originalPrice": 91000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 211,
+    "image": "images/catalog/fear_of_god_1079_fear_of_god_signature_classi.jpg",
+    "gender": "unisex",
+    "sku": "RW02147-0357-XXS",
+    "description": "The Classic Sweatshort is crafted from core fleece in classic relaxed Essentials proportions.",
+    "tags": [
+      "Batch 7",
+      "Fear of God",
+      "Trousers & Denim"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 9,
+    "inStock": true,
+    "niche": "Trousers & Denim",
+    "subcategory": "Trousers & Denim",
+    "material": "Tailored Luxury Textile Blend",
+    "fit": "Modern Designer Fit",
+    "sizes": [
+      "Navy"
+    ],
+    "color": "Signature Archive"
+  },
+  {
+    "id": 1080,
+    "brand": "Creed",
+    "name": "Creed Virgin Island Water",
+    "category": "perfumes",
+    "price": 173000,
+    "originalPrice": 298000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 228,
+    "image": "images/catalog/creed_1080_creed_virgin_island_water.jpg",
+    "gender": "unisex",
+    "sku": "1105062",
+    "description": "Virgin Island Water is a fresh and uplifting fragrance that captures the warmth and sunlit splendour of the Caribbean with zesty citrus notes and creamy coconut.",
+    "tags": [
+      "Batch 7",
+      "Creed",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 10,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Bergamot, Precious Woods, Ambergris, Floral Heart"
+  },
+  {
+    "id": 1081,
+    "brand": "Creed",
+    "name": "Creed Aventus Édition Artisanale",
+    "category": "perfumes",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 245,
+    "image": "images/catalog/creed_1081_creed_aventus_dition_artisan.jpg",
+    "gender": "unisex",
+    "sku": "9036069",
+    "description": "The Aventus Édition Artisanale is an exceptional collector’s piece, limited to just 500 editions.",
+    "tags": [
+      "Batch 7",
+      "Creed",
+      "Eau de Parfum"
+    ],
+    "isFeatured": true,
+    "badge": "new",
+    "stock": 11,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Bergamot, Precious Woods, Ambergris, Floral Heart"
+  },
+  {
+    "id": 1082,
+    "brand": "Diptyque",
+    "name": "Diptyque Orphéon Eau de Parfum 75ml",
+    "category": "perfumes",
+    "price": 125000,
+    "originalPrice": 216000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 262,
+    "image": "images/catalog/diptyque_1082_diptyque_orph_on_eau_de_parf.jpg",
+    "gender": "unisex",
+    "sku": "ORPHP75C",
+    "description": "Warm tonka bean, deep cedarwood, luminous jasmine, and crisp juniper berries celebrate Diptyque's iconic Parisian Saint-Germain heritage.",
+    "tags": [
+      "Batch 7",
+      "Diptyque",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 12,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Juniper Berry, Cedarwood, Tonka Bean, Jasmine"
+  },
+  {
+    "id": 1083,
+    "brand": "Creed",
+    "name": "Creed Royal Water",
+    "category": "perfumes",
+    "price": 173000,
+    "originalPrice": 298000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 279,
+    "image": "images/catalog/creed_1083_creed_royal_water.jpg",
+    "gender": "unisex",
+    "sku": "1105036",
+    "description": "Capturing an invigorating freshness imbued with regal elegance, Royal Water is an effortlessly clean, citrus creation.",
+    "tags": [
+      "Batch 7",
+      "Creed",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 13,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Bergamot, Precious Woods, Ambergris, Floral Heart"
+  },
+  {
+    "id": 1084,
+    "brand": "Tom Ford",
+    "name": "Tom Ford Jasmin Rouge Eau de Parfum 50ml",
+    "category": "perfumes",
+    "price": 195000,
+    "originalPrice": 335000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 296,
+    "image": "images/catalog/tom_ford_1084_jasmin_rouge_edp.jpg",
+    "gender": "women",
+    "sku": "T0WT01",
+    "description": "Voluptuous, spiced floral Eau de Parfum pairing luminous jasmine sambac sepals with fiery ginger, cardamom, cinnamon, and warm labdanum resin.",
+    "tags": [
+      "Batch 7",
+      "Tom Ford",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 14,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "50 ml / 1.7 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Spiced Ginger, Cardamom, Jasmine Sambac, Labdanum, Amber"
+  },
+  {
+    "id": 1085,
+    "brand": "Diptyque",
+    "name": "Diptyque Philosykos Eau de Parfum 75ml",
+    "category": "perfumes",
+    "price": 125000,
+    "originalPrice": 216000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 313,
+    "image": "images/catalog/diptyque_1085_diptyque_philosykos_eau_de_p.jpg",
+    "gender": "unisex",
+    "sku": "PHILOP75CV1",
+    "description": "An ode to the entire Greek fig tree—sun-warmed green fig leaves, milky sap, crushed wood bark, and white cedar depth.",
+    "tags": [
+      "Batch 7",
+      "Diptyque",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 15,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Fig Leaves, Fig Tree Sap, White Cedar, Black Pepper"
+  },
+  {
+    "id": 1086,
+    "brand": "Creed",
+    "name": "Creed Absolu Aventus",
+    "category": "perfumes",
+    "price": 216000,
+    "originalPrice": 372000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 330,
+    "image": "images/catalog/creed_1086_creed_absolu_aventus.jpg",
+    "gender": "unisex",
+    "sku": "1105090",
+    "description": "Absolu Aventus is the most intense expression of Aventus, honoring its bergamot and pineapple accord yet revealing new warmth with cardamom and labdanum.",
+    "tags": [
+      "Batch 7",
+      "Creed",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 16,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Bergamot, Precious Woods, Ambergris, Floral Heart"
+  },
+  {
+    "id": 1087,
+    "brand": "Tom Ford",
+    "name": "Tom Ford Tobacco Vanille Parfum",
+    "category": "perfumes",
+    "price": 193000,
+    "originalPrice": 333000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 347,
+    "image": "images/catalog/tom_ford_1087_tom_ford_tobacco_vanille_par.jpg",
+    "gender": "unisex",
+    "sku": "T54S01",
+    "description": "A parfum that amplifies the enduring legacy of Tobacco Vanille. Amber, spice and orange bitter nuances are reinvigorated with the introduction of fine oakwood extract and the smooth depth of a whiskey cask accord.",
+    "tags": [
+      "Batch 7",
+      "Tom Ford",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 17,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Bergamot, Precious Woods, Ambergris, Floral Heart"
+  },
+  {
+    "id": 1088,
+    "brand": "Tom Ford",
+    "name": "Tom Ford Tobacco Chocolat Eau de Parfum",
+    "category": "perfumes",
+    "price": 144000,
+    "originalPrice": 248000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 364,
+    "image": "images/catalog/tom_ford_1088_tom_ford_tobacco_chocolat_ea.jpg",
+    "gender": "unisex",
+    "sku": "T4Q901",
+    "description": "An amber gourmand fragrance that features the exclusive cocoa smoke™ accord, a co-distillation that melds the scents of rich, addictive cocoa and earthy tobacco with the bright citrus light of orange essence.",
+    "tags": [
+      "Batch 7",
+      "Tom Ford",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 18,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Bergamot, Precious Woods, Ambergris, Floral Heart"
+  },
+  {
+    "id": 1089,
+    "brand": "Tom Ford",
+    "name": "Tom Ford Soleil Blanc Eau de Parfum",
+    "category": "perfumes",
+    "price": 144000,
+    "originalPrice": 248000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 381,
+    "image": "images/catalog/tom_ford_1089_tom_ford_soleil_blanc_eau_de.jpg",
+    "gender": "unisex",
+    "sku": "T3T001",
+    "description": "Soleil Blanc exudes the unapologetic pursuit of sun and luxury, capturing the warm, sun-lit aura of remote beaches in this addictive solar floral amber and coco de mer accord -infused fragrance.",
+    "tags": [
+      "Batch 7",
+      "Tom Ford",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 8,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Bergamot, Precious Woods, Ambergris, Floral Heart"
+  },
+  {
+    "id": 1090,
+    "brand": "Tom Ford",
+    "name": "Tom Ford Santal Blush Eau de Parfum",
+    "category": "perfumes",
+    "price": 144000,
+    "originalPrice": 248000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 398,
+    "image": "images/catalog/tom_ford_1090_tom_ford_santal_blush_eau_de.jpg",
+    "gender": "unisex",
+    "sku": "TCRC01",
+    "description": "A textured fusion celebrating sandalwood, Santal Blush presents exotic spices enhanced with luxe ylang-ylang, warm cinnamon, and sumptuous woods—seducing with modern, second-skin warmth.",
+    "tags": [
+      "Batch 7",
+      "Tom Ford",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 9,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Bergamot, Precious Woods, Ambergris, Floral Heart"
+  },
+  {
+    "id": 1091,
+    "brand": "Tom Ford",
+    "name": "Tom Ford Ombré Leather Reserve",
+    "category": "perfumes",
+    "price": 98000,
+    "originalPrice": 169000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 415,
+    "image": "images/catalog/tom_ford_1091_tom_ford_ombr_leather_reserv.jpg",
+    "gender": "unisex",
+    "sku": "T4Q301",
+    "description": "The journey into the untamed landscape of the high desert begins with the mesmerizing beauty of the silver juniper ScentTrek™ — new to Reserve.",
+    "tags": [
+      "Batch 7",
+      "Tom Ford",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 10,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Bergamot, Precious Woods, Ambergris, Floral Heart"
+  },
+  {
+    "id": 1092,
+    "brand": "Tom Ford",
+    "name": "Tom Ford Eau De Grey Vetiver Eau De Toilette",
+    "category": "perfumes",
+    "price": 75000,
+    "originalPrice": 129000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 432,
+    "image": "images/catalog/tom_ford_1092_tom_ford_eau_de_grey_vetiver.jpg",
+    "gender": "unisex",
+    "sku": "T3S301",
+    "description": "Eau de Grey Vetiver embodies the modern grey suit – a lightweight, breathable air of citrus woody elegance. Grapefruit and green bergamot notes layer over velvety iris threaded with the scent of artemisia.",
+    "tags": [
+      "Batch 7",
+      "Tom Ford",
+      "Eau de Toilette"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 11,
+    "inStock": true,
+    "subcategory": "Eau de Toilette",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Toilette",
+    "notes": "Bergamot, Precious Woods, Ambergris, Floral Heart"
+  },
+  {
+    "id": 1093,
+    "brand": "Tom Ford",
+    "name": "Tom Ford Soleil Blanc Parfum",
+    "category": "perfumes",
+    "price": 193000,
+    "originalPrice": 333000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 449,
+    "image": "images/catalog/tom_ford_1093_tom_ford_soleil_blanc_parfum.jpg",
+    "gender": "unisex",
+    "sku": "TE9101",
+    "description": "In the world of Soleil, the sun never sets. The heat of endless summer lingers on the skin and wears long into the night.",
+    "tags": [
+      "Batch 7",
+      "Tom Ford",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 12,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Bergamot, Precious Woods, Ambergris, Floral Heart"
+  },
+  {
+    "id": 1094,
+    "brand": "Creed",
+    "name": "Creed Queen of Silk Eau de Parfum 75ml",
+    "category": "perfumes",
+    "price": 215000,
+    "originalPrice": 370000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 466,
+    "image": "images/catalog/creed_1094_queen_of_silk.jpg",
+    "gender": "women",
+    "sku": "1103074",
+    "description": "A hypnotic floral-amber tapestry weaving Chinese osmanthus, saffron, and tuberose over warm Madagascan vanilla and smoky Javanese patchouli.",
+    "tags": [
+      "Batch 7",
+      "Creed",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 13,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Osmanthus, Saffron, Tuberose, Patchouli, Madagascar Vanilla"
+  },
+  {
+    "id": 1095,
+    "brand": "Creed",
+    "name": "Creed Carmina Eau de Parfum 75ml",
+    "category": "perfumes",
+    "price": 215000,
+    "originalPrice": 370000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 483,
+    "image": "images/catalog/creed_1095_carmina.jpg",
+    "gender": "women",
+    "sku": "1103073",
+    "description": "Sensual floral-amber elegance bursting with succulent black cherry, Rose de Mai, smoky frankincense, and velvety cashmere wood.",
+    "tags": [
+      "Batch 7",
+      "Creed",
+      "Eau de Parfum"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 14,
+    "inStock": true,
+    "subcategory": "Eau de Parfum",
+    "volume": "75 ml / 2.5 fl.oz",
+    "concentration": "Eau de Parfum",
+    "notes": "Black Cherry, Pink Pepper, Rose de Mai, Violet, Cashmere Wood"
+  },
+  {
+    "id": 1099,
+    "brand": "Nixon",
+    "name": "Nixon blink-182 Time Teller Chrono - Silver / TOYPAJ",
+    "category": "watches",
+    "price": 132000,
+    "originalPrice": 228000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 551,
+    "image": "images/catalog/nixon_1099_nixon_blink_182_time_teller_.jpg",
+    "gender": "men",
+    "sku": "A1487-5447-00",
+    "description": "This limited edition Time Teller Chrono won't be around for long.",
+    "tags": [
+      "Batch 7",
+      "Nixon",
+      "watches"
+    ],
+    "isFeatured": true,
+    "badge": "trending",
+    "stock": 18,
+    "inStock": true,
+    "movement": "Chronograph",
+    "caseDiameter": "41 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1100,
+    "brand": "Shinola",
+    "name": "Shinola Runwell Chronograph Watch - Black/Black Leather",
+    "category": "watches",
+    "price": 450000,
+    "originalPrice": 776000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 148,
+    "image": "images/catalog/shinola_1100_shinola_runwell_chronograph_.jpg",
+    "gender": "men",
+    "sku": "S0130103315-1-BLK-47-U",
+    "description": "Versatility is the name of its game. This 47mm Runwell Chronograph Watch pairs a titanium case with a bold black dial, punctuated by two sub dials and a calendar aperture.",
+    "tags": [
+      "Batch 7",
+      "Shinola",
+      "watches"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 8,
+    "inStock": true,
+    "movement": "Chronograph",
+    "caseDiameter": "41 mm",
+    "strapMaterial": "Genuine Leather",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1101,
+    "brand": "Shinola",
+    "name": "Shinola Birdy Day & Night Watch - White Mother of Pearl",
+    "category": "watches",
+    "price": 243000,
+    "originalPrice": 419000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 165,
+    "image": "images/catalog/shinola_1101_shinola_birdy_day_night_watc.jpg",
+    "gender": "women",
+    "sku": "S0120273128-1-WHTMOP-3",
+    "description": "Hand-built from the finest components in the world, this 38mm Birdy Day & Night features a bold mother of pearl dial with a day and night phase window and coin edge detailing.",
+    "tags": [
+      "Batch 7",
+      "Shinola",
+      "watches"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 9,
+    "inStock": true,
+    "movement": "Quartz",
+    "caseDiameter": "34 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1102,
+    "brand": "Shinola",
+    "name": "Shinola Bixby Watch - Light Silver",
+    "category": "watches",
+    "price": 190000,
+    "originalPrice": 328000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 182,
+    "image": "images/catalog/shinola_1102_shinola_bixby_watch_light_si.jpg",
+    "gender": "men",
+    "sku": "S0120250992-1-LTSIL-29",
+    "description": "The Bixby was meticulously and thoughtfully designed to harken back to classic rectangular watches of horological history.",
+    "tags": [
+      "Batch 7",
+      "Shinola",
+      "watches"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 10,
+    "inStock": true,
+    "movement": "Quartz",
+    "caseDiameter": "41 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1103,
+    "brand": "Autodromo",
+    "name": "Autodromo barchetta automatic",
+    "category": "watches",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 199,
+    "image": "images/catalog/autodromo_1103_autodromo_barchetta_automati.jpg",
+    "gender": "men",
+    "sku": "BP-011-Y",
+    "description": "An all new dress watch with classic Autodromo design cues inspired by 1950s sporting elegance and open road racing cars of the era. Swiss Made.",
+    "tags": [
+      "Batch 7",
+      "Autodromo",
+      "watches"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 11,
+    "inStock": true,
+    "movement": "Automatic",
+    "caseDiameter": "41 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1104,
+    "brand": "Autodromo",
+    "name": "Autodromo group c turbo sport",
+    "category": "watches",
+    "price": 216000,
+    "originalPrice": 372000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 216,
+    "image": "images/catalog/autodromo_1104_autodromo_group_c_turbo_spor.jpg",
+    "gender": "men",
+    "sku": "BP-010-C",
+    "description": "The digital watch you dreamed of as a kid --built for the adult you are today. Fun and colorful with unexpected heft and premium finishing. Inspired by Group C endurance race cars of the 1980s and 1990s.",
+    "tags": [
+      "Batch 7",
+      "Autodromo",
+      "watches"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 12,
+    "inStock": true,
+    "movement": "Quartz",
+    "caseDiameter": "41 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1105,
+    "brand": "Autodromo",
+    "name": "Autodromo perforated leather driving gloves",
+    "category": "accessories",
+    "price": 75000,
+    "originalPrice": 129000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 233,
+    "image": "images/catalog/autodromo_1105_autodromo_perforated_leather.jpg",
+    "gender": "men",
+    "sku": "DG-002-OS",
+    "description": "To determine your correct glove size, measure the circumference of your hand at its widest point by wrapping a measuring tape around your open palm, across the knuckles as shown below.",
+    "tags": [
+      "Batch 7",
+      "Autodromo",
+      "watches"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 13,
+    "inStock": true,
+    "subcategory": "Driving Gloves",
+    "material": "Perforated Italian Lambskin Leather",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ]
+  },
+  {
+    "id": 1106,
+    "brand": "Cult Gaia",
+    "name": "Cult Gaia HERA NANO RHINESTONE SHOULDER BAG - TIERRA",
+    "category": "bags",
+    "price": 239000,
+    "originalPrice": 412000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 250,
+    "image": "images/catalog/cult_gaia_1106_cult_gaia_hera_nano_rhinesto.jpg",
+    "gender": "women",
+    "sku": "SH2086MSCHPOS",
+    "description": "The Hera Shoulder, now available in an even smaller Nano.",
+    "tags": [
+      "Batch 7",
+      "Cult Gaia",
+      "Designer Bags"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 14,
+    "inStock": true,
+    "subcategory": "Designer Bags",
+    "material": "Full-Grain Calfskin & Sculptural Hardware",
+    "hardware": "Brushed Signature Hardware",
+    "sizes": [
+      "26 x 18 x 9 cm"
+    ],
+    "color": "Signature Neutral"
+  },
+  {
+    "id": 1107,
+    "brand": "Cult Gaia",
+    "name": "Cult Gaia AZARIAH SHOULDER BAG - BLACK",
+    "category": "bags",
+    "price": 273000,
+    "originalPrice": 471000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 267,
+    "image": "images/catalog/cult_gaia_1107_cult_gaia_azariah_shoulder_b.jpg",
+    "gender": "women",
+    "sku": "HB1919LR3088BLKOS",
+    "description": "A smooth leather shoulder bag defined by its curved flap silhouette and finished with a sculptural gold-toned twist handle.",
+    "tags": [
+      "Batch 7",
+      "Cult Gaia",
+      "Designer Bags"
+    ],
+    "isFeatured": true,
+    "badge": "trending",
+    "stock": 15,
+    "inStock": true,
+    "subcategory": "Designer Bags",
+    "material": "Full-Grain Calfskin & Sculptural Hardware",
+    "hardware": "Brushed Signature Hardware",
+    "sizes": [
+      "26 x 18 x 9 cm"
+    ],
+    "color": "Signature Neutral"
+  },
+  {
+    "id": 1108,
+    "brand": "Cult Gaia",
+    "name": "Cult Gaia FIONA TOTE - SHELL STRIPE",
+    "category": "bags",
+    "price": 287000,
+    "originalPrice": 495000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 284,
+    "image": "images/catalog/cult_gaia_1108_cult_gaia_fiona_tote_shell_s.jpg",
+    "gender": "women",
+    "sku": "HDBTT1154RF4105SHSOS",
+    "description": "A fringed tote in natural Japanese raffia with a wooden handle. — Raffia with fringe detail — Bohemian charm — Natural wood hardware — True day bag size",
+    "tags": [
+      "Batch 7",
+      "Cult Gaia",
+      "Designer Bags"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 16,
+    "inStock": true,
+    "subcategory": "Designer Bags",
+    "material": "Full-Grain Calfskin & Sculptural Hardware",
+    "hardware": "Brushed Signature Hardware",
+    "sizes": [
+      "26 x 18 x 9 cm"
+    ],
+    "color": "Signature Neutral"
+  },
+  {
+    "id": 1109,
+    "brand": "Cult Gaia",
+    "name": "Cult Gaia FIONA TOTE - NATURAL",
+    "category": "bags",
+    "price": 287000,
+    "originalPrice": 495000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 301,
+    "image": "images/catalog/cult_gaia_1109_cult_gaia_fiona_tote_natural.jpg",
+    "gender": "women",
+    "sku": "HDBTT1154RF3841TANOS",
+    "description": "A fringed tote in natural Japanese raffia with a wood handle. — Raffia with fringe detail — Bohemian charm — Natural wood hardware — True day bag size",
+    "tags": [
+      "Batch 7",
+      "Cult Gaia",
+      "Designer Bags"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 17,
+    "inStock": true,
+    "subcategory": "Designer Bags",
+    "material": "Full-Grain Calfskin & Sculptural Hardware",
+    "hardware": "Brushed Signature Hardware",
+    "sizes": [
+      "26 x 18 x 9 cm"
+    ],
+    "color": "Signature Neutral"
+  },
+  {
+    "id": 1110,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Ninon tote bag",
+    "category": "bags",
+    "price": 168000,
+    "originalPrice": 290000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 318,
+    "image": "images/catalog/a_p_c_1110_a_p_c_ninon_tote_bag.jpg",
+    "gender": "women",
+    "sku": "WOATR-M61565_JAD_TU",
+    "description": "- Bag in recycled wool-blend twill. - Can be carried as a tote or shopping bag. - Lined. - 1 interior pocket. - Printed “A.P.C.” logo on the front. - Handle drop: 8.7 in. - Dimensions: 19.3 x 17.5 x 6.3 in.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "Designer Bags"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 18,
+    "inStock": true,
+    "subcategory": "Designer Bags",
+    "material": "Full-Grain Calfskin & Sculptural Hardware",
+    "hardware": "Brushed Signature Hardware",
+    "sizes": [
+      "26 x 18 x 9 cm"
+    ],
+    "color": "Signature Neutral"
+  },
+  {
+    "id": 1111,
+    "brand": "Cult Gaia",
+    "name": "Cult Gaia CASSIDY SANDAL - BORDEAUX",
+    "category": "sneakers",
+    "price": 287000,
+    "originalPrice": 495000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 335,
+    "image": "images/catalog/cult_gaia_1111_cult_gaia_cassidy_sandal_bor.jpg",
+    "gender": "women",
+    "sku": "SDHH3517LR3057BDX35",
+    "description": "A sculptural heeled sandal with calla lily flower structural detail. — Heeled sandal — Sculptural calla lily design — Stiletto heel — 4.33\" heel height — Wear with care, delicate flower detail",
+    "tags": [
+      "Batch 7",
+      "Cult Gaia",
+      "Designer Footwear"
+    ],
+    "isFeatured": true,
+    "badge": "trending",
+    "stock": 8,
+    "inStock": true,
+    "subcategory": "Designer Footwear",
+    "material": "Italian Leather & Textured Outsole",
+    "sizes": [
+      "EU 38",
+      "EU 39",
+      "EU 40",
+      "EU 41",
+      "EU 42",
+      "EU 43",
+      "EU 44"
+    ],
+    "color": "Archive Tone"
+  },
+  {
+    "id": 1112,
+    "brand": "Cult Gaia",
+    "name": "Cult Gaia CASSIDY SANDAL - RICH CLAY / MULTI",
+    "category": "sneakers",
+    "price": 287000,
+    "originalPrice": 495000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 352,
+    "image": "images/catalog/cult_gaia_1112_cult_gaia_cassidy_sandal_ric.jpg",
+    "gender": "women",
+    "sku": "SDHH3517LR3057RHM35",
+    "description": "A sculptural heeled sandal with calla lily flower structural detail. — Heeled sandal — Sculptural calla lily design — Stiletto heel — 4.33\" heel height — Wear with care, delicate flower detail",
+    "tags": [
+      "Batch 7",
+      "Cult Gaia",
+      "Designer Footwear"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 9,
+    "inStock": true,
+    "subcategory": "Designer Footwear",
+    "material": "Italian Leather & Textured Outsole",
+    "sizes": [
+      "EU 38",
+      "EU 39",
+      "EU 40",
+      "EU 41",
+      "EU 42",
+      "EU 43",
+      "EU 44"
+    ],
+    "color": "Archive Tone"
+  },
+  {
+    "id": 1113,
+    "brand": "Cult Gaia",
+    "name": "Cult Gaia REIGN RAFFIA SANDAL - NATURAL",
+    "category": "sneakers",
+    "price": 268000,
+    "originalPrice": 462000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 369,
+    "image": "images/catalog/cult_gaia_1113_cult_gaia_reign_raffia_sanda.jpg",
+    "gender": "women",
+    "sku": "SDMH381023SH1471TAN35",
+    "description": "A heeled sandal with thin raffia upper straps and a baroque beaded heel. — Raffia — Three thin upper straps — Beaded stiletto heel — 2.76\" heel height",
+    "tags": [
+      "Batch 7",
+      "Cult Gaia",
+      "Designer Footwear"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 10,
+    "inStock": true,
+    "subcategory": "Designer Footwear",
+    "material": "Italian Leather & Textured Outsole",
+    "sizes": [
+      "EU 38",
+      "EU 39",
+      "EU 40",
+      "EU 41",
+      "EU 42",
+      "EU 43",
+      "EU 44"
+    ],
+    "color": "Archive Tone"
+  },
+  {
+    "id": 1114,
+    "brand": "Cult Gaia",
+    "name": "Cult Gaia MARYAM RAFFIA SANDAL - NATURAL",
+    "category": "sneakers",
+    "price": 287000,
+    "originalPrice": 495000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 386,
+    "image": "images/catalog/cult_gaia_1114_cult_gaia_maryam_raffia_sand.jpg",
+    "gender": "women",
+    "sku": "SDUH4146RF4165TAN35",
+    "description": "A sculptural wedge sandal with a signature gold orb toe detail. — Wedge silhouette for height with stability — Caged strap design — Raffia upper — 4.13\" heel height",
+    "tags": [
+      "Batch 7",
+      "Cult Gaia",
+      "Designer Footwear"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 11,
+    "inStock": true,
+    "subcategory": "Designer Footwear",
+    "material": "Italian Leather & Textured Outsole",
+    "sizes": [
+      "EU 38",
+      "EU 39",
+      "EU 40",
+      "EU 41",
+      "EU 42",
+      "EU 43",
+      "EU 44"
+    ],
+    "color": "Archive Tone"
+  },
+  {
+    "id": 1115,
+    "brand": "Veronica Beard",
+    "name": "Veronica Beard Agnes Mid-Heel Ankle Boot",
+    "category": "sneakers",
+    "price": 185000,
+    "originalPrice": 319000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 403,
+    "image": "images/catalog/veronica_beard_1115_veronica_beard_agnes_mid_hee.jpg",
+    "gender": "women",
+    "sku": "199603954206",
+    "description": "The boot that goes with everything. Crafted from smooth leather, the Agnes is a classic ankle boot.",
+    "tags": [
+      "Batch 7",
+      "Veronica Beard",
+      "Designer Footwear"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 12,
+    "inStock": true,
+    "subcategory": "Designer Footwear",
+    "material": "Italian Leather & Textured Outsole",
+    "sizes": [
+      "EU 38",
+      "EU 39",
+      "EU 40",
+      "EU 41",
+      "EU 42",
+      "EU 43",
+      "EU 44"
+    ],
+    "color": "Archive Tone"
+  },
+  {
+    "id": 1116,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Charlie Cap - Wool baseball cap",
+    "category": "accessories",
+    "price": 70000,
+    "originalPrice": 121000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 420,
+    "image": "images/catalog/a_p_c_1116_a_p_c_charlie_cap_wool_baseb.jpg",
+    "gender": "women",
+    "sku": "WOATR-M24069_JAD_54",
+    "description": "- Khaki Charlie cap in recycled wool-blend twill. - Unisex style. - Six panels, topstitched visor. - Four tone-on-tone embroidered eyelets. - Contrasting embroidered “A.P.C.” logo on the front.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "Belts & Leather Goods"
+    ],
+    "isFeatured": false,
+    "badge": "hot",
+    "stock": 13,
+    "inStock": true,
+    "subcategory": "Belts & Leather Goods",
+    "material": "Supple Leather & Brass Hardware",
+    "hardware": "Engraved House Clasp",
+    "sizes": [
+      "One Size"
+    ],
+    "color": "Black / Gold"
+  },
+  {
+    "id": 1117,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Demi-Lune cardholder",
+    "category": "accessories",
+    "price": 91000,
+    "originalPrice": 157000,
+    "discount": 42,
+    "rating": 4.9,
+    "ratingCount": 437,
+    "image": "images/catalog/a_p_c_1117_a_p_c_demi_lune_cardholder.jpg",
+    "gender": "women",
+    "sku": "PXCBT-F63270_AAJ_TU",
+    "description": "- Inspired by the Demi-Lune bag. - White glazed-leather cardholder. - Small leather goods. - Lined. - 2 card slots on each side and 1 central compartment. - Small embossed “A.P.C. Rue Madame Paris” logo.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "Belts & Leather Goods"
+    ],
+    "isFeatured": true,
+    "badge": "new",
+    "stock": 14,
+    "inStock": true,
+    "subcategory": "Belts & Leather Goods",
+    "material": "Supple Leather & Brass Hardware",
+    "hardware": "Engraved House Clasp",
+    "sizes": [
+      "One Size"
+    ],
+    "color": "Black / Gold"
+  },
+  {
+    "id": 1118,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Andre cardholder",
+    "category": "accessories",
+    "price": 70000,
+    "originalPrice": 121000,
+    "discount": 42,
+    "rating": 4.7,
+    "ratingCount": 454,
+    "image": "images/catalog/a_p_c_1118_a_p_c_andre_cardholder.jpg",
+    "gender": "men",
+    "sku": "PXCBC-H63028_CAN_TU",
+    "description": "- The ultimate in simplicity. - A slim, functional cardholder that gets straight to the essentials with A.P.C.’s signature style. - Compact brown cardholder with two rounded card slots on one side and one on the other.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "Belts & Leather Goods"
+    ],
+    "isFeatured": false,
+    "badge": "bestseller",
+    "stock": 15,
+    "inStock": true,
+    "subcategory": "Belts & Leather Goods",
+    "material": "Supple Leather & Brass Hardware",
+    "hardware": "Engraved House Clasp",
+    "sizes": [
+      "One Size"
+    ],
+    "color": "Black / Gold"
+  },
+  {
+    "id": 1119,
+    "brand": "A.P.C.",
+    "name": "A.P.C. Les Papillons sunglasses",
+    "category": "accessories",
+    "price": 123000,
+    "originalPrice": 212000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 471,
+    "image": "images/catalog/a_p_c_1119_a_p_c_les_papillons_sunglass.jpg",
+    "gender": "women",
+    "sku": "ACABF-M75002_LZZ",
+    "description": "*Some surplus items may be in display condition* - Unisex model. - Black lenses. - White A.P.C. logo engraved on the left lens and grey logo engraved at the end of the temples. - Compatible with prescription lenses.",
+    "tags": [
+      "Batch 7",
+      "A.P.C.",
+      "Belts & Leather Goods"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 16,
+    "inStock": true,
+    "subcategory": "Belts & Leather Goods",
+    "material": "Supple Leather & Brass Hardware",
+    "hardware": "Engraved House Clasp",
+    "sizes": [
+      "One Size"
+    ],
+    "color": "Black / Gold"
+  },
+  {
+    "id": 1120,
+    "brand": "Seiko",
+    "name": "Seiko HGK003",
+    "category": "watches",
+    "price": 206000,
+    "originalPrice": 355000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 195,
+    "image": "images/catalog/seiko_1120_hgk003.jpg",
+    "gender": "men",
+    "sku": "HGK003",
+    "description": "Seiko 145th Anniversary Limited Edition.",
+    "tags": [
+      "Batch 7",
+      "Seiko",
+      "Quartz"
+    ],
+    "isFeatured": true,
+    "badge": "new",
+    "stock": 9,
+    "inStock": true,
+    "movement": "Quartz",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1121,
+    "brand": "Seiko",
+    "name": "Seiko HCB006",
+    "category": "watches",
+    "price": 300000,
+    "originalPrice": 517000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 208,
+    "image": "images/catalog/seiko_1121_hcb006.jpg",
+    "gender": "men",
+    "sku": "HCB006",
+    "description": "Seiko 145th Anniversary Limited Edition. Offering the finest in Japanese mechanical watchmaking, the Presage Collection blends precision technology with superior craftsmanship and design.",
+    "tags": [
+      "Batch 7",
+      "Seiko",
+      "Automatic"
+    ],
+    "isFeatured": true,
+    "badge": "trending",
+    "stock": 10,
+    "inStock": true,
+    "movement": "Automatic",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1122,
+    "brand": "Seiko",
+    "name": "Seiko HDB003",
+    "category": "watches",
+    "price": 216000,
+    "originalPrice": 372000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 221,
+    "image": "images/catalog/seiko_1122_hdb003.jpg",
+    "gender": "men",
+    "sku": "HDB003",
+    "description": "Seiko 145th Anniversary SKX Limited Edition. Show your style. Make your move. Since the 1960s, Seiko 5 Sports has delivered consistently high levels of reliability, durability, and performance.",
+    "tags": [
+      "Batch 7",
+      "Seiko",
+      "Quartz"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 11,
+    "inStock": true,
+    "movement": "Quartz",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1123,
+    "brand": "Seiko",
+    "name": "Seiko HFL001",
+    "category": "watches",
+    "price": 286000,
+    "originalPrice": 493000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 234,
+    "image": "images/catalog/seiko_1123_hfl001.jpg",
+    "gender": "men",
+    "sku": "HFL001",
+    "description": "From the Essentials Collection.",
+    "tags": [
+      "Batch 7",
+      "Seiko",
+      "Quartz"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 12,
+    "inStock": true,
+    "movement": "Quartz",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1124,
+    "brand": "Brew",
+    "name": "Brew Metric - Automatic 10th Anniversary",
+    "category": "watches",
+    "price": 252000,
+    "originalPrice": 434000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 247,
+    "image": "images/catalog/brew_1124_metric_automatic_10th_annive.jpg",
+    "gender": "men",
+    "sku": "10YR-AUTO-MTRC",
+    "description": "Ten years. Still brewing. Brew started ten years ago with a simple idea: timing a shot of espresso. To celebrate the decade, we went back to the 1980s.",
+    "tags": [
+      "Batch 7",
+      "Brew",
+      "Automatic"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 13,
+    "inStock": true,
+    "movement": "Automatic",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1125,
+    "brand": "Brew",
+    "name": "Brew Retrograph - Cobalt Chronograph Watch",
+    "category": "watches",
+    "price": 180000,
+    "originalPrice": 310000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 260,
+    "image": "images/catalog/brew_1125_retrograph_cobalt_chronograp.jpg",
+    "gender": "men",
+    "sku": "RTRORCBLT",
+    "description": "RETROGRAPH CHRONOGRAPH: The design mission for the Retrograph Chronograph was to create a utilitarian, retro timing device that can be used for measuring increments over periods of time.",
+    "tags": [
+      "Batch 7",
+      "Brew",
+      "Chronograph"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 14,
+    "inStock": true,
+    "movement": "Chronograph",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1127,
+    "brand": "Brew",
+    "name": "Brew Metric - Chrono Taxi",
+    "category": "watches",
+    "price": 238000,
+    "originalPrice": 410000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 286,
+    "image": "images/catalog/brew_1127_metric_chrono_taxi.jpg",
+    "gender": "men",
+    "sku": "MTRC-CHR-TAXI",
+    "description": "Designed around an icon. Taxi yellow meets matte black on a dial that’s unmistakably New York. A checkered stripe runs straight through the center, the same pattern you know from the side of a cab.",
+    "tags": [
+      "Batch 7",
+      "Brew",
+      "Chronograph"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 16,
+    "inStock": true,
+    "movement": "Chronograph",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1128,
+    "brand": "Lorier",
+    "name": "Lorier FALCON",
+    "category": "watches",
+    "price": 336000,
+    "originalPrice": 579000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 299,
+    "image": "images/catalog/lorier_1128_falcon.jpg",
+    "gender": "men",
+    "sku": "FAL4-BLK-ND-BRAC",
+    "description": "Pre-order | Ships late December 2026 The Falcon is our field watch—or better yet, our sporty, elegant all-rounder.",
+    "tags": [
+      "Batch 7",
+      "Lorier",
+      "Quartz"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 9,
+    "inStock": true,
+    "movement": "Quartz",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1129,
+    "brand": "Lorier",
+    "name": "Lorier HYPERION",
+    "category": "watches",
+    "price": 384000,
+    "originalPrice": 662000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 312,
+    "image": "images/catalog/lorier_1129_hyperion.jpg",
+    "gender": "men",
+    "sku": "HYP3-BLK-DT-BRAC",
+    "description": "Pre-Order | Ships January 2027 The Hyperion is our platonic ideal of the GMT archetype. With its case measuring a classic 39mm (37mm at the bezel), it makes for a versatile and refined travel companion.",
+    "tags": [
+      "Batch 7",
+      "Lorier",
+      "Quartz"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 10,
+    "inStock": true,
+    "movement": "Quartz",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1130,
+    "brand": "Lorier",
+    "name": "Lorier ASTRA",
+    "category": "watches",
+    "price": 336000,
+    "originalPrice": 579000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 325,
+    "image": "images/catalog/lorier_1130_astra.jpg",
+    "gender": "men",
+    "sku": "AST2-WHT-ND-BRAC",
+    "description": "Now Shipping The Astra is our idea of an elevated daily—that is, something you'd wear every day because you believe every day can be a little more elegant.",
+    "tags": [
+      "Batch 7",
+      "Lorier",
+      "Quartz"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 11,
+    "inStock": true,
+    "movement": "Quartz",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1131,
+    "brand": "Lorier",
+    "name": "Lorier NEPTUNE",
+    "category": "watches",
+    "price": 336000,
+    "originalPrice": 579000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 338,
+    "image": "images/catalog/lorier_1131_neptune.jpg",
+    "gender": "men",
+    "sku": "NEP5-BLK-ND-BRAC",
+    "description": "Pre-Order | Ships Late December 2026 The Neptune is our interpretation of a dive watch from the golden era of dive watches.",
+    "tags": [
+      "Batch 7",
+      "Lorier",
+      "Quartz"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 12,
+    "inStock": true,
+    "movement": "Quartz",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "100m (10 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1132,
+    "brand": "Vaer",
+    "name": "Vaer D4 Outerknown Solar Diver - Beachwood - 39mm USA",
+    "category": "watches",
+    "price": 264000,
+    "originalPrice": 455000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 351,
+    "image": "images/catalog/vaer_1132_d4_outerknown_solar_diver_be.jpg",
+    "gender": "men",
+    "sku": "D4-OKBRN39-SPRB20BRN-S",
+    "description": "SUMMARY: The D4 Beachwood Solar Diver marks our fourth collaboration with Outerknown, combining Vaer’s proven dive watch platform with Outerknown’s signature coastal aesthetic.",
+    "tags": [
+      "Batch 7",
+      "Vaer",
+      "Solar"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 13,
+    "inStock": true,
+    "movement": "Solar",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "100m (10 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1133,
+    "brand": "Vaer",
+    "name": "Vaer DS2 Meridian Brown - Quartz 39mm",
+    "category": "watches",
+    "price": 115000,
+    "originalPrice": 198000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 364,
+    "image": "images/catalog/vaer_1133_ds2_meridian_brown_quartz_39.jpg",
+    "gender": "men",
+    "sku": "DS2-MBRN39-SIL20BLK-NY",
+    "description": "SUMMARY: The DS2 Meridian is a historically-inspired 15ATM dive watch, that stands out in the Vaer line-up thanks to its reliable Japanese Quartz movement and accessible sub-$300 price point. WHO IS THIS WATCH FOR?",
+    "tags": [
+      "Batch 7",
+      "Vaer",
+      "Quartz"
+    ],
+    "isFeatured": false,
+    "badge": "trending",
+    "stock": 14,
+    "inStock": true,
+    "movement": "Quartz",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "100m (10 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
+  },
+  {
+    "id": 1134,
+    "brand": "Vaer",
+    "name": "Vaer A10 Anniversary Navy Auto - 38mm USA",
+    "category": "watches",
+    "price": 485000,
+    "originalPrice": 836000,
+    "discount": 42,
+    "rating": 4.8,
+    "ratingCount": 377,
+    "image": "images/catalog/vaer_1134_a10_anniversary_navy_auto_38.jpg",
+    "gender": "men",
+    "sku": "A10-AN38-VAR20BLK-BRES",
+    "description": "SUMMARY: The A10 Anniversary represents the culmination of ten years of Vaer watchmaking and marks a new chapter in our pursuit of exceptional timepieces.",
+    "tags": [
+      "Batch 7",
+      "Vaer",
+      "Quartz"
+    ],
+    "isFeatured": false,
+    "badge": "new",
+    "stock": 15,
+    "inStock": true,
+    "movement": "Quartz",
+    "caseDiameter": "40 mm",
+    "strapMaterial": "Stainless Steel",
+    "dialShape": "Round",
+    "waterResistance": "50m (5 ATM)",
+    "warranty": "2 Years Official Manufacturer Warranty"
   }
 ];
 

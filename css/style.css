@@ -3,7 +3,7 @@
    Inspired by Chowdeck's clean Nigerian aesthetic
    ============================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500;600;700&display=swap');
 
 /* ── CSS Variables ── */
 :root {
@@ -33,8 +33,8 @@
   --shadow-hover: 0 12px 40px rgba(2,194,127,0.15);
   --shadow-dark: 0 8px 32px rgba(0,0,0,0.18);
   --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
-  --font-display: 'Cormorant Garamond', serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* ── Reset ── */
@@ -51,6 +51,7 @@ a { color: inherit; text-decoration: none; }
 img { display: block; width: 100%; object-fit: cover; }
 ul { list-style: none; }
 button { cursor: pointer; border: none; background: none; font-family: inherit; }
+button, a, .brand-pill, .pay-method { touch-action: manipulation; }
 input, select, textarea { font-family: inherit; }
 
 /* ── Scrollbar ── */
@@ -70,13 +71,14 @@ input, select, textarea { font-family: inherit; }
   margin-bottom: 0.75rem;
 }
 .section-title {
-  font-family: var(--font-body);
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 800;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
   color: var(--text);
 }
-.section-title em { font-style: italic; color: var(--green); font-family: var(--font-display); font-size: 1.1em; }
+.section-title em { font-style: italic; color: var(--green-dark); font-family: var(--font-display); font-weight: 400; }
 .text-muted { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
 .green-divider {
   width: 50px; height: 3px;
@@ -114,13 +116,54 @@ input, select, textarea { font-family: inherit; }
   text-transform: uppercase;
 }
 .badge-hot {
-  background: #ef4444;
+  background: #0C513F;
   color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.22rem 0.62rem;
+  border-radius: 99px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badge-bestseller {
+  background: #111827;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.22rem 0.62rem;
+  border-radius: 99px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badge-trending {
+  background: var(--green-xlight);
+  color: var(--green-dark);
+  border: 1px solid var(--green-light);
   font-size: 0.6rem;
   font-weight: 700;
   padding: 0.2rem 0.6rem;
   border-radius: 99px;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badge-lowstock {
+  background: #FEF3C7;
+  color: #92400E;
+  font-size: 0.58rem;
+  font-weight: 700;
+  padding: 0.2rem 0.58rem;
+  border-radius: 99px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.badge-outstock {
+  background: #FEE2E2;
+  color: #991B1B;
+  font-size: 0.58rem;
+  font-weight: 700;
+  padding: 0.2rem 0.58rem;
+  border-radius: 99px;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
@@ -506,14 +549,15 @@ input, select, textarea { font-family: inherit; }
   color: var(--green-dark);
 }
 .hero h1 {
-  font-family: var(--font-body);
-  font-size: clamp(2.4rem, 6vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6.2vw, 4.9rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   margin-bottom: 1.5rem;
   color: var(--text);
 }
-.hero h1 .line-gold { color: var(--green); font-style: normal; }
+.hero h1 .line-gold { color: var(--green-dark); font-style: italic; }
 .hero-desc {
   font-size: 1.05rem;
   color: var(--text-muted);
@@ -605,12 +649,6 @@ input, select, textarea { font-family: inherit; }
 .marquee-track {
   display: flex; align-items: center; gap: 1.5rem;
   width: max-content;
-  animation: marquee 28s linear infinite;
-}
-.marquee-track:hover { animation-play-state: paused; }
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
 }
 .brand-chip {
   display: flex; align-items: center; justify-content: center;
@@ -2519,6 +2557,105 @@ html, body {
 }
 .category-hub-card:hover img {
   transform: scale(1.06);
+}
+
+.product-card.is-out-of-stock {
+  opacity: 0.78;
+}
+.product-quick-add-btn:disabled {
+  background: var(--border) !important;
+  color: var(--text-muted) !important;
+  cursor: not-allowed !important;
+}
+
+/* ── Clothing Niche Strip (Homepage & Catalog) ── */
+.niche-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+.niche-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1.25rem 1.1rem;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  text-decoration: none;
+}
+.niche-tile:hover {
+  border-color: var(--green);
+  background: var(--green-xlight);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+.niche-tile-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  margin-bottom: 0.35rem;
+}
+.niche-tile-title {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  color: var(--text);
+  line-height: 1.15;
+}
+.niche-tile-count {
+  margin-top: 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.niche-pills-bar {
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.65rem;
+}
+
+/* ── Tablet Responsiveness (768px - 1024px) & Safe-Area Polish ── */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1.1rem !important;
+  }
+  .niche-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .niche-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .niche-tile {
+    padding: 0.95rem 0.9rem;
+  }
+  .niche-tile-title {
+    font-size: 1.1rem;
+  }
+  .mobile-menu {
+    height: 100vh;
+    height: 100dvh;
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+  }
+  .filter-sidebar {
+    height: 100vh;
+    height: 100dvh;
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-catalog-bar,
+  .filter-drawer-footer {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* ── Small Mobile Brand Lockup & Delivery Pill Tweaks ── */
