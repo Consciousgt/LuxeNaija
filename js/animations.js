@@ -94,36 +94,48 @@ function initScrollReveal() {
   els.forEach((el) => observer.observe(el));
 }
 
-// ── Stagger Product Cards Fallback ──
+// ── Stagger Product Cards Fallback (Safe for Tall Catalog Grids) ──
 function initStaggerGrids() {
   const allowMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
-  if (!allowMotion) return;
   const grids = document.querySelectorAll('.products-grid, .steps-grid, [data-stagger-grid]');
   if (!grids.length) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const items = entry.target.querySelectorAll('.product-card, .step-card, [data-stagger-item]');
-        items.forEach((item, i) => {
-          setTimeout(() => {
-            item.style.opacity = '1';
-            item.style.transform = 'translateY(0)';
-          }, Math.min(i, 12) * 40);
-        });
-        observer.unobserve(entry.target);
+  grids.forEach((grid) => {
+    const items = Array.from(grid.querySelectorAll('.product-card, .step-card, [data-stagger-item]'));
+    if (!items.length) return;
+
+    // Never hide cards in large catalog grids (prevents blank viewport on tall mobile lists)
+    if (!allowMotion || items.length > 36) {
+      items.forEach((item) => {
+        item.style.opacity = '1';
+        item.style.transform = 'none';
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const item = entry.target;
+          item.style.opacity = '1';
+          item.style.transform = 'translateY(0)';
+          observer.unobserve(item);
+        }
+      });
+    }, { threshold: 0.01, rootMargin: '80px 0px 80px 0px' });
+
+    items.forEach((item, idx) => {
+      const rect = item.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.15) {
+        item.style.opacity = '1';
+        item.style.transform = 'translateY(0)';
+      } else {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(14px)';
+        item.style.transition = `opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1) ${Math.min(idx % 6, 5) * 35}ms, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) ${Math.min(idx % 6, 5) * 35}ms`;
+        observer.observe(item);
       }
     });
-  }, { threshold: 0.03 });
-
-  grids.forEach((grid) => {
-    const items = grid.querySelectorAll('.product-card, .step-card, [data-stagger-item]');
-    items.forEach((item) => {
-      item.style.opacity = '0';
-      item.style.transform = 'translateY(14px)';
-      item.style.transition = 'opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
-    });
-    observer.observe(grid);
   });
 }
 

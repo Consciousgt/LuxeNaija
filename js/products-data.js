@@ -4786,7 +4786,7 @@ window.PRODUCTS = [
     "image": "images/catalog/a_p_c_1011_a_p_c_noah_jacket_w.jpg",
     "gender": "women",
     "sku": "COHLX-M32027_IAA_XXS",
-    "description": "- Straight cut. - Classic collar. - Button closure. - Two pockets on the torso and two on the sides. - Unlined. - Caramel topstitching.",
+    "description": "Straight-cut unlined chore jacket finished with a classic collar, front button closure, two chest pockets, two side pockets, and signature caramel topstitching.",
     "tags": [
       "Batch 7",
       "A.P.C.",
@@ -5168,7 +5168,7 @@ window.PRODUCTS = [
     "image": "images/catalog/a_p_c_1022_a_p_c_ismael_polo_cotton_rug.jpg",
     "gender": "men",
     "sku": "COHUG-H26650_IAB_XS",
-    "description": "- Light blue long-sleeved polo shirt. - Straight fit. - Contrasting ecru polo collar. - Three-button placket. - Wide horizontal stripes in dark brown. - Small « A.P.C. » logo embroidered on the chest.",
+    "description": "Light blue long-sleeved cotton rugby polo in a straight fit, accented by a contrasting ecru collar, three-button placket, wide dark brown horizontal stripes, and a small embroidered A.P.C. logo at the chest.",
     "tags": [
       "Batch 7",
       "A.P.C.",
@@ -5481,7 +5481,7 @@ window.PRODUCTS = [
     "image": "images/catalog/a_p_c_1031_a_p_c_fashion_shirt_cotton_p.jpg",
     "gender": "men",
     "sku": "COHUA-H12693_AAG_XS",
-    "description": "- Loose-fit cotton shirt. - Button-down collar. - Button fastening at the front. - Long sleeves. - One patch chest pocket with embroidered A.P.C. logo. - Buttoned cuffs. - Relaxed fit. - Made from 100% organic cotton.",
+    "description": "Relaxed loose-fit shirt crafted from 100% organic cotton poplin, featuring a button-down collar, full button front, buttoned cuffs, and a patch chest pocket finished with an embroidered A.P.C. logo.",
     "tags": [
       "Batch 7",
       "A.P.C.",
@@ -5789,7 +5789,7 @@ window.PRODUCTS = [
     "image": "images/catalog/frame_1040_frame_cashmere_crewneck_swea.jpg",
     "gender": "men",
     "sku": "LMSW0156-CAML",
-    "description": "CASHMERE CREWNECK SWEATER",
+    "description": "Soft 100% pure cashmere crewneck sweater in a warm camel tone, knitted with ribbed trims and a clean tailored silhouette designed for effortless year-round layering.",
     "tags": [
       "Batch 7",
       "Frame",
@@ -6276,7 +6276,7 @@ window.PRODUCTS = [
     "image": "images/catalog/a_p_c_1054_a_p_c_lois_t_shirt_t_shirt_i.jpg",
     "gender": "women",
     "sku": "COHUF-M26510_LAA_XXS",
-    "description": "- Grey unisex short-sleeved T-shirt. - Straight fit. - Ribbed crew neck. - Tone-on-tone finishes. - Small “A.P.C.” logo printed on the front. - Made from 100% organically grown cotton.",
+    "description": "Unisex grey short-sleeved jersey T-shirt crafted from 100% organically grown cotton in a straight fit, detailed with a ribbed crew neck, tone-on-tone finishes, and a subtle A.P.C. front logo.",
     "tags": [
       "Batch 7",
       "A.P.C.",
@@ -6589,7 +6589,7 @@ window.PRODUCTS = [
     "image": "images/catalog/frame_1063_frame_the_silk_scoop_neck_dr.jpg",
     "gender": "women",
     "sku": "WP27WDR021-DKGL",
-    "description": "THE SILK SCOOP NECK DRESS",
+    "description": "Fluid luxury slip dress cut from luminous dark gold silk with a refined scoop neckline and bias-draped silhouette crafted for evening elegance and understated occasion styling.",
     "tags": [
       "Batch 7",
       "Frame",
@@ -6626,7 +6626,7 @@ window.PRODUCTS = [
     "image": "images/catalog/a_p_c_1064_a_p_c_aria_dress_wool_dress.jpg",
     "gender": "women",
     "sku": "WVBEU-F35338_IAK_34",
-    "description": "- Dress in 100% virgin wool with thin straps. - Straight fit. - Square neckline. - Slightly flared silhouette. - Above-the-knee length.",
+    "description": "Straight-fit sleeveless dress crafted in 100% virgin wool, featuring delicate thin straps, a clean square neckline, and a gently flared above-the-knee silhouette.",
     "tags": [
       "Batch 7",
       "A.P.C.",
@@ -6803,7 +6803,7 @@ window.PRODUCTS = [
     "image": "images/catalog/a_p_c_1069_a_p_c_evy_dress.jpg",
     "gender": "women",
     "sku": "COHNE-F35281_KAV_34",
-    "description": "- Straight cut. - Below-knee length. - Classic collar. - Closes with faux horn buttons. - Two buttoned flap pockets on the chest. - Removable self belt. - 100% organic cotton.",
+    "description": "Below-the-knee shirt dress tailored in 100% organic cotton with a straight silhouette, classic collar, faux horn button fastening, two buttoned chest flap pockets, and a removable self-tie belt.",
     "tags": [
       "Batch 7",
       "A.P.C.",
@@ -6982,7 +6982,7 @@ window.PRODUCTS = [
     "image": "images/catalog/a_p_c_1074_a_p_c_dylan_pants_wool_pants.jpg",
     "gender": "men",
     "sku": "WVBEU-H08024_IAK_44",
-    "description": "- Straight fit. - Mid-rise waist. - Faux horn button. - Two side pockets and two buttoned back pockets.",
+    "description": "Mid-rise tailored wool trousers cut in a clean straight fit, completed with a faux horn button closure, two side pockets, and two buttoned rear pockets.",
     "tags": [
       "Batch 7",
       "A.P.C.",
@@ -7973,7 +7973,7 @@ window.PRODUCTS = [
     "image": "images/catalog/a_p_c_1110_a_p_c_ninon_tote_bag.jpg",
     "gender": "women",
     "sku": "WOATR-M61565_JAD_TU",
-    "description": "- Bag in recycled wool-blend twill. - Can be carried as a tote or shopping bag. - Lined. - 1 interior pocket. - Printed “A.P.C.” logo on the front. - Handle drop: 8.7 in. - Dimensions: 19.3 x 17.5 x 6.3 in.",
+    "description": "Structured tote crafted from recycled wool-blend twill, fully lined with one interior slip pocket and a printed A.P.C. front logo. Generously sized at 19.3 × 17.5 × 6.3 in with an 8.7 in handle drop.",
     "tags": [
       "Batch 7",
       "A.P.C.",
@@ -8184,7 +8184,7 @@ window.PRODUCTS = [
     "image": "images/catalog/a_p_c_1116_a_p_c_charlie_cap_wool_baseb.jpg",
     "gender": "women",
     "sku": "WOATR-M24069_JAD_54",
-    "description": "- Khaki Charlie cap in recycled wool-blend twill. - Unisex style. - Six panels, topstitched visor. - Four tone-on-tone embroidered eyelets. - Contrasting embroidered “A.P.C.” logo on the front.",
+    "description": "Unisex six-panel baseball cap tailored in khaki recycled wool-blend twill with a topstitched visor, four tone-on-tone embroidered eyelets, and a contrasting embroidered A.P.C. logo at the front.",
     "tags": [
       "Batch 7",
       "A.P.C.",
@@ -8215,7 +8215,7 @@ window.PRODUCTS = [
     "image": "images/catalog/a_p_c_1117_a_p_c_demi_lune_cardholder.jpg",
     "gender": "women",
     "sku": "PXCBT-F63270_AAJ_TU",
-    "description": "- Inspired by the Demi-Lune bag. - White glazed-leather cardholder. - Small leather goods. - Lined. - 2 card slots on each side and 1 central compartment. - Small embossed “A.P.C. Rue Madame Paris” logo.",
+    "description": "Inspired by the iconic Demi-Lune bag, this lined white glazed-leather cardholder offers two card slots on each side, a central compartment, and a discreet embossed A.P.C. Rue Madame Paris logo.",
     "tags": [
       "Batch 7",
       "A.P.C.",
@@ -8246,7 +8246,7 @@ window.PRODUCTS = [
     "image": "images/catalog/a_p_c_1118_a_p_c_andre_cardholder.jpg",
     "gender": "men",
     "sku": "PXCBC-H63028_CAN_TU",
-    "description": "- The ultimate in simplicity. - A slim, functional cardholder that gets straight to the essentials with A.P.C.’s signature style. - Compact brown cardholder with two rounded card slots on one side and one on the other.",
+    "description": "Minimalist slim brown leather cardholder built for effortless everyday carry, featuring two rounded card slots on one side and one on the reverse with signature understated A.P.C. refinement.",
     "tags": [
       "Batch 7",
       "A.P.C.",
@@ -8638,7 +8638,7 @@ window.PRODUCTS = [
     "image": "images/catalog/vaer_1132_d4_outerknown_solar_diver_be.jpg",
     "gender": "men",
     "sku": "D4-OKBRN39-SPRB20BRN-S",
-    "description": "SUMMARY: The D4 Beachwood Solar Diver marks our fourth collaboration with Outerknown, combining Vaer’s proven dive watch platform with Outerknown’s signature coastal aesthetic.",
+    "description": "The D4 Beachwood Solar Diver marks Vaer's fourth collaboration with Outerknown, pairing Vaer's proven solar dive watch platform with Outerknown's signature coastal aesthetic.",
     "tags": [
       "Batch 7",
       "Vaer",
@@ -8668,7 +8668,7 @@ window.PRODUCTS = [
     "image": "images/catalog/vaer_1133_ds2_meridian_brown_quartz_39.jpg",
     "gender": "men",
     "sku": "DS2-MBRN39-SIL20BLK-NY",
-    "description": "SUMMARY: The DS2 Meridian is a historically-inspired 15ATM dive watch, that stands out in the Vaer line-up thanks to its reliable Japanese Quartz movement and accessible sub-$300 price point. WHO IS THIS WATCH FOR?",
+    "description": "The DS2 Meridian is a historically inspired 15ATM dive watch pairing crisp vintage proportions with a dependable Japanese quartz movement and rugged everyday durability.",
     "tags": [
       "Batch 7",
       "Vaer",
@@ -8698,7 +8698,7 @@ window.PRODUCTS = [
     "image": "images/catalog/vaer_1134_a10_anniversary_navy_auto_38.jpg",
     "gender": "men",
     "sku": "A10-AN38-VAR20BLK-BRES",
-    "description": "SUMMARY: The A10 Anniversary represents the culmination of ten years of Vaer watchmaking and marks a new chapter in our pursuit of exceptional timepieces.",
+    "description": "The A10 Anniversary Automatic represents ten years of Vaer watchmaking, blending refined 38mm USA-assembled proportions with timeless mechanical precision.",
     "tags": [
       "Batch 7",
       "Vaer",

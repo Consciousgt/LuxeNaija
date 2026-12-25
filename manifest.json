@@ -1,0 +1,22 @@
+{
+  "name": "The Authentic Edit (TAE)",
+  "short_name": "TAE Luxury",
+  "description": "100% Original. Timeless Style. Authentic Luxury. Fashion, Watches & Accessories delivered nationwide in Nigeria.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0C513F",
+  "icons": [
+    {
+      "src": "images/tae-icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "images/tae-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

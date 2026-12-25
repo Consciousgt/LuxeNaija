@@ -1023,6 +1023,7 @@ function initProductDetailPage() {
   const products = window.PRODUCTS || [];
   const product = products.find(p => p.id === id) || products[0];
   if (!product) return;
+  window._currentDetailProduct = product;
 
   const displayTitle = getDisplayTitle(product);
   document.title = `${displayTitle} — The Authentic Edit`;
@@ -1190,13 +1191,21 @@ function initProductDetailPage() {
   if (qtyMinus && qtyPlus && qtyInput) {
     qtyMinus.onclick = () => {
       const v = parseInt(qtyInput.value, 10) || 1;
-      if (v > 1) qtyInput.value = v - 1;
+      if (v > 1) {
+        qtyInput.value = v - 1;
+        updateDetailWhatsAppLink(product);
+      }
     };
     qtyPlus.onclick = () => {
       const v = parseInt(qtyInput.value, 10) || 1;
-      if (v < 10) qtyInput.value = v + 1;
+      if (v < 10) {
+        qtyInput.value = v + 1;
+        updateDetailWhatsAppLink(product);
+      }
     };
   }
+
+  updateDetailWhatsAppLink(product);
 
   const wishBtn = document.getElementById('detail-wishlist');
   if (wishBtn) {
@@ -1230,17 +1239,40 @@ function initProductDetailPage() {
     relatedGrid.innerHTML = related.map(renderProductCard).join('');
     if (window.TaeAnim) {
       window.TaeAnim.initStaggerGrids();
-      window.TaeAnim.initCardTilt();
       window.TaeAnim.initWishlistButtons();
       window.TaeAnim.initRipple();
     }
   }
 }
 
+function updateDetailWhatsAppLink(product) {
+  const link = document.getElementById('detail-whatsapp-concierge');
+  const p = product || window._currentDetailProduct;
+  if (!link || !p) return;
+  const qtyInput = document.getElementById('detail-qty');
+  const qty = Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1);
+  const selectedOpt = window._selectedDetailSize || 'Standard';
+  const unitPrice = Number(p.price) || 0;
+  const total = unitPrice * qty;
+  const lines = [
+    'Hello Yusuf (The Authentic Edit), I would like to order / inquire about this item:',
+    '',
+    `Item: ${p.name}`,
+    `Brand: ${p.brand || 'TAE'}`,
+    p.sku ? `SKU: ${p.sku}` : null,
+    `Selected Option: ${selectedOpt}`,
+    `Quantity: ${qty}`,
+    `Unit Price: NGN ${unitPrice.toLocaleString('en-NG')}`,
+    `Estimated Total: NGN ${total.toLocaleString('en-NG')}`
+  ].filter(Boolean);
+  link.href = `https://wa.me/${TAE_WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 function selectDetailSize(btn, size) {
   document.querySelectorAll('#detail-sizes .size-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   window._selectedDetailSize = size;
+  updateDetailWhatsAppLink(window._currentDetailProduct);
 }
 
 function setDetailThumb(el) {
