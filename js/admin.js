@@ -136,6 +136,8 @@ function refreshCloudStatusBanner() {
     sub.textContent = connected
       ? `${modCount} active cloud override(s) · Last sync update: ${new Date(state.updatedAt).toLocaleString()} · Yusuf Checkout: 0704 978 6922`
       : `Changes are saved in this browser (${modCount} local override(s)). Open Cloud Settings to connect GitHub Cloud for multi-device sync.`;
+    const resetDraftBtn = document.getElementById('reset-local-draft-btn');
+    if (resetDraftBtn) resetDraftBtn.style.display = modCount > 0 ? 'inline-flex' : 'none';
   }
 }
 
@@ -344,8 +346,26 @@ window.updateOrderStatus = function (orderId, newStatus) {
 };
 
 // ── Products & Inventory Management Table ──
+let inventoryPage = 1;
+const INVENTORY_PAGE_SIZE = 50;
+let inventoryShowAll = false;
+
+window.setInventoryPage = function (page) {
+  inventoryPage = Math.max(1, parseInt(page, 10) || 1);
+  renderAllProductsTable(window.PRODUCTS || []);
+  document.getElementById('tab-products')?.querySelector('.admin-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
+window.toggleInventoryShowAll = function () {
+  inventoryShowAll = !inventoryShowAll;
+  inventoryPage = 1;
+  renderAllProductsTable(window.PRODUCTS || []);
+  document.getElementById('tab-products')?.querySelector('.admin-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+
 function renderAllProductsTable(products) {
   const tbody = document.getElementById('all-products-tbody');
+  const paginationEl = document.getElementById('inventory-pagination');
   if (!tbody) return;
 
   const searchTerm = (document.getElementById('product-search')?.value || '').toLowerCase();
@@ -378,10 +398,21 @@ function renderAllProductsTable(products) {
 
   if (!filtered.length) {
     tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--admin-text-muted);padding:2.5rem">No inventory items match this filter.</td></tr>';
+    if (paginationEl) paginationEl.innerHTML = '';
     return;
   }
 
-  tbody.innerHTML = filtered.slice(0, 120).map(p => {
+  const total = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(total / INVENTORY_PAGE_SIZE));
+  if (inventoryPage > totalPages) inventoryPage = totalPages;
+  if (inventoryPage < 1) inventoryPage = 1;
+
+  const startIdx = inventoryShowAll ? 0 : (inventoryPage - 1) * INVENTORY_PAGE_SIZE;
+  const pageItems = inventoryShowAll ? filtered : filtered.slice(startIdx, startIdx + INVENTORY_PAGE_SIZE);
+  const startLabel = startIdx + 1;
+  const endLabel = startIdx + pageItems.length;
+
+  tbody.innerHTML = pageItems.map(p => {
     const stockNum = typeof p.stock === 'number' ? p.stock : 12;
     const isOut = p.inStock === false || stockNum <= 0;
     const stockClass = isOut ? 'stock-out' : (stockNum <= 3 ? 'stock-low' : 'stock-ok');
@@ -415,6 +446,20 @@ function renderAllProductsTable(products) {
       </tr>
     `;
   }).join('');
+
+  if (paginationEl) {
+    const showAllLabel = inventoryShowAll ? `Paginate (${INVENTORY_PAGE_SIZE}/page)` : `Show All (${total})`;
+    const navControls = inventoryShowAll
+      ? `<button type="button" class="quick-btn" onclick="toggleInventoryShowAll()">${showAllLabel}</button>`
+      : `<button type="button" class="quick-btn" ${inventoryPage <= 1 ? 'disabled' : ''} onclick="setInventoryPage(${inventoryPage - 1})">Prev</button>
+         <span class="pagination-page-indicator">Page ${inventoryPage} of ${totalPages}</span>
+         <button type="button" class="quick-btn" ${inventoryPage >= totalPages ? 'disabled' : ''} onclick="setInventoryPage(${inventoryPage + 1})">Next</button>
+         ${total > INVENTORY_PAGE_SIZE ? `<button type="button" class="quick-btn" onclick="toggleInventoryShowAll()">${showAllLabel}</button>` : ''}`;
+    paginationEl.innerHTML = `
+      <div class="pagination-summary">Showing ${startLabel}–${endLabel} of ${total} items</div>
+      <div class="pagination-controls">${navControls}</div>
+    `;
+  }
 }
 
 window.handleQuickRestock = async function (id, delta) {
@@ -616,6 +661,7 @@ function initCloudSettingsControls() {
   const clearBtn = document.getElementById('clear-cloud-token-btn');
   const pullBtn = document.getElementById('pull-cloud-btn');
   const pushBtn = document.getElementById('push-cloud-btn');
+  const resetDraftBtn = document.getElementById('reset-local-draft-btn');
   const resultEl = document.getElementById('cloud-test-result');
 
   function openSettings() {
@@ -680,6 +726,24 @@ function initCloudSettingsControls() {
     refreshCloudStatusBanner();
   });
 
+  resetDraftBtn?.addEventListener('click', () => {
+    try { localStorage.removeItem('tae_cloud_inventory'); } catch (_) {}
+    if (window.TaeCloud) {
+      window.TaeCloud.mergeCatalog({
+        version: 1,
+        updatedAt: new Date(0).toISOString(),
+        addedProducts: [],
+        deletedIds: [],
+        stockOverrides: {}
+      }, 'reset');
+    }
+    inventoryPage = 1;
+    inventoryShowAll = false;
+    refreshCloudStatusBanner();
+    renderAdminDashboard();
+    showAdminToast('Local draft overrides cleared — catalog restored.');
+  });
+
   pullBtn?.addEventListener('click', async () => {
     try {
       const res = await window.TaeCloud.fetchLive();
@@ -708,9 +772,21 @@ function initAdminListeners() {
 
   document.getElementById('order-search')?.addEventListener('input', () => renderAllOrdersTable(getStoredOrders()));
   document.getElementById('order-filter-status')?.addEventListener('change', () => renderAllOrdersTable(getStoredOrders()));
-  document.getElementById('product-search')?.addEventListener('input', () => renderAllProductsTable(window.PRODUCTS || []));
-  document.getElementById('product-filter-cat')?.addEventListener('change', () => renderAllProductsTable(window.PRODUCTS || []));
-  document.getElementById('product-filter-stock')?.addEventListener('change', () => renderAllProductsTable(window.PRODUCTS || []));
+  document.getElementById('product-search')?.addEventListener('input', () => {
+    inventoryPage = 1;
+    inventoryShowAll = false;
+    renderAllProductsTable(window.PRODUCTS || []);
+  });
+  document.getElementById('product-filter-cat')?.addEventListener('change', () => {
+    inventoryPage = 1;
+    inventoryShowAll = false;
+    renderAllProductsTable(window.PRODUCTS || []);
+  });
+  document.getElementById('product-filter-stock')?.addEventListener('change', () => {
+    inventoryPage = 1;
+    inventoryShowAll = false;
+    renderAllProductsTable(window.PRODUCTS || []);
+  });
 
   document.getElementById('export-orders-btn')?.addEventListener('click', () => {
     const orders = getStoredOrders();
